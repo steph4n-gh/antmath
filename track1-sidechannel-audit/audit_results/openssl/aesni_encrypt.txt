@@ -1,0 +1,2 @@
+aesni_encrypt+0x7: mov eax,DWORD PTR [rdx+0xf0] (once; jump at aesni_encrypt+0x29)
+lint_ext.py: 1 entries, 17 instructions, 1 listed

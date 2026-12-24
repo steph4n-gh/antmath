@@ -1,0 +1,3 @@
+mbedtls_aesni_crypt_ecb+0x7: mov eax,DWORD PTR [rdi] (once; jump at mbedtls_aesni_crypt_ecb+0x52)
+mbedtls_aesni_crypt_ecb+0x9: mov rdx,QWORD PTR [rdi+0x8] (once; address at mbedtls_aesni_crypt_ecb+0x12)
+lint_ext.py: 1 entries, 28 instructions, 2 listed

@@ -1,0 +1,6 @@
+name = "adaptive-o2h"
+version = "0.1.0"
+defaultTargets = ["AdaptiveO2H"]
+
+[[lean_lib]]
+name = "AdaptiveO2H"

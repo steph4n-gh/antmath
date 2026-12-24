@@ -1,0 +1,18 @@
+=== Live WebAssembly (wasm32-unknown-unknown) PQ-JWT Suite (Bun 1.3.13) ===
+WASM binary : target/wasm32-unknown-unknown/release/lattice_sig_wasm.wasm (192,099 B = 187.6 KiB)
+Security Probe A (immediate keygen->free_sk shadow-stack/heap scrub & monotonic handles): PASS (0 residue across 7 Box 16B + 42 heap 64B wiped secret blocks)
+Security Probe B (OOM trap inside sign() -> post-trap free_sk() + dealloc(rng) wipe without deadlock): PASS
+Backend     : portable
+Parity Probe C (3/3 pinned v2 vectors bit-exact + deterministic 10-run bench): PASS
+  Deterministic bench (10 fixed RNGs): sign=223.69 ms, verify=52.67 ms, eval=0.502 ms
+Verified 10/10 randomized PQ-JWTs + rejected tampered payload, flipped sig bit, wrong key, oversized FFI lengths & non-canonical base64url.
+Secret-key zeroization in WASM linear memory: seed occurrences before free_sk = 1, after free_sk = 0 (PASS)
+  key_id (pk_hash[..32])       : f7a1b65c10dd2b15922ccdf795a97e431c631de7653322bc449295244b49d1e2
+  Unique deterministic VRF jti : 6c8bdffc49be61df46d0d5fe9c7530666c6354a78ad45084902d005481c314ee
+  First keygen (+ A_1..A_6)    : 24.76 ms
+  Warm keygen (steady-state)   : 5.06 ms
+  VerifyingKey parse (323 kB)  : 3.43 ms
+  Evaluate (constant-time)     : 0.94 ms
+  Mean sign   (10 runs)        : 171.05 ms
+  Mean verify (10 runs)        : 42.81 ms
+  Mean raw sig / full JWT size : 885.0 B / 1480.0 B (last JWT = 1480 B, sig = 885 B)

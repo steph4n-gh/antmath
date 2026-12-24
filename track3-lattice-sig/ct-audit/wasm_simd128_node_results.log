@@ -1,0 +1,18 @@
+=== Live WebAssembly (wasm32-unknown-unknown) PQ-JWT Suite (Node.js v24.3.0) ===
+WASM binary : target/wasm-simd128/wasm32-unknown-unknown/release/lattice_sig_wasm.wasm (239,980 B = 234.4 KiB)
+Security Probe A (immediate keygen->free_sk shadow-stack/heap scrub & monotonic handles): PASS (0 residue across 7 Box 16B + 43 heap 64B wiped secret blocks)
+Security Probe B (OOM trap inside sign() -> post-trap free_sk() + dealloc(rng) wipe without deadlock): PASS
+Backend     : wasm-simd128
+Parity Probe C (3/3 pinned v2 vectors bit-exact + deterministic 10-run bench): PASS
+  Deterministic bench (10 fixed RNGs): sign=162.95 ms, verify=31.92 ms, eval=0.398 ms
+Verified 10/10 randomized PQ-JWTs + rejected tampered payload, flipped sig bit, wrong key, oversized FFI lengths & non-canonical base64url.
+Secret-key zeroization in WASM linear memory: seed occurrences before free_sk = 1, after free_sk = 0 (PASS)
+  key_id (pk_hash[..32])       : 7de36b3044936d9c9ec6deb4d75088516528cd88db0e68f90ba4e2572431bd05
+  Unique deterministic VRF jti : f5d912b2dc65c0a67c606a65a91bb7d82c51716105d348b0ed3ebbbe9752116a
+  First keygen (+ A_1..A_6)    : 12.16 ms
+  Warm keygen (steady-state)   : 4.40 ms
+  VerifyingKey parse (323 kB)  : 2.65 ms
+  Evaluate (constant-time)     : 1.46 ms
+  Mean sign   (10 runs)        : 114.75 ms
+  Mean verify (10 runs)        : 30.98 ms
+  Mean raw sig / full JWT size : 886.0 B / 1482.0 B (last JWT = 1482 B, sig = 886 B)

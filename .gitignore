@@ -1,0 +1,41 @@
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Scratch feasibility archive (local-only; zero dependencies from Tracks 1-4)
+probes/
+
+# Rust build artifacts
+**/target/
+
+# Lean 4 build artifacts
+**/.lake/
+
+# Python caches
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# LaTeX intermediates (keep checked-in bridging_qrom_silos.pdf)
+track2-qrom-bridge/paper/*.aux
+track2-qrom-bridge/paper/*.log
+track2-qrom-bridge/paper/*.out
+track2-qrom-bridge/paper/*.toc
+track2-qrom-bridge/paper/*.xdv
+track2-qrom-bridge/paper/*.fls
+track2-qrom-bridge/paper/*.fdb_latexmk
+
+# C test binaries
+track1-sidechannel-audit/c/test_padded_secret
+track1-sidechannel-audit/c/test_padded_secret_valgrind
+*.o
+*.a
+*.so
+*.dylib

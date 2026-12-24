@@ -1,0 +1,2 @@
+_gcry_aes_aesni_encrypt+0x8: mov eax,DWORD PTR [rdi+0x1e0] (once; jump at _gcry_aes_aesni_encrypt+0x81)
+lint_ext.py: 1 entries, 41 instructions, 1 listed

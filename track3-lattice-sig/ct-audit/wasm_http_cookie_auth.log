@@ -1,0 +1,23 @@
+=== Live HTTP PQ-JWT Cookie-Auth Integration Test (Node.js v24.3.0) ===
+WASM binary : /Volumes/Storage/antmath/track3-lattice-sig/target/wasm-simd128/wasm32-unknown-unknown/release/lattice_sig_wasm.wasm (239,980 B = 234.4 KiB)
+Backend     : wasm-simd128
+HTTP server : http://127.0.0.1:57076 (ephemeral localhost)
+
+[PASS] Cookie budget & auth    : JWT=1506 B (sig=887 B), Set-Cookie=1557 B (< 4096 B, 2539 B headroom), sign=139.5 ms, verify=30.7 ms
+[PASS] Deterministic VRF jti   : f7ea916f268217cd84ebe8fe751ef41f11557704ac25ae4319335fe9905670bc (identical across 2 distinct randomized tokens)
+[PASS] Zero-downtime rotation  : overlap Key1+Key2 both 200 OK -> revoke Key1 -> Key2=200 OK, Key1=401 (unknown_kid)
+[PASS] Malformed login 400s    : empty, whitespace, invalid UTF-8, bad JSON, null, array & duplicate-key login bodies rejected cleanly (7/7 HTTP 400)
+[PASS] Adversarial HTTP 401s   : expired, frac-exp, rounding-frac-exp, underflow-iat, future-nbf, bad-nbf, wrong-aud, wrong-iss, crit-hdr, bad-utf8, nested-dup-json, lone-surrogate, tampered-payload, flipped-sig, non-canonical-b64url & missing-cookie (16/16 rejected with 401)
+[PASS] Clean shutdown & scrub  : HTTP server closed, all WASM handles freed, 0 seed residue in linear memory & host buffers scrubbed
+
+=== Live HTTP PQ-JWT Cookie-Auth Integration Test (Bun 1.3.13) ===
+WASM binary : /Volumes/Storage/antmath/track3-lattice-sig/target/wasm-simd128/wasm32-unknown-unknown/release/lattice_sig_wasm.wasm (239,980 B = 234.4 KiB)
+Backend     : wasm-simd128
+HTTP server : http://127.0.0.1:57078 (ephemeral localhost)
+
+[PASS] Cookie budget & auth    : JWT=1503 B (sig=885 B), Set-Cookie=1554 B (< 4096 B, 2542 B headroom), sign=225.31 ms, verify=33.2 ms
+[PASS] Deterministic VRF jti   : b1ce2d03f43c8160ac31eebba135e4fa27291dda9ef78f55067b717bddd846ba (identical across 2 distinct randomized tokens)
+[PASS] Zero-downtime rotation  : overlap Key1+Key2 both 200 OK -> revoke Key1 -> Key2=200 OK, Key1=401 (unknown_kid)
+[PASS] Malformed login 400s    : empty, whitespace, invalid UTF-8, bad JSON, null, array & duplicate-key login bodies rejected cleanly (7/7 HTTP 400)
+[PASS] Adversarial HTTP 401s   : expired, frac-exp, rounding-frac-exp, underflow-iat, future-nbf, bad-nbf, wrong-aud, wrong-iss, crit-hdr, bad-utf8, nested-dup-json, lone-surrogate, tampered-payload, flipped-sig, non-canonical-b64url & missing-cookie (16/16 rejected with 401)
+[PASS] Clean shutdown & scrub  : HTTP server closed, all WASM handles freed, 0 seed residue in linear memory & host buffers scrubbed

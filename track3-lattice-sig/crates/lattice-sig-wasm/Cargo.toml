@@ -1,0 +1,18 @@
+[package]
+name = "lattice-sig-wasm"
+version.workspace = true
+description = "Zero-dependency WebAssembly (wasm32-unknown-unknown) ABI for lattice-sig Protocol v2 PQ signatures and PQ-JWTs"
+license.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+lattice-sig = { version = "0.2.0", path = "../lattice-sig" }
+vrf-primitives = { version = "0.2.0", path = "../vrf-primitives" }
+
+[lints.rust]
+missing_docs = "warn"

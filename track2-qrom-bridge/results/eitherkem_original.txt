@@ -1,0 +1,27 @@
+=== Verbatim 000024 checks.py ===
+EitherKEM-1
+  1452411 bytes; the LWE component adds 79912 + 80560, or 12.4%
+  noise has standard deviation 120; failure at most 2^-202.35
+  Prange's algorithm needs 2^246.1 tries
+  J =       1, proved bound / claimed bound: classical 0.72 from decoding and 0.90 from LWE, quantum 0.36 from LWE
+  J = 1048576, proved bound / claimed bound: classical 0.67 from decoding and 0.91 from LWE, quantum 0.36 from LWE
+EitherKEM-3
+  3138884 bytes; the LWE component adds 133160 + 107288, or 8.3%
+  noise has standard deviation 91; failure at most 2^-356.45
+  Prange's algorithm needs 2^330.1 tries
+  J =       1, proved bound / claimed bound: classical 0.80 from decoding and 0.60 from LWE, quantum 0.42 from LWE
+  J = 1048576, proved bound / claimed bound: classical 0.73 from decoding and 0.95 from LWE, quantum 0.53 from LWE
+EitherKEM-5
+  5949140 bytes; the LWE component adds 208040 + 134042, or 6.1%
+  noise has standard deviation 102; failure at most 2^-282.62
+  Prange's algorithm needs 2^426.3 tries
+  J =       1, proved bound / claimed bound: classical 0.67 from decoding and 0.60 from LWE, quantum 0.50 from LWE
+  J = 1048576, proved bound / claimed bound: classical 0.68 from decoding and 0.73 from LWE, quantum 0.55 from LWE
+
+=== Verbatim 000024 estimate.py ===
+level 1 classical  primal  784 (block size 2685)  dual  778 (block size 2666)
+level 1 quantum    primal  711 (block size 2685)  dual  706 (block size 2666)
+level 3 classical  primal 1047 (block size 3588)  dual 1040 (block size 3564)
+level 3 quantum    primal  950 (block size 3588)  dual  944 (block size 3564)
+level 5 classical  primal 1341 (block size 4594)  dual 1332 (block size 4563)
+level 5 quantum    primal 1217 (block size 4594)  dual 1209 (block size 4563)

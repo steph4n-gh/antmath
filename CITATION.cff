@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: "antmath: Independent Cryptanalysis, Formal Lean 4 QROM Bridges, and Hardened PQ Libraries for anthropics/crypto-notes"
+message: "If you use these Lean 4 formal proofs, numerical verification suites, companion paper, or PQ libraries in your research, please cite this repository."
+type: software
+version: 0.1.0
+date-released: 2026-12-23
+license: MIT
+authors:
+  - alias: steph4n-gh
+repository-code: "https://github.com/steph4n-gh/antmath"
+keywords:
+  - post-quantum cryptography
+  - quantum random oracle model
+  - lean4
+  - formal verification
+  - eitherkem
+  - faest
+  - mqom
+  - sdith
+  - lattice-vrf
+  - side-channel
+references:
+  - type: software
+    title: "anthropics/crypto-notes"
+    authors:
+      - name: "Anthropic Cryptography Research"
+    commit: "a9d52cd52f439085d5bcb306a8c318cd258878e9"
+    url: "https://github.com/anthropics/crypto-notes"

@@ -1,0 +1,85 @@
+================================================================================================
+TRACK 2: EITHERKEM (000024) + ZERO-QRAM SEGMENT O2H (000103) + WALK OBSTRUCTIONS
+================================================================================================
+
+[1] VERBATIM REPRODUCTION OF 000024/code/checks.py AND estimate.py (SANITY CHECK)
+------------------------------------------------------------------------------------------------
+EitherKEM-1: 1,452,411 B (LWE 79,912 + 80,560 = 160,472 B, 12.4%) | fail <= 2^-202.35 (sd=120) | core-SVP cl=778 qu=706
+  J=      1: cl_dec=0.72 (W=2^168), cl_lwe=0.90 (W=2^188), qu_lwe=0.36 vs 2.1*sqrt(gamma) (W=2^257)
+  J=1048576: cl_dec=0.67 (W=2^186), cl_lwe=0.91 (W=2^206), qu_lwe=0.36 vs 2.1*sqrt(gamma) (W=2^275)
+EitherKEM-3: 3,138,884 B (LWE 133,160 + 107,288 = 240,448 B, 8.3%) | fail <= 2^-356.45 (sd=91) | core-SVP cl=1040 qu=944
+  J=      1: cl_dec=0.80 (W=2^233), cl_lwe=0.60 (W=2^250), qu_lwe=0.42 vs 2.1*sqrt(gamma) (W=2^351)
+  J=1048576: cl_dec=0.73 (W=2^251), cl_lwe=0.95 (W=2^267), qu_lwe=0.53 vs 2.1*sqrt(gamma) (W=2^368)
+EitherKEM-5: 5,949,140 B (LWE 208,040 + 134,042 = 342,082 B, 6.1%) | fail <= 2^-282.62 (sd=102) | core-SVP cl=1332 qu=1209
+  J=      1: cl_dec=0.67 (W=2^299), cl_lwe=0.60 (W=2^317), qu_lwe=0.50 vs 2.1*sqrt(gamma) (W=2^450)
+  J=1048576: cl_dec=0.68 (W=2^317), cl_lwe=0.73 (W=2^334), qu_lwe=0.55 vs 2.1*sqrt(gamma) (W=2^467)
+
+[2] ZERO-QRAM 000103 AmplifiedSegment / TransformBySegment (E.finds mu, 0 QRAM): adv <= 1.0 * gamma
+------------------------------------------------------------------------------------------------
+Set               J |      Orig 000024 |   Segment (0 QRAM) |   Savings | core-SVP qu / W_max
+------------------------------------------------------------------------------------------------
+EitherKEM-1       1 | 2^257 (2.1*sq)   | 2^238 (237.07)    |  +19 bits | 2^706 / 2^326
+EitherKEM-1 1048576 | 2^275 (2.1*sq)   | 2^256 (255.07)    |  +19 bits | 2^706 / 2^326
+EitherKEM-3       1 | 2^351 (2.1*sq)   | 2^321 (320.28)    |  +30 bits | 2^944 / 2^459
+EitherKEM-3 1048576 | 2^368 (2.1*sq)   | 2^338 (337.94)    |  +30 bits | 2^944 / 2^459
+EitherKEM-5       1 | 2^450 (2.1*sq)   | 2^409 (408.94)    |  +41 bits | 2^1209 / 2^558
+EitherKEM-5 1048576 | 2^467 (2.1*sq)   | 2^427 (426.23)    |  +40 bits | 2^1209 / 2^558
+
+  Lean 4 Discharged Level-1 Segment Precondition Verification (J = 2^20, continuous boundary grid):
+    max Z / gamma        = 2^+137.52  (Lean h_Z     <= 2^+138.00)  [PASS]
+    max p_unif / gamma   = 2^-101.39  (Lean h_punif <= 2^-90.00)   [PASS]
+    max fa_seg / gamma   = 2^ -99.29  (Lean h_fa    <= 2^-25.00)   [PASS]
+    max tail_err / gamma = 2^ -64.78  (Lean h_tail  <= 2^-60.00)   [PASS]
+    max Delta            = 2^ +66.10  (Lean ceiling <= 2^66.20)    [PASS]
+    max T_ext / T_run    = 3.000931    (Lean mult    <= 3.020000)   [PASS]
+
+[3] 000103 DetectingCircuit WALK ANALYSIS (SERIALIZED OVERFLOW vs SUB-LAYER SPLITTING vs SEGMENT)
+------------------------------------------------------------------------------------------------
+  EitherKEM-1 (m=256):
+    Serialized thm:fo-walk (250*Q^2/2^m)          : J=1 => 2^-46.62, J=2^20 => 2^-27.62 [safe (but p_unif=2^-32.6)]
+    Parallel BlockSetting + W_b=ceil(Q/Delta) split: J=2^20 => 2^-92.94 [avoids FA overflow, but unproved in 000103 + needs QRAM + 1-bit breaks Hybrid!]
+    ZERO-QRAM AmplifiedSegment (13*d*Q/2^m)       : J=2^20 => 2^-99.29 [ALWAYS SAFE, 0 QRAM, E.finds mu!]
+  EitherKEM-3 (m=320):
+    Serialized thm:fo-walk (250*Q^2/2^m)          : J=1 => 2^+18.19, J=2^20 => 2^+37.19 [OVERFLOWS >1!]
+    Parallel BlockSetting + W_b=ceil(Q/Delta) split: J=2^20 => 2^-90.71 [avoids FA overflow, but unproved in 000103 + needs QRAM + 1-bit breaks Hybrid!]
+    ZERO-QRAM AmplifiedSegment (13*d*Q/2^m)       : J=2^20 => 2^-98.48 [ALWAYS SAFE, 0 QRAM, E.finds mu!]
+  EitherKEM-5 (m=400):
+    Serialized thm:fo-walk (250*Q^2/2^m)          : J=1 => 2^+67.45, J=2^20 => 2^+86.45 [OVERFLOWS >1!]
+    Parallel BlockSetting + W_b=ceil(Q/Delta) split: J=2^20 => 2^-104.57 [avoids FA overflow, but unproved in 000103 + needs QRAM + 1-bit breaks Hybrid!]
+    ZERO-QRAM AmplifiedSegment (13*d*Q/2^m)       : J=2^20 => 2^-113.21 [ALWAYS SAFE, 0 QRAM, E.finds mu!]
+
+Key Headline Result (Eliminating the Level-1 -> Level-3 Penalty with ZERO QRAM):
+  - Original 000024 needed EitherKEM-3 (3,138,884 B = 3.14 MB) for linear AES-128.
+  - With ZERO-QRAM 000103 AmplifiedSegment / TransformBySegment, EitherKEM-1
+    (1,452,411 B = 1.45 MB) achieves STRICT linear-in-gamma security (adv <= 1.0 * gamma):
+    * Bandwidth saved: 1,686,473 B (53.7% smaller than 3.14 MB)
+    * Quantum LWE hardness saved: 19 bits (J=1: 2^257 -> 2^238) / 19 bits (J=2^20: 2^275 -> 2^256)!
+
+[4] LWE COMPONENT SHRINKING STUDY FOR EITHERKEM-1 (000059-VERIFIED + ZERO-QRAM SEGMENT)
+------------------------------------------------------------------------------------------------
+    n eta    n0    r0   lgL    fail |    LWE B   Total B   %SK |   Seg J1/20 | Wmax SVP_q SVP/Seg20
+------------------------------------------------------------------------------------------------
+ 3072   3  2838  3110 26.44 2^-210.1 |  160,472 1,452,411 12.4% | 240 / 258   |  300   690     2.67x
+ 2560   3  2346  2598 25.96 2^-255.0 |  133,848 1,425,787 10.4% | 239 / 257   |  301   558     2.17x
+ 2048   3  1854  2086 25.41 2^-321.9 |  107,224 1,399,163  8.3% | 238 / 256   |  301   429     1.68x
+ 2048   2  1914  2086 19.46 2^-744.6 |  107,224 1,399,163  8.3% | 233 / 251   |  303   424     1.69x
+ 1792   2  1662  1830 19.27 2^-828.6 |   93,912 1,385,851  7.3% | 232 / 250   |  303   361     1.44x
+ 1536   2  1414  1574 19.00 2^-912.5 |   80,600 1,372,539  6.2% | 232 / 250   |  303   299     1.20x
+
+[5] DECODING BRANCH: HONEST COMPARISON OF 000021 (OneCircuitAttackers) vs 000060
+------------------------------------------------------------------------------------------------
+EitherKEM-1 (code n=127,488, r=64,044, t=248):
+  000021 GeneralQuantumAttackers (sqrt(gamma)):   margins = 48 b (J=1) / 17 b (J=2^20)
+  000021 OneCircuitAttackers (ALREADY linear!):   margins = 40 b (J=1) / 27 b (J=2^20)
+  000021 longer.py code inflation:                +17,920 extra columns (n -> 145,408)
+  000060 SearchToDecision extra parity checks:    +304 checks (L=152, mixing=2^43.9 gates, Prange loss 1.70 b)
+EitherKEM-3 (code n=216,576, r=108,677, t=332):
+  000021 GeneralQuantumAttackers (sqrt(gamma)):   margins = 65 b (J=1) / 34 b (J=2^20)
+  000021 OneCircuitAttackers (ALREADY linear!):   margins = 55 b (J=1) / 44 b (J=2^20)
+  000021 longer.py code inflation:                +22,848 extra columns (n -> 239,424)
+  000060 SearchToDecision extra parity checks:    +432 checks (L=216, mixing=2^45.9 gates, Prange loss 1.90 b)
+EitherKEM-5 (code n=364,544, r=182,739, t=428):
+  000021 GeneralQuantumAttackers (sqrt(gamma)):   margins = 95 b (J=1) / 62 b (J=2^20)
+  000021 OneCircuitAttackers (ALREADY linear!):   margins = 84 b (J=1) / 73 b (J=2^20)
+  000021 longer.py code inflation:                +29,376 extra columns (n -> 393,920)
+  000060 SearchToDecision extra parity checks:    +562 checks (L=281, mixing=2^47.8 gates, Prange loss 1.90 b)

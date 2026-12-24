@@ -1,0 +1,7 @@
+rsaz_1024_mul_avx2+0x8e6: mov r15,QWORD PTR [rax-0x30] (once; return at rsaz_1024_mul_avx2+0x0)
+rsaz_1024_mul_avx2+0x8ea: mov r14,QWORD PTR [rax-0x28] (once; return at rsaz_1024_mul_avx2+0x0)
+rsaz_1024_mul_avx2+0x8ee: mov r13,QWORD PTR [rax-0x20] (once; return at rsaz_1024_mul_avx2+0x0)
+rsaz_1024_mul_avx2+0x8f2: mov r12,QWORD PTR [rax-0x18] (once; return at rsaz_1024_mul_avx2+0x0)
+rsaz_1024_mul_avx2+0x8f6: mov rbp,QWORD PTR [rax-0x10] (once; return at rsaz_1024_mul_avx2+0x0)
+rsaz_1024_mul_avx2+0x8fa: mov rbx,QWORD PTR [rax-0x8] (once; return at rsaz_1024_mul_avx2+0x0)
+lint_ext.py: 1 entries, 477 instructions, 6 listed

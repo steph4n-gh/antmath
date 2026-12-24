@@ -1,0 +1,2 @@
+_gcry_chacha20_amd64_avx2_blocks8+0x66b: leave (once; return at _gcry_chacha20_amd64_avx2_blocks8+0x0)
+lint_ext.py: 1 entries, 309 instructions, 1 listed

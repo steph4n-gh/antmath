@@ -1,0 +1,283 @@
+{
+  "lattice_vrf_barrier": {
+    "statevector_max_err": 5.551115123125783e-17,
+    "rows": [
+      {
+        "label": "Cat-5 Step 7 (r=8*33=264), t=1 (q=2,d=2)",
+        "r_digits": 264,
+        "r_thm4": 255,
+        "lg_W": 5.68,
+        "lg_actual": -132.0,
+        "lg_static_cor128": -248.32,
+        "lg_static_walk": -244.36,
+        "lg_static_seg_d2": -244.01,
+        "lg_orig_000013": -124.66,
+        "beats_cor128_bits": 116.32
+      },
+      {
+        "label": "Cat-5 Step 7 (r=264), W=2^128 (t=2^124)",
+        "r_digits": 264,
+        "r_thm4": 255,
+        "lg_W": 128.0,
+        "lg_actual": -70.0,
+        "lg_static_cor128": -126.0,
+        "lg_static_walk": -122.05,
+        "lg_static_seg_d2": -121.69,
+        "lg_orig_000013": -63.5,
+        "beats_cor128_bits": 56.0
+      },
+      {
+        "label": "Cat-3 Step 7 (r=200), W=2^96  (t=2^92)",
+        "r_digits": 200,
+        "r_thm4": 199,
+        "lg_W": 96.0,
+        "lg_actual": -54.0,
+        "lg_static_cor128": -102.0,
+        "lg_static_walk": -98.05,
+        "lg_static_seg_d2": -97.69,
+        "lg_orig_000013": -51.5,
+        "beats_cor128_bits": 48.0
+      },
+      {
+        "label": "Cat-1 Step 7 (r=136), W=2^64  (t=2^60)",
+        "r_digits": 136,
+        "r_thm4": 135,
+        "lg_W": 64.0,
+        "lg_actual": -38.0,
+        "lg_static_cor128": -70.0,
+        "lg_static_walk": -66.05,
+        "lg_static_seg_d2": -65.69,
+        "lg_orig_000013": -35.5,
+        "beats_cor128_bits": 32.0
+      },
+      {
+        "label": "Cat-1 Step 7 (r=136), W=2^77  (t=2^73)",
+        "r_digits": 136,
+        "r_thm4": 135,
+        "lg_W": 77.0,
+        "lg_actual": -31.5,
+        "lg_static_cor128": -57.0,
+        "lg_static_walk": -53.05,
+        "lg_static_seg_d2": -52.69,
+        "lg_orig_000013": -29.0,
+        "beats_cor128_bits": 25.5
+      }
+    ]
+  },
+  "lattice_vrf_sponge": {
+    "Cat-1": {
+      "SHAKE128 + full pk (shipped Cat-1)": {
+        "rate": 168,
+        "capacity": 256,
+        "pk_absorbed_bytes": 323328,
+        "blocks_per_call": {
+          "b": 3296,
+          "out": 1925,
+          "coins": 5583,
+          "chal": 6683
+        },
+        "calls_2k1_per_call": {
+          "b": 6591,
+          "out": 3849,
+          "coins": 11165,
+          "chal": 13365
+        },
+        "proof_k_t3": 42019,
+        "proof_2k1_t3": 84030,
+        "lg_dist_000012_t3": -3.88,
+        "lg_dist_000094_k_t3": -5.05,
+        "lg_dist_000094_2k1_t3": -3.56
+      },
+      "SHAKE256 + full pk": {
+        "rate": 136,
+        "capacity": 512,
+        "pk_absorbed_bytes": 323328,
+        "blocks_per_call": {
+          "b": 4072,
+          "out": 2378,
+          "coins": 6896,
+          "chal": 8255
+        },
+        "calls_2k1_per_call": {
+          "b": 8143,
+          "out": 4755,
+          "coins": 13791,
+          "chal": 16509
+        },
+        "proof_k_t3": 51903,
+        "proof_2k1_t3": 103798,
+        "lg_dist_000012_t3": -131.42,
+        "lg_dist_000094_k_t3": -132.6,
+        "lg_dist_000094_2k1_t3": -131.1
+      },
+      "SHAKE256 + 64B pk_hash": {
+        "rate": 136,
+        "capacity": 512,
+        "pk_absorbed_bytes": 64,
+        "blocks_per_call": {
+          "b": 1695,
+          "out": 1,
+          "coins": 4519,
+          "chal": 5878
+        },
+        "calls_2k1_per_call": {
+          "b": 3389,
+          "out": 1,
+          "coins": 9037,
+          "chal": 11755
+        },
+        "proof_k_t3": 32887,
+        "proof_2k1_t3": 65766,
+        "lg_dist_000012_t3": -132.41,
+        "lg_dist_000094_k_t3": -133.59,
+        "lg_dist_000094_2k1_t3": -132.09
+      }
+    },
+    "Cat-3": {
+      "SHAKE256 + full pk (shipped Cat-3)": {
+        "rate": 136,
+        "capacity": 512,
+        "pk_absorbed_bytes": 671232,
+        "blocks_per_call": {
+          "b": 7827,
+          "out": 4937,
+          "coins": 11848,
+          "chal": 19755
+        },
+        "calls_2k1_per_call": {
+          "b": 15653,
+          "out": 9873,
+          "coins": 23695,
+          "chal": 39509
+        },
+        "proof_k_t3": 107573,
+        "proof_2k1_t3": 215138,
+        "lg_dist_000012_t3": -129.84,
+        "lg_dist_000094_k_t3": -131.02,
+        "lg_dist_000094_2k1_t3": -129.52
+      },
+      "SHAKE256 + 64B pk_hash": {
+        "rate": 136,
+        "capacity": 512,
+        "pk_absorbed_bytes": 64,
+        "blocks_per_call": {
+          "b": 2892,
+          "out": 2,
+          "coins": 6913,
+          "chal": 14820
+        },
+        "calls_2k1_per_call": {
+          "b": 5783,
+          "out": 3,
+          "coins": 13825,
+          "chal": 29639
+        },
+        "proof_k_t3": 68093,
+        "proof_2k1_t3": 136178,
+        "lg_dist_000012_t3": -130.83,
+        "lg_dist_000094_k_t3": -132.01,
+        "lg_dist_000094_2k1_t3": -130.51
+      }
+    },
+    "Cat-5": {
+      "SHAKE256 + full pk (shipped Cat-5)": {
+        "rate": 136,
+        "capacity": 512,
+        "pk_absorbed_bytes": 859136,
+        "blocks_per_call": {
+          "b": 11180,
+          "out": 6318,
+          "coins": 15534,
+          "chal": 31994
+        },
+        "calls_2k1_per_call": {
+          "b": 22359,
+          "out": 12635,
+          "coins": 31067,
+          "chal": 63987
+        },
+        "proof_k_t3": 160082,
+        "proof_2k1_t3": 320156,
+        "lg_dist_000012_t3": -128.98,
+        "lg_dist_000094_k_t3": -130.16,
+        "lg_dist_000094_2k1_t3": -128.66
+      },
+      "SHAKE256 + 64B pk_hash": {
+        "rate": 136,
+        "capacity": 512,
+        "pk_absorbed_bytes": 64,
+        "blocks_per_call": {
+          "b": 4863,
+          "out": 2,
+          "coins": 9217,
+          "chal": 25677
+        },
+        "calls_2k1_per_call": {
+          "b": 9725,
+          "out": 3,
+          "coins": 18433,
+          "chal": 51353
+        },
+        "proof_k_t3": 109547,
+        "proof_2k1_t3": 219086,
+        "lg_dist_000012_t3": -129.8,
+        "lg_dist_000094_k_t3": -130.98,
+        "lg_dist_000094_2k1_t3": -129.48
+      }
+    }
+  },
+  "sylvanite_qprf": {
+    "repro_soundness": {
+      "poprf_stat_only": 95.7,
+      "pw_stat_only": 85.4,
+      "poprf_scan_0": 43.6,
+      "poprf_tree_0": 59.4,
+      "pw_scan_0": 37.9,
+      "pw_tree_0": 52.6,
+      "poprf_own128_tree": 28.9,
+      "pw_own128_tree": 18.6
+    },
+    "corguess_exact_own128": {
+      "poprf": 28.4,
+      "passwords": 18.9
+    },
+    "detecting_walk_fa_blowup": {
+      "at_a_2_96": -8.16,
+      "at_a_2_171": 141.84
+    },
+    "finding_walk_grover_sims": [
+      {
+        "n": 16,
+        "l": 4,
+        "E_find_times_L": 165.19,
+        "loss_times_E_find_L_over_n2": 63.24
+      },
+      {
+        "n": 64,
+        "l": 6,
+        "E_find_times_L": 2288.58,
+        "loss_times_E_find_L_over_n2": 68.17
+      },
+      {
+        "n": 256,
+        "l": 8,
+        "E_find_times_L": 31239.16,
+        "loss_times_E_find_L_over_n2": 69.59
+      }
+    ],
+    "finding_walk_grover_blowups": {
+      "poprf_165_exact": 128.01,
+      "pw_146_exact": 89.01,
+      "poprf_957_cons202": 0.43,
+      "poprf_own128": 54.01
+    },
+    "adaptive_reprogramming_g1_g2": {
+      "lg_l": 213.017,
+      "lg_delta_t1": -106.51,
+      "lg_static_finding_ideal": -192.14,
+      "beats_finding_bits": 85.6,
+      "lg_static_segment_fa": -203.41,
+      "beats_segment_bits": 96.9
+    }
+  }
+}

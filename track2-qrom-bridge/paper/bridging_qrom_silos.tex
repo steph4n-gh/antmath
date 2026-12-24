@@ -1,0 +1,908 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage{placeins}
+\usepackage{hyperref}
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=green!45!black,
+  urlcolor=blue!55!black,
+  pdftitle={Bridging Disconnected QROM Proofs in anthropics/crypto-notes},
+  pdfauthor={Independent Cryptanalysis and Formal Verification Companion Paper}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Adv}{\mathrm{Adv}}
+\newcommand{\TD}{\mathrm{TD}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\pk}{\mathsf{pk}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\braket}[2]{\langle #1 | #2 \rangle}
+\newcommand{\noteid}[1]{\texttt{#1}}
+\newcommand{\leanid}[1]{\texttt{\footnotesize #1}}
+\newcommand{\ub}{\_\allowbreak}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\sloppy
+
+\title{\bfseries\Large Bridging Disconnected QROM Proofs\\in \texttt{anthropics/crypto-notes}\\[6pt]
+\normalsize\normalfont Zero-Floor Multi-Measurement EitherKEM-1, Sharp Interleaved Quantum Combs ($c^* = 1,\,2/\sqrt{3}$),\\
+Adaptive Lattice-VRF Pseudorandomness, Sylvanite~v2, and NIST Round-3 Threshold Signatures}
+
+\author{Independent Cryptanalysis and Formal Verification Companion Paper\\[3pt]
+\footnotesize Pinned upstream: \texttt{anthropics/crypto-notes@a9d52cd52f439085d5bcb306a8c318cd258878e9}\\[1pt]
+\footnotesize Artifacts: \texttt{antmath/track2-qrom-bridge} \& \texttt{track4-nist-qrom} (315 Lean~4 thms; 0 \texttt{sorry}, 0 \texttt{native\_decide})}
+
+\date{December 23, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Anthropic's \texttt{anthropics/crypto-notes} repository (pinned commit \texttt{a9d52cd52f43\allowbreak 9085d5bcb306a8c3\allowbreak 18cd258878e9}, MIT/CC0~1.0 excluding third-party material such as test vectors) splits its post-quantum cryptography into two disconnected groups on the same Lean~4 toolchain: applied constructions, namely \emph{EitherKEM} (\noteid{000024}), Lattice VRF (\noteid{000013}), \emph{Sylvanite} PQ-VOPRF (\noteid{000005}), and live NIST Round-3 Additional Signature protocols \emph{FAEST'} (\noteid{000006}) and threshold \emph{MQOM~3.0 / SDitH~3.0} (\noteid{000008}), alongside sharp QROM theorems, namely constant-loss Walk and zero-QRAM \texttt{AmplifiedSegment} O2H (\noteid{000103}), quantum decoding search-to-decision (\noteid{000060}), and tight quantum sponge indifferentiability (\noteid{000094}).
+
+We close these gaps and characterize the exact mathematical limits across all five schemes using \textbf{315 kernel-verified Lean~4 theorems} across four explicitly separated verification tiers (198 upstream Lean~\texttt{v4.34.1} $\mathbb{C}$-Hilbert circuit, SSA purification, sharp interleaved comb, \noteid{000103} orthogonal-collapse, and \textbf{FAEST' Quantum Message Binding} theorems compiled against unmodified tracked upstream files; 44 standalone Lean~\texttt{v4.37.1} finite-dimensional Hilbert and parameter theorems; 31 standalone Lean~\texttt{v4.37.1} rational certificates; and 42 standalone Lean~\texttt{v4.37.1} NIST Round-3 QROM theorems; all depend only on subsets of Lean's standard axioms) together with nine reproducible Python verification suites:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Zero-floor multi-measurement \emph{EitherKEM-1} without QRAM (Tier~1 Lean~\texttt{v4.34.1}, 96 EitherKEM/Sponge theorems):}
+    Compiling \noteid{000021} \texttt{IsOneCircuit} attackers into zero-QRAM \noteid{000103} \texttt{AmplifiedSegment}, discharging \texttt{SegmentTestBudget} inside \noteid{000024}'s \texttt{Solver} model, and proving a linear-in-$\delta_2$ staging chain (\leanid{game\ub can\ub be\ub staged\ub linear}) yields zero-floor linear AES-128 security ($\Adv \le 2.35\,\gamma$ for $\gamma \le 1/4$, $\Adv \le 4\,\gamma$ for all $\gamma$, where $\gamma$ uses upstream adjusted cost $T' = T + L.d\cdot J + 2^{60}$) directly at unmodified \textbf{EitherKEM-1 (1.45~MB)} rather than \textbf{EitherKEM-3 (3.14~MB)}, saving \textbf{1,686,473~B (53.7\%)} at $W_{\text{LWE}} = 2^{241}/2^{259}$ (16~bits below upstream). A zero-QRAM SSA deferred-measurement purification compiler (\leanid{EitherKEMLevel1General.lean}) lifts this zero-floor security strictly beyond \texttt{IsOneCircuit} across $\texttt{IsOneCircuit} \subsetneq \texttt{IsMultiMeasureOnePhase} \subsetneq \texttt{IsPurifiable}$, excluding only post-prelude classical RAM (\texttt{.load}/\texttt{.store}) and post-prelude \texttt{.ask .decaps}. Tier~3 rational Lean certifies \textbf{EitherKEM-1-Compact} ($n{=}2048,\eta{=}2$, \textbf{1.40~MB}, $-53{,}248$~B, supplied-count CBD(2) Chernoff arithmetic $< 2^{-742}$), and proves three obstructions against \noteid{000103} Walk mode.
+  \item \textbf{Exact universal adaptive-comb constant ($c^*_{\text{asymp}} = 1,\, c^*_{\text{global}} = 2/\sqrt{3}$) in $\mathbb{C}$-Hilbert Lean~\texttt{v4.34.1} (39 Tier~1 + 44 Tier~2 theorems):}
+    On interactive adaptive reprogramming (\noteid{000013} Step~7 and \noteid{000005} $\mathsf{G}_1 \to \mathsf{G}_2$), we prove an unconditional $q_2 = 0$ lower bound $\frac{1}{2}\min(1, 1/\sqrt{\lceil L/q_1\rceil})$ against every CPTP simulator and $\Theta(\min(1,\sqrt{q_{\mathsf{E}} q_1/L}))$ on shared-domain multi-reveals. On domain-separated $[q_{\mathsf{E}}]\times [L]$, Interleaved Fidelity Telescoping eliminates both $\sqrt{q_{\mathsf{E}}}$ and $\sqrt{d}$ at $\sqrt{2\alpha}$, and our new \textbf{Sub-Normalized Projection-World Sharp Interleaved Comb Theorem} (\leanid{Bridges/SharpInterleavedComb.lean}, 4,105 lines over $\mathbb{C}$ for general finite \texttt{AddCommGroup Y}) breaks through the $\sqrt{2}$ Fuchs--van de Graaf barrier: for valid distinct reveals, $L > 0$, any unit state, and any PSD effect (\texttt{IsEffect}), $\TD(\rho_{\text{real}},\rho_{\text{ideal}}) \le \Phi_{\text{sharp}}(\alpha) := (\alpha + \sqrt{4\alpha - 3\alpha^2})/2$ for $\alpha \le 1$ (and $1$ for $\alpha > 1$), $\le \min(1, \frac{2}{\sqrt{3}}\sqrt{\alpha})$ for arbitrary interleaved combs with $q_{\text{rev}} = \infty$, strictly dominating $\sqrt{1-(1-\alpha)^2}$ on $(0,1)$. An explicit $\mathbb{C}$-Hilbert witness ($q_{\mathsf{E}}{=}1,q_1{=}1,q_{\text{rev}}{=}1$) satisfies $p_{\text{real}} - p_{\text{ideal}} \ge \Phi_{\text{sharp}}(1/L) - \frac{1}{L(M-1)}$ in Lean~\texttt{v4.34.1}, closing both universal constants to \textbf{zero gap}: $c^*_{\text{asymp}} = 1$ and $c^*_{\text{global}} = 2/\sqrt{3} \approx 1.1547005$ (exact at $L{=}3, M{\to}\infty$).
+  \item \textbf{Lattice VRF (\noteid{000013}) +128.5-bit sponge win and fully adaptive \texttt{Pseudorandom} (19 Tier~1 \noteid{000103} theorems):}
+    Replacing Category-1 \texttt{SHAKE128 + full pk} with \texttt{SHAKE256 + 64\,B pk\_hash} gains \textbf{+128.5~bits} in the \noteid{000094} upper-bound formula ($2^{-5.05}\to 2^{-133.59}$ native $k$; $2^{-3.56}\to 2^{-132.09}$ per-call $2k{-}1$) and cuts sponge blocks by \textbf{21.7\%} at zero extra proof bytes. For \noteid{000013} \texttt{Pseudorandom}, an independent-table \texttt{d\_alt} coupling and \leanid{Bridges/AdaptiveOrthogonalPR.lean} (directly invoking \noteid{000103} \texttt{advantage\_le\_weight} and proving the uniform single-point reprogramming bijection) lift linear Step~7 to $C$ fully adaptive challenges at $\le 40 C d q / 2^{m\beta} \le 10 C W / 2^{m\beta}$ with zero $|\cX|$ or Coron loss.
+  \item \textbf{Sylvanite (\noteid{000005}) four-fold obstruction, Sylvanite~v2 blueprint, and Counter-Domain-Separated salting:}
+    Four obstructions block static \noteid{000103} extractors under \noteid{000005}'s original hybrid order. Flipping the hybrid order with an oblivious QPRF ($\lambda_{\text{PRF}} \ge 160$\,b Regime~A; $192$\,b Regime~B $n.\text{eval}{=}2^{63}$) and statistically-hiding key proof ($\lambda_{\text{ZK}} \ge 128$\,b) lifts \texttt{P192T}'s QROM bounds from $2^{28.9}/2^{18.6}$ to $2^{96.9}$ POPRF and $2^{86.7}$ (Regime~A) / $2^{86.6}$ (Regime~B) Passwords across all four suites (with unchanged \noteid{000005} cut-and-choose server verifiability and blinding-layer redesign requirements). Adding an explicit public 64-bit monotonic server-side session counter \texttt{ctr} (an additional protocol requirement) to Salted Sylvanite saves $\sqrt{q_{\mathsf{E}}} = 31.5$~bits, making $s=128$\,b non-vacuous ($2^{-15.50}$) and $s=192$\,b reach $2^{-47.50}$.
+  \item \textbf{Live NIST PQC Round-3 QROM breakthroughs (\noteid{000006} FAEST' \& \noteid{000008} Threshold MQOM~3.0 / SDitH~3.0; 44 Tier~1 $\mathbb{C}$-Hilbert + 42 Track~4 Lean~\texttt{v4.37.1} theorems):}
+    A zero-QRAM Pascal + Hockey-Stick compressed-oracle proof---now formalized \textbf{end-to-end over $\mathbb{C}$} directly against unmodified \noteid{000017} \texttt{Shared.Quantum.Compressed} in \leanid{Bridges/FaestQuantumBindingHilbert.lean} (44 Tier~1 theorems, upgrading \texttt{Transition.lean:108--109} from $\sqrt{8p}$ to sharp $\sqrt{6p}$ for monotone/empty-cell properties $\neg P(\mathrm{update}\;D\;x\;\mathrm{none})$ over every finite \texttt{AddCommGroup Y} with zero character theory, covering fixed-schedule interleaved \texttt{TwoOracleAlgorithm} and superposition \texttt{either} queries, and certifying $< 1/2$ in $\mathbb{R}$ at integer-exponent budgets $q \le 2^{59}/2^{91}/2^{122}$ with $\mathrm{ext}=\sqrt{2/2^\lambda}$ and $H_0$ extraction instantiated; external \noteid{000006} \texttt{Spec/Binding.lean:21--25}, \texttt{Spec/Scheme.lean:120--139}, \texttt{Binding/Verify.lean:15--71,114--150} correspondence)---lifts \noteid{000006} FAEST' quantum message binding from generic BHT $2^{\lambda/3}$ ($2^{42.67}/2^{64.00}/2^{85.33}$) to Python-computed conservative $6m$ crossings \textbf{$2^{59.25} / 2^{91.05} / 2^{122.90}$} (\textbf{+16.59 / +27.05 / +37.57~bits}; simulated up to $\mathbb{F}_{16}$ dim $235{,}824$). For classical-only \noteid{000008}, Form-(T) zero-algebra XOR decoys and constructive $\mathbb{F}_2$ Form-(V) kernel decoys ($\dim\ker(M_{\mathrm{rnd}}) \ge 240$) deliver the first tight QROM presignature-to-key-only bounds $\varepsilon_{\mathsf{pre}}$: SDitH~3.0 $2^{54}/2^{53}/2^{52}$, MQOM one-tree $2^{53}/2^{53}/2^{52}$ (apples-to-apples with FAEST' $\varepsilon_{\mathsf{pre}}$), and four honest \noteid{000103} regimes rescuing flagship MQOM correlated trees (exact $2\nu{=}8 \Rightarrow 64\times$ quadratic QPGOW scaling) from naive AHU collapse ($>1$ at $2^{24}/2^{23}/2^{22}$) by \textbf{+25.5~b} (Clock Detection $2^{48}/2^{47}/2^{46}$), \textbf{+23.4~b} (Clock Search $2^{46}/2^{45}/2^{44}$), and \textbf{+11.5--12.6~b} zero-QRAM (\texttt{AmplifiedSegment} $2^{35}/2^{34}/2^{34}$ det.\ and $2^{34}/2^{33}/2^{33}$ ext.), plus a \noteid{000094} SHAKE256 MPC stream upgrade ($30\theta$, joint $c{=}256$ vs.\ $c{=}512$, mandatory 256-bit seeds), a FAEST' repeated-message vacuity fix ($2^{41}$), and an adaptive two-message backward-teleportation counterexample on deterministic FAEST.
+\end{enumerate}
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Introduction, Silo Architecture, and Verification Taxonomy}
+\label{sec:intro}
+
+Anthropic's \texttt{anthropics/crypto-notes} repository~\cite{AnthropicNotes} (commit \texttt{a9d52cd52f439085\allowbreak d5bcb306a8c318cd\allowbreak 258878e9}, MIT/CC0~1.0 excluding third-party material such as published test vectors per \texttt{README.md:3--5}; pull requests and issues disabled) ships two separate collections of Lean~4 proofs on the same Lean~\texttt{v4.34.1} toolchain. The first group contains applied post-quantum schemes: \emph{EitherKEM} (\noteid{000024}), a hybrid combining code-based \emph{ShannonKEM} (\noteid{000021}) with plain-LWE FO-KEM (\noteid{000059}); a pure-integer Lattice VRF (\noteid{000013}); \emph{Sylvanite} PQ-VOPRF (\noteid{000005}); and live NIST Round-3 Additional Signature protocols \emph{FAEST'} (\noteid{000006}) and threshold \emph{MQOM~3.0 / SDitH~3.0} (\noteid{000008}). These schemes rely on classical random-oracle proofs, square-root O2H bounds~\cite{AHU19,BHHHP19}, generic BHT collisions, and an earlier sponge bound (\noteid{000012}). The second group contains sharper QROM tools: constant-loss Walk and zero-QRAM \texttt{AmplifiedSegment} O2H (\noteid{000103}, building on measure-rewind-extract~\cite{GLX24}), parallel phase-accumulation decoding search-to-decision (\noteid{000060}), and tight quantum sponge indifferentiability (\noteid{000094}).
+
+\begin{figure}[!tb]
+\centering
+\begin{tikzpicture}[
+  scale=0.92, transform shape,
+  font=\scriptsize,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=4pt, minimum height=0.85cm},
+  silo1/.style={box, fill=blue!6, draw=blue!55!black, text width=3.3cm},
+  silo2/.style={box, fill=green!7, draw=green!45!black, text width=3.3cm},
+  result/.style={box, fill=orange!8, draw=orange!60!black, text width=5.0cm},
+  arrow/.style={-{Stealth[length=5pt]}, thick},
+  darrow/.style={-{Stealth[length=5pt]}, thick, dashed}
+]
+  \node[silo1] (ek) {\textbf{\noteid{000024} EitherKEM}\\(\noteid{000021} + \noteid{000059})\\Orig: $2.1\sqrt{\gamma}$, 3.14~MB L3};
+  \node[silo1, below=0.90cm of ek] (vrf) {\textbf{\noteid{000013} Lattice VRF}\\Cat-1 \texttt{SHAKE128} ($2^{-3.88}$)\\Step~7 $\sqrt{W/2^{m\beta}}$};
+  \node[silo1, below=0.90cm of vrf] (syl) {\textbf{\noteid{000005} Sylvanite}\\Power-res.\ \texttt{qprf} ($2^{28.9}$)\\66.8\,b QROM gap};
+
+  \node[silo2, right=1.55cm of ek] (o2h) {\textbf{\noteid{000103} Linear O2H}\\Zero-QRAM \texttt{AmplifiedSegment}\\\texttt{gap\_le\_weight}};
+  \node[silo2, right=1.55cm of vrf] (spg) {\textbf{\noteid{000094} QuantumSponge}\\Tight $15q\sqrt{(q{+}4)/2^c}$\\on \texttt{SHAKE256}};
+  \node[silo2, right=1.55cm of syl] (ft) {\textbf{Sharp Projection Comb}\\+ Hybrid-Order Flip\\($c^*=1,\,2/\sqrt{3}$; 0 $\sqrt{q_{\mathsf{E}}},\sqrt{d}$)};
+
+  \node[result, right=1.0cm of o2h] (rek) {\textbf{Tier~1 Lean \texttt{v4.34.1} (198 thms)}\\Zero-floor \texttt{EitherKEM-1} (1.45~MB)\\Sharp Comb + Adapt.\ \texttt{PR} + FAEST'\\Tier~3: 1.40~MB Compact};
+  \node[result, right=1.0cm of spg] (rvrf) {\textbf{Tier~1 + Track~4 (42 thms)}\\+128.5\,b sponge; FAEST' +16.6--37.6\,b\\\noteid{000008} SDitH $2^{54}$ / MQOM +25.5\,b\\Adaptive \texttt{PR}: $40Cdq/2^{m\beta}$};
+  \node[result, right=1.0cm of ft] (rsyl) {\textbf{Tier~2 (44) + Tier~3 (31 thms)}\\Sylvanite~v2: $2^{96.9}$ POPRF / $2^{86.6}$ PW\\Counter-DS Salt: $+31.5$\,b\\($s{=}128$ non-vac, $s{=}192$ safe)};
+
+  \draw[arrow, blue!55!black] (ek) -- (o2h);
+  \draw[arrow, green!45!black] (o2h) -- (rek);
+  \draw[arrow, blue!55!black] (vrf) -- (spg);
+  \draw[arrow, green!45!black] (spg) -- (rvrf);
+  \draw[darrow, red!65!black] (o2h.south west) to[out=-155,in=20] node[midway,fill=white,inner sep=1.2pt,font=\tiny,text=red!65!black]{Static fails Step~7} (vrf.north east);
+  \draw[arrow, green!45!black] (o2h.south east) to[out=-30,in=155] (rvrf.north west);
+  \draw[darrow, red!65!black] (syl) -- node[above=3pt,fill=white,inner sep=1pt,font=\tiny,text=red!65!black]{4 obstructions} (ft);
+  \draw[arrow, green!45!black] (ft) -- (rsyl);
+  \draw[arrow, green!45!black] (ft.north east) to[out=35,in=-145] (rvrf.south west);
+\end{tikzpicture}
+\caption{Bridge architecture across \texttt{anthropics/crypto-notes}. Solid arrows denote verified positive reductions; dashed red arrows denote proved obstructions against static \noteid{000103} O2H on interactive adaptive reprogramming (\noteid{000013} Step~7 and \noteid{000005} $\mathsf{G}_1 \to \mathsf{G}_2$).}
+\label{fig:arch}
+\end{figure}
+
+Attempting to wire Silo~2 into Silo~1 exposes a clean static-versus-adaptive dichotomy (Figure~\ref{fig:arch}). On static-oracle schemes (\noteid{000024} EitherKEM and \noteid{000013} sponge / hidden-$d^*$ \texttt{Pseudorandom}), zero-QRAM \noteid{000103} and \noteid{000094} deliver direct, machine-checked gains. On interactive adaptive-reprogramming hops (\noteid{000013} \texttt{Secrecy} Step~7 and \noteid{000005} \texttt{qprf} $\mathsf{G}_1 \to \mathsf{G}_2$), static linear O2H fails against every quantum simulator, whereas purified fidelity telescoping and a hybrid-order flip resolve both the interleaved quantum-comb loss and Sylvanite's 66.8-bit QROM collapse.
+
+\subsection{Four-Tier Formal Verification Taxonomy}
+\label{sec:taxonomy}
+
+We do not treat all 315 Lean~4 theorems as equivalent. Table~\ref{tab:tiers} separates our formalization into four tiers across \texttt{track2-qrom-bridge/} (273 theorems) and \texttt{track4-nist-qrom/} (42 theorems) according to what each Lean kernel directly checks and what remains outside its formal scope. Every audited theorem across all four tiers depends only on subsets of Lean's standard axioms \texttt{[propext, Classical.choice, Quot.sound]} (12 depend on zero axioms), with zero \texttt{sorry}, zero \texttt{native\_decide}/\texttt{Lean.ofReduceBool}, and zero custom axioms.
+
+\begin{table}[!tbp]
+\centering
+\caption{Exact verification taxonomy of all 315 kernel-verified Lean~4 theorems across \texttt{antmath/track2-qrom-bridge} (273) and \texttt{antmath/track4-nist-qrom} (42).}
+\label{tab:tiers}
+\scriptsize
+\renewcommand{\arraystretch}{0.88}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}L{2.70cm}L{1.25cm}rL{5.55cm}L{5.55cm}@{}}
+\toprule
+\textbf{Tier \& Directory} & \textbf{Lean} & \textbf{Thms} & \textbf{What Is Formalized in Lean} & \textbf{What Is Outside Lean Scope} \\
+\midrule
+\textbf{Tier~1:} Upstream $\mathbb{C}$-Hilbert Bridge (\texttt{\tiny upstream-lean-bridge/}) & \texttt{v4.34.1} + Mathlib + \noteid{000017} & \textbf{198} & Direct $\mathbb{C}$-Hilbert circuit reductions, zero-QRAM SSA deferred-measurement purification (\noteid{000021}/\noteid{000024}/\noteid{000059}/\noteid{000094}/\noteid{000103}, 96 thms), \textbf{end-to-end $\mathbb{C}$-Hilbert Sharp Interleaved Comb Theorem + witness} (\texttt{SharpInterleavedComb.lean}, 39 thms), \noteid{000103} orthogonal challenge collapse + single-point reprogramming bijection (\texttt{AdaptiveOrthogonalPR.lean}, 19 thms), and \textbf{end-to-end $\mathbb{C}$-Hilbert FAEST' QMB} (\texttt{FaestQuantum\allowbreak BindingHilbert.lean}, 44 thms: monotone $\sqrt{6p}$ upgrade over \texttt{Transition.lean:108--109} requiring $\neg P(\mathrm{update}\;D\;x\;\mathrm{none})$, Pascal + Hockey-Stick vs.\ classical RO averaging, fixed-schedule \texttt{TwoOracleAlgorithm} \& superposition \texttt{either}, 9 $\mathbb{R}$ $< 1/2$ certs at $2^{59}/2^{91}/2^{122}$). 11 modules, 21,936 lines, 0 modified tracked upstream files; 194/198 no \texttt{SegmentTestBudget}; zero Level-1 floor. & EitherKEM excludes post-prelude RAM (\texttt{.load}/\texttt{.store}) and \texttt{.ask .decaps} (sufficient construction, not impossibility); \texttt{SharpInterleavedComb.lean} uses compressed-oracle \texttt{runReal}/\texttt{runIdeal} (binary classical-RO averaging verified to $2.08{\times}10^{-17}$, cyclic $M{\le}5$ isometry to $4.44{\times}10^{-16}$) and bounds \texttt{IsEffect P}; \texttt{AdaptiveOrthogonalPR.lean} assumes \texttt{htele} and leaves interactive \noteid{000013} \texttt{Prove} / deterministic-real vs.\ cached-ideal \texttt{Challenge} (\texttt{System.lean:95--98}) / \texttt{Fresh} \texttt{d\_alt} coupling to prose; \texttt{FaestQuantum\allowbreak BindingHilbert.lean} compiles inside \noteid{000017} without cross-importing \noteid{000006} (game, \texttt{verifyBits'}, and Edit~C3 trace checked externally vs.\ \noteid{000006} \texttt{Binding.lean:21--25}, \texttt{Scheme.lean:120--139}, \texttt{Verify.lean:15--71,\allowbreak 114--150}); no Rust verification. \\
+\addlinespace[1.5pt]
+\textbf{Tier~2:} Standalone Hilbert \& Params (\texttt{\tiny adaptive-o2h/lean/}) & \texttt{v4.37.1} (0 Mathlib) & \textbf{44} & Exact finite-dimensional integer/rational POVM and trace-invariance theorems (binary $q_1{=}1$ and block-partition, $t{=}2$ entangled product-POVM, general-$t$ 4th-moment H\"older), 5 modular \texttt{CInt} ingredients of Interleaved Fidelity Telescoping (now superseded over $\mathbb{C}$ by Tier~1 \texttt{SharpInterleavedComb.lean}), natural-number orthogonal weight collapse, and fixed rational certificates for \noteid{000013} and \noteid{000005}. & Does not import upstream \noteid{000005} Aeneas Rust code, \noteid{000013} Lean, or \noteid{000103} circuit monads; cyclic $M{\in}\{1,2,4\}$ and $M{=}2^\kappa$ Walsh--Hadamard tables are noted in comments rather than constructed in Tier~2 (all finite \texttt{AddCommGroup Y} proved over $\mathbb{C}$ in Tier~1); arbitrary-$t$ product-POVM uniformity and interactive \noteid{000013} \texttt{d\_alt} coupling proved in prose and numerically verified. \\
+\addlinespace[1.5pt]
+\textbf{Tier~3:} Rational Reduction Certs (\texttt{lean/}) & \texttt{v4.37.1} (0 Mathlib) & \textbf{31} & Exact rational arithmetic certificates for EitherKEM-1 vs.\ EitherKEM-3 sizes and 16-bit LWE reduction, \textbf{EitherKEM-1-Compact} ($1.40$~MB, $n{=}2048,\eta{=}2$, supplied-count CBD(2) Chernoff $< 2^{-742}$, joint $2^{234}/2^{252}$ coeff.\ inequalities, conditional end-to-end bounds at $W{=}2^{236}/2^{254}$), \noteid{000103} Walk overflow counterexamples, \noteid{000013} Step~7 barrier, \noteid{000094} conservative squared sponge inequalities, and \noteid{000005} obstruction/ceiling certs (1 parameterized + 6 fixed). & Standalone rational certificates only (Tier~1 targets unmodified upstream \texttt{EitherKEM.level1} 1.45~MB); Compact end-to-end theorems retain \texttt{LinearFOO2H} and five rational bound hypotheses. Continuous-boundary 19-bit standard EitherKEM-1 threshold ($2^{238}/2^{256}$) is Python-modeled (\texttt{eitherkem\_tight.py}), not Lean-certified. \\
+\addlinespace[1.5pt]
+\textbf{Track~4:} NIST Round-3 QROM Proofs (\texttt{\tiny track4-nist-qrom/lean/}) & \texttt{v4.37.1} (0 Mathlib) & \textbf{42} & Standalone degree-$\le 2$ root bound with \texttt{grindOk}, sharp scalar bound for $\sqrt{6p}$, Pascal induction, Hockey-Stick, and $\lambda{\in}\{128,192,256\}$ FAEST' QMB \texttt{NNRat} certs (12 thms; upgraded to full $\mathbb{C}$-Hilbert in Tier~1 \texttt{FaestQuantum\allowbreak BindingHilbert.lean}); Form-(T) XOR decoy, constructive $\mathbb{F}_2$ rank-nullity $\dim\ker(M_{\mathrm{rnd}})\ge 240$ + SDitH \texttt{pub} invariance, rational \texttt{lem:q-inspect} ($\theta{=}p/q\in[0,1]$), parameterized $r_{\mathrm{sym}}$, $\Phi_{\mathrm{sharp}}$ $20{\to}18$, 4 honest MQOM corr-trees \noteid{000103} regimes, \noteid{000094} $30\theta$ ($c{=}256/512$) + seed search, $2{\times}2$ backward-teleportation unitary kernel, and \texttt{thm:secret-rho} additive-term cert (24 thms + 6 \texttt{RatMath}). & Standalone Lean~\texttt{v4.37.1} (does not import \noteid{000006}/\noteid{000008} Lean or Rust); while FAEST' QMB's $\mathbb{C}$-Hilbert operator wiring, classical-RO averaging, and $\mathbb{R}$ $< 1/2$ certs (instantiating $\mathrm{ext}=\sqrt{2/2^\lambda}$) are proved in Tier~1 \texttt{FaestQuantum\allowbreak BindingHilbert.lean}, the 3-oracle $(g_1,g_2,H)$ MQOM hybrid, QICM/QPGOW reductions, and adaptive 2-message deterministic-FAEST game are proved in prose and simulated on locally generated instances (up to $\mathbb{F}_{16}$ dim $235{,}824$; synthetic 64-dim model); \noteid{000008} covers $\varepsilon_{\mathsf{pre}}$ ($2\,\Adv^{\mathsf{euf\text{-}nma\text{-}Q}}$ symbolic). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:summary} consolidates the quantitative outcomes across all five schemes. Numerical figures match the checked-in outputs of our nine Python scripts (in \texttt{track2-qrom-bridge/results/}, \texttt{adaptive-o2h/results/}, and \texttt{track4-nist-qrom/results/}) and the four checked-in Lean kernel axiom logs (\texttt{upstream-lean-bridge/audit\_output.txt}, \texttt{adaptive-o2h/results/lean\_audit.txt}, \texttt{results/lean\_audit.txt}, and \texttt{track4-nist-qrom/results/lean\_audit.txt}).
+
+\begin{table}[!tbp]
+\centering
+\caption{Consolidated results across \noteid{000024} EitherKEM, \noteid{000013} Lattice VRF, \noteid{000005} Sylvanite, \noteid{000006} FAEST', and \noteid{000008} Threshold MQOM~3.0 / SDitH~3.0.}
+\label{tab:summary}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}L{2.5cm}L{2.8cm}L{4.2cm}L{4.5cm}@{}}
+\toprule
+\textbf{Scheme / Target} & \textbf{Upstream Baseline} & \textbf{Proved Result} & \textbf{Explicit Scope / Caveat} \\
+\midrule
+\noteid{000024} EitherKEM-1 (1.45~MB) & $2.1\sqrt{\gamma}$; $W_{\text{LWE}}{=}2^{257}/2^{275}$; forced 3.14~MB Level~3 ($+2^{-63}$) & \textbf{Tier~1 Lean (96 thms):} zero-floor $\le 2.35\gamma$ / $\le 4\gamma$ on \texttt{IsOneCircuit}; $\le 2.38\gamma$ / $\le 5\gamma$ on \texttt{IsMultiMeasurePostProc} ($K{\le}2^{26}$); $\le 2.35\gamma_p$ / $\le 4\gamma_p$ on \texttt{IsPurifiable}; $W_{\text{LWE}}{=}2^{241}/2^{259}$. Saves \textbf{1.69~MB (53.7\%)}. & Zero QRAM, zero \texttt{SegmentTestBudget}. Excludes post-prelude RAM and \texttt{.ask .decaps} (sufficient construction); general \texttt{IsPurifiable} requires $g_p \le D$ ($\text{bodyGates} \lesssim 2^{74.82}$). Inherits $T'$, $D \ge 2^{40}$, and \noteid{000059} cost model. \\
+\addlinespace[3pt]
+EitherKEM-1-Compact ($n{=}2048,\eta{=}2$) & $n{=}3072,\eta{=}3$: 160.5~kB LWE (12.4\% of SK) & \textbf{Tier~3 Lean (5 thms):} \textbf{1,399,163~B (1.40~MB)}, $-53{,}248$~B; supplied-count CBD(2) Chernoff $< 2^{-742}$; joint $2^{234}/2^{252}$ coeff.\ certs; end-to-end $W{=}2^{236}/2^{254}$. & Conditional standalone rational certificates (5 bound hypotheses + \texttt{LinearFOO2H}; Tier~1 targets unmodified 1.45~MB \texttt{EitherKEM.level1}). Continuous-boundary optimum $W{=}2^{233}/2^{251}$ is Python-modeled. \\
+\addlinespace[3pt]
+Interleaved Quantum Combs ($[q_{\mathsf{E}}]\times[L]$) & Fidelity Telescoping $\sqrt{2\alpha}$ ($1.330\times$ gap above $1.0629$) & \textbf{Tier~1 Lean (39 $\mathbb{C}$-Hilbert thms):} $\Phi_{\text{sharp}}(\alpha) = \frac{\alpha+\sqrt{4\alpha-3\alpha^2}}{2}$ ($\alpha{\le}1$; $1$ for $\alpha{>}1$) $\le \frac{2}{\sqrt{3}}\sqrt{\alpha}$ + witness lower bound: exact \textbf{$c^*_{\text{asymp}} = 1$}, \textbf{$c^*_{\text{global}} = 2/\sqrt{3}$} (0 gap). & Defined directly in Zhandry's compressed-oracle representation (\texttt{Compressed.Cells}; binary RO averaging verified to $2.08{\times}10^{-17}$, cyclic $M{\le}5$ isometry to $4.44{\times}10^{-16}$); requires valid reveals, $L{>}0$, unit state, \texttt{IsEffect P}. \\
+\addlinespace[3pt]
+\noteid{000013} Cat-1 Sponge \& Adaptive \texttt{PR} & \texttt{SHAKE128 + pk} ($2^{-5.05}$/$2^{-3.56}$); $\sqrt{W/2^{m\beta}}$ Step~7 & \textbf{Tier~1 (8+19 thms) + Tier~2/3:} \texttt{SHAKE256 + 64\,B pk\_hash} gains \textbf{+128.5\,b}, $-21.7\%$ blocks (0~B proof); linearizes adaptive \texttt{PR} Step~7 to $\le 40Cdq/2^{m\beta}$ (zero $|\cX|$ loss; 4-term non-lattice model $+6.0/+5.5/+9.5$\,b up to $C{=}2^{20}$). & Ideal-permutation model (\noteid{000094}); \leanid{AdaptiveOrthogonalPR.lean} proves fixed-circuit \noteid{000103} collapse + uniform relabeling bijection (interactive \noteid{000013} \texttt{d\_alt} coupling in prose). 4-term model excludes lattice terms \& $2\cdot\text{rest}$. \\
+\addlinespace[3pt]
+\noteid{000005} Sylvanite~v2 \& Counter-DS Salt & \texttt{P192T} $\text{own}{=}2^{128}$: $2^{28.9}$ POPRF, $2^{18.6}$ PW; 66.8\,b gap & \textbf{Hybrid flip:} $2^{96.9}$ POPRF / $2^{86.6}$ PW across all 4 suites ($\lambda_{\text{PRF}}{=}192$\,b, $E{=}2^{63}$, $\lambda_{\text{ZK}}{\ge}128$\,b). \textbf{Counter-DS Salt:} $+31.5$\,b ($s{=}128$\,b non-vacuous $2^{-15.50}$, $s{=}192$\,b safe $2^{-47.50}$). & Not a drop-in patch on \noteid{000005/code} (homomorphic blinding needs QPRF redesign); server cut-and-choose ($p_{\max}{=}2^{-39.0}$) and lifecycle duties unchanged; public 64-bit \texttt{ctr} is an added protocol requirement. \\
+\addlinespace[3pt]
+\noteid{000006} FAEST' \& \noteid{000008} MQOM/SDitH (NIST R3) & FAEST' BHT $2^{42.67}$/$2^{64}$/$2^{85.33}$; \noteid{000008} classical-only (naive corr-trees $2^{21.8}$) & \textbf{Tier~1 (44 $\mathbb{C}$-Hilbert thms) + Track~4 (42 thms):} FAEST' QMB Lean-cert $q{\le}2^{59}/2^{91}/2^{122}$ (9 $\mathbb{R}$ $<1/2$ certs) \& Python $6m$ crossings \textbf{$2^{59.25}/2^{91.05}/2^{122.90}$} (\textbf{+16.6/+27.0/+37.6\,b}); \noteid{000008} $\varepsilon_{\mathsf{pre}}$: SDitH $2^{54}/2^{53}/2^{52}$, MQOM one-tree $2^{53}/2^{53}/2^{52}$, MQOM corr-trees Clock Det \textbf{$2^{48}/2^{47}/2^{46}$} (+25.5\,b) / Search \textbf{$2^{46}/2^{45}/2^{44}$} (+23.4\,b) / 0-QRAM Seg $2^{35}/2^{34}/2^{34}$; \noteid{000094} MPC upgrade. & Tier~1 FAEST' QMB compiles inside \noteid{000017} (external \noteid{000006} \texttt{Binding.lean:21--25}, \texttt{Scheme.lean:120--139}, \texttt{Verify.lean:15--71,114--150} correspondence); Track~4 standalone Lean~\texttt{v4.37.1}; \noteid{000008} bounds cover $\varepsilon_{\mathsf{pre}}$ (keeping $2\,\Adv^{\mathsf{euf\text{-}nma\text{-}Q}}$ symbolic, apples-to-apples with FAEST' $\varepsilon_{\mathsf{pre}}$); Clock O2H uses QRAM; Regimes 1/3 use Decision-QPGOW, Regimes 2/4 quantum Search-QPGOW; MPC upgrade requires 256-bit seeds. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{EitherKEM (\noteid{000024}): Zero-Floor Multi-Measurement Linear Security Without QRAM}
+\label{sec:eitherkem}
+
+EitherKEM combines code-based \emph{ShannonKEM} (\noteid{000021}) with a plain-LWE Fujisaki--Okamoto KEM (\noteid{000059}). Against an attacker $E$ with classical cost $T = E.\text{classicalCost}$, quantum gate count $g = E.\text{gates}$, and depth $E.\text{depth} \le D$ ($D \ge 2^{40}$), upstream \noteid{000024} (\texttt{Scheme.lean:106}, \texttt{Statements.lean:42--48}) forms the adjusted classical cost $T'(T,J) := T + L.d\cdot J + 2^{60}$ and benchmarks advantage against AES key search $\gamma := L.\text{shannon}.\text{keySearch}(T'(T,J), g, D)$, where $\mathrm{keySearch}(T',g,D) = T'/2^\lambda + \min(gD/2^{\text{product}}, g^2/2^{2\beta})$ with $(\lambda,\beta,\text{product}) = (143,83,157)$ at Level~1, $(207,116,221)$ at Level~3, and $(272,148.5,285)$ at Level~5. Because \noteid{000024}'s forward square-root O2H gives only $\Adv \le 2.1\sqrt{\gamma}$ at \texttt{EitherKEM.level1} (1,452,411~B = 1.45~MB), upstream jumps to \texttt{EitherKEM.level3} (3,138,884~B = 3.14~MB) via \texttt{OneLevelLower} to obtain linear AES-128 security up to an additive $2^{-63}$ term ($\le \mathrm{lower}.\text{shannon}.\text{keySearch}(T',g,D) + 2^{-63}$).
+
+\subsection{Upstream Lean \texttt{v4.34.1} Hilbert-Space Circuit Bridge and Zero-QRAM Segment Solver}
+\label{sec:ek_tier1}
+
+Our Tier~1 library (\texttt{track2-qrom-bridge/upstream-lean-bridge/}, 11 modules, 21,936 lines total, including 6 EitherKEM modules totaling 13,833 lines) compiles directly against unmodified tracked upstream \texttt{000017} (\texttt{Shared.Quantum}, \noteid{000021}, \noteid{000024}, \noteid{000059}, \noteid{000094}, \noteid{000103}) with zero edits to tracked upstream files (build and axiom log checked via \texttt{verify.sh}; pinned commit and tracked-file cleanliness checked separately via \texttt{git rev-parse HEAD}, empty \texttt{git diff --stat}, and empty \texttt{git diff --cached --stat}). It inherits upstream \texttt{Cost}, \texttt{Usage}, \texttt{Time}, \texttt{LWEIsQuantumHard}, and \texttt{quantumLevel1.Assumption} verbatim, without cost-model modifications:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Exact zero-QRAM circuit compiler (\leanid{Bridges/OneCircuitCompiler.lean}, 1,339 lines):} Compiles any \texttt{ShannonKEM.KEM.QuantumProgram.IsOneCircuit} attacker (fixed post-prelude classical state $s$) into a zero-QRAM \texttt{OneWayToHiding.Attacker} (\leanid{compileAttacker\ub memory}: \texttt{memory = 0}), folding \texttt{.rename} into a qubit permutation \texttt{Equiv.Perm Q} at zero extra gates and proving exact Hilbert-space acceptance equality against \texttt{ShannonKEM.KEM.mean} (\leanid{compileAttacker\ub accepts\ub eq\ub mean}) and query-depth upper bound \texttt{HasQueryDepth} $\le E.\text{depth}$.
+  \item \textbf{Strictly linear-in-$Q$ relative false alarms (\leanid{Bridges/SegmentRelativeFalseAlarms.lean}, 2,148 lines):} Proves the exact \texttt{Extractor} output probability law, a Chebyshev-impulse decomposition of \texttt{amplifyBody}, and the generalized weighted partition \texttt{segmentExtractorOf} together with the canonical zero-QRAM \texttt{segmentExtractor} built from upstream \texttt{OneWayToHiding.Segments}. This yields a single-challenge bound $13\,d\,Q/\Lambda$ (for $2^{14} \le d$, $0 < \Lambda < 25\,d^{2/3}$) and a multi-challenge relative false-alarm bound $(d + 8\,d^{1/3} + 8)\,Q\,p_{\text{unpred}}$ that is strictly linear in $Q$ for all $d \ge 3$.
+  \item \textbf{Unconditional discharge of \texttt{SegmentTestBudget} (\leanid{Bridges/SegmentSolver.lean}, 3,230 lines):} Under the slice premises \texttt{[L.Listed]} (inherited from the enclosing section at \texttt{SegmentSolver.lean:1312}), $J \le 2^{20}$, \texttt{OneCircuitWitness B}, $3 \le d$, \texttt{segmentCount d hd} $\le (\text{usage } B).Q$, and $j \le \text{segmentCount d hd}$ (\leanid{isTest\ub weightedSegmentSlice}, \texttt{SegmentSolver.lean:2778--2785}), compiles every slice of the weighted zero-QRAM segment extractor, classical prelude, and control-bit precomputation directly into \texttt{EitherKEM.IsTest (B.gates = 0)} (where \texttt{B.gates = 0} instantiates the \texttt{classical : Prop} parameter of \texttt{Solvers.lean:28--31}; zero QRAM, zero \texttt{.sideQuery}) inside \texttt{QuantumProgram randomFunction} with runtime bounded above by
+  \[
+    \mathrm{runCostSeg}(L,u) = 3\,u.\text{steps} + 2^{21} u.N + 2^{42} u.g + 3\,L.d\,u.N_d + 2^{55} \le 3\cdot \mathrm{runCost}(L,u),
+  \]
+  yielding staged runtime $\mathrm{weightedSegmentTrun}(L,u,J) \le 1562\cdot L.T'(E.\text{classicalCost},J) + 2^{42} E.\text{gates}$ (\leanid{weightedSegmentTrun\ub staged\ub le}). Of the 96 EitherKEM/Sponge audited Tier~1 declarations (out of 198 total in \texttt{Audit.lean}), 92 carry no \texttt{SegmentTestBudget} hypothesis (194/198 overall; 4 retained legacy Round-1 theorems in \leanid{EitherKEM000103.lean} remain superseded).
+\end{enumerate}
+
+\subsection{Eliminating the \texorpdfstring{$1/2^{57}$}{1/2\textasciicircum 57} Additive Floor via Linear-in-\texorpdfstring{$\delta_2$}{delta2} Staging}
+\label{sec:ek_zero_floor}
+
+Upstream \texttt{EitherKEM.LWE.game\_can\_be\_staged} pays $2\cdot u.\text{notices}(L.\delta_2)$ when replacing decryption failures, where \texttt{Usage.lean:63} defines $u.\text{notices}(p) := 4(u.N + u.N_d + u.Q)p + \sqrt{32\,u.\Delta\,u.Q\,p}$ (so $2\cdot u.\text{notices}(L.\delta_2)$ contains both $8(u.N + u.N_d + u.Q)L.\delta_2$ and $2\sqrt{32\,u.\Delta\,u.Q\,L.\delta_2}$, previously leaving a constant $1/2^{57}$ additive floor even for arbitrarily small $\gamma$). In \leanid{Bridges/EitherKEMLevel1Linear.lean} (1,518 lines), every $y : L.\text{Point}$ has independent coin-stream failure probability $\le L.\delta_2$ (\texttt{NoKeyIsUnlucky}) and upstream \texttt{Neighbors.reaches\_le} is linear in query weight rather than square-root. The staging chain (\leanid{failures\ub are\ub not\ub found\ub linear}, \leanid{reading\ub the\ub tags\ub linear}, \leanid{without\ub secret\ub key\ub linear}, \leanid{game\ub can\ub be\ub staged\ub linear}, \texttt{Linear.lean:1052--1057}, valid for all general $L.\text{LWEAttacker}\,J$ on listed levels with $J \le 2^{20}$) replaces $2\cdot u.\text{notices}(L.\delta_2)$ with the strictly linear term
+\[
+  2\,L.\delta_2\,\bigl(9(u.N + u.N_d) + (16 + 608\,u.\Delta)\,u.Q\bigr)
+\]
+while retaining the remaining small summands $+ 3\cdot u.\text{notices}(2^{-300}) + 2^{-278}$. After combining both game hops and the hybrid factor, the private helper lemma \leanid{level1\ub eight\ub linear\ub delta2\ub le} (\texttt{Linear.lean:1121--1124}, not separately listed in \texttt{Audit.lean}) bounds the $8\times$ expression $8\,\text{level1}.\delta_2\,(9(u.N + u.N_d) + (16 + 608\,u.\Delta)\,u.Q) \le 0.001\,\gamma$ under \texttt{FewQueries level1 u $\sqrt{\gamma}$} and adjusted cost $T' \ge 2^{60}$ (Lean binds \texttt{T := level1.T' E.classicalCost J} at \texttt{Linear.lean:1181--1194}, which satisfies $T' \ge 2^{60}$ automatically via \texttt{paysForQueries}). Plugging this into the zero-QRAM weighted-segment LWE reduction (\leanid{lwe\ub component\ub linear\ub o2h\ub security\ub any\ub depth\ub zero\ub floor}) removes the additive probability floor completely in all final Level-1 security conclusions (intermediate component bounds in \leanid{EitherKEM000103.lean} retain additive terms).
+
+\begin{theorem}[Zero-Floor \texttt{IsOneCircuit} EitherKEM-1 Hybrid Combiner]
+\label{thm:ek_onecircuit}
+\textup{(Tier~1 Lean~\texttt{v4.34.1}: \leanid{eitherKEM1\ub oneCircuit\ub linear\ub quantum\ub security}, \leanid{Bridges/EitherKEMLevel1Linear.lean:1491}.)}
+Consider unmodified upstream \texttt{EitherKEM.level1} (1,452,411~B = 1.45~MB, saving 1,686,473~B or 53.7\% versus \texttt{EitherKEM.level3}'s 3.14~MB). Assume $D \ge 2^{40}$, $J \le 1$ or $J \le 2^{20}$, and that either:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Decoding is hard and unexposed:} \texttt{Part.shannon} $\notin \text{exposed}$ and \texttt{quantumLevel1.Assumption 40 D} (for $J \le 1$) or \texttt{quantumLevel1Short.Assumption 27 D} (for $J \le 2^{20}$, 10~bits weaker than \texttt{general\_many\_level1}'s margin~17); or
+  \item \textbf{LWE is hard and unexposed:} \texttt{Part.lwe} $\notin \text{exposed}$ and \texttt{level1.LWEIsQuantumHard} $W_{\text{LWE}}$ with $W_{\text{LWE}} \in [2^{241}, W_{\max}]$ ($J \le 1$) or $[2^{259}, W_{\max}]$ ($J \le 2^{20}$), 16~bits below upstream \texttt{level1.assumed}'s $2^{257}/2^{275}$ ($W_{\max} = 2^{326}$).
+\end{itemize}
+Then every \texttt{IsOneCircuit} attacker $E$ with $E.\text{depth} \le D$ and $\gamma := \mathrm{level1}.\text{shannon}.\text{keySearch}(\mathrm{level1}.T'(E.\text{classicalCost}, J), E.\text{gates}, D)$ satisfies, with \textbf{zero additive floor} and \textbf{zero QRAM}:
+\[
+  \bigl(\gamma \le \tfrac{1}{4} \implies X.\mathrm{advantage}\;\text{exposed}\;E.\text{accepts} \le 2.35\,\gamma\bigr) \;\wedge\; X.\mathrm{advantage}\;\text{exposed}\;E.\text{accepts} \le 4\,\gamma.
+\]
+(On the LWE branch alone, \leanid{level1\ub quantum\ub from\ub lwe\ub oneCircuit} proves $\le 1.0\,\gamma$ for all $\gamma \le 1/4$.)
+\end{theorem}
+
+\subsection{Zero-QRAM SSA Deferred-Measurement Purification Beyond \texttt{IsOneCircuit}}
+\label{sec:ek_purify}
+
+Upstream \noteid{000021} \texttt{OneCircuitAttackers} restricts attackers to a single quantum circuit followed by final measurement. In \leanid{Bridges/EitherKEMLevel1General.lean} (4,379 lines), we lift zero-floor linear security strictly beyond \texttt{IsOneCircuit} by constructing an exact zero-QRAM static-single-assignment (SSA) deferred-measurement compiler directly on upstream \texttt{QuantumProgram}:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Exact unitary synthesis:} \leanid{exists\ub twoLevel\ub decomp} factors any $n \times n$ unitary ($n \ge 2$) into $\le n(n-1)/2 + 1$ two-level Givens matrices (\leanid{exists\ub twoLevel\ub decomp\ub bits3}: $\le 29$ factors for $8 \times 8$ three-qubit gates). \leanid{exists\ub compileCtrlGate3} compiles any controlled three-qubit unitary into $\le 145$ arity-3 gates using one reusable clean scratch qubit.
+  \item \textbf{Attacker hierarchy:} Define \texttt{IsPurifiable} as programs of the form \texttt{prelude.map .classical ++ body}, where \texttt{prelude} uses unrestricted classical RAM (\texttt{.load}/\texttt{.store}), \texttt{.ask .hash}, and \texttt{.ask .decaps}, while \texttt{body} permits arbitrary intermediate \texttt{.measure} instructions (arbitrary width, non-injective), adaptive measurement-controlled \texttt{.gates} (arity $\le 3$), adaptive \texttt{.rename}, arbitrary post-measurement Boolean feedback \texttt{.classical (.gate ...)}, post-measurement classical hash queries \texttt{.classical (.ask .hash ...)}, and multi-phase \texttt{.restart} via disjoint qubit banks. Define \texttt{IsMultiMeasurePostProc E K} via \texttt{NonAdaptiveBodyK} (\texttt{General.lean:1396--1416}) as the subclass with arbitrary intermediate \texttt{.measure} and at most $K$ total body Boolean gates \texttt{.classical (.gate ...)}, prelude-controlled subsequent \texttt{.gates}/\texttt{.rename}, and no body classical hash requests \texttt{.classical (.ask .hash ...)}, \texttt{.restart}, or post-prelude RAM/\texttt{.decaps}; set \texttt{IsMultiMeasureOnePhase E := IsMultiMeasurePostProc E 0}.
+  \item \textbf{Exact semantic preservation and strict inclusions:} Over finite hash interfaces satisfying the two generic cost bounds (\texttt{hcost1}, \texttt{hcost2}, discharged for \texttt{level1}), \leanid{purify\ub isPurifiable} (\texttt{General.lean:3762--3769}) compiles every \texttt{IsPurifiable} program $E$ into an \texttt{IsOneCircuit} program $E'$ with $\forall O\,x,\; E'.\text{accepts}\;O\;x = E.\text{accepts}\;O\;x$ and zero QRAM, while \leanid{purify\ub multiMeasurePostProc} (\texttt{General.lean:4038--4047}) and \leanid{purify\ub multiMeasureOnePhase} preserve shallow depth on \texttt{IsMultiMeasurePostProc E K} and \texttt{IsMultiMeasureOnePhase E}. Witnesses \leanid{exists\ub multiMeasure\ub not\ub oneCircuit}, \leanid{exists\ub purifiable\ub not\ub multiMeasure}, and \leanid{exists\ub adaptive\ub not\ub multiMeasure} formally certify
+  \[
+    \texttt{IsOneCircuit} \;\subsetneq\; \texttt{IsMultiMeasureOnePhase} \;\subsetneq\; \texttt{IsPurifiable}
+  \]
+  (with \texttt{IsMultiMeasurePostProc E K} $\subseteq$ \texttt{IsPurifiable E} for all $K$).
+\end{itemize}
+
+\begin{theorem}[Zero-Floor Multi-Measurement and Purifiable EitherKEM-1 Security]
+\label{thm:ek_general}
+\textup{(Tier~1 Lean~\texttt{v4.34.1}: \leanid{Bridges/EitherKEMLevel1General.lean}.)}
+Under the same hardness and non-exposure hypotheses as Theorem~\ref{thm:ek_onecircuit} ($D \ge 2^{40}$, $W_{\text{LWE}} \in [2^{241}, W_{\max}]$ for $J \le 1$ or $[2^{259}, W_{\max}]$ for $J \le 2^{20}$), all with zero QRAM and zero additive floor:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Shallow multi-measurement + post-processing (\textup{\leanid{eitherKEM1\ub postProc\ub multiMeasure\ub linear\ub quantum\ub security}}):} For any $E$ satisfying \texttt{IsMultiMeasurePostProc E K} with $K \le 2^{26}$, $E.\text{depth} + 3K + 2 \le D$, and $\gamma := \mathrm{level1}.\text{shannon}.\text{keySearch}(\mathrm{level1}.T'(E.\text{classicalCost}, J), E.\text{gates}, D)$ (purification adds only $+5K+3$ classical cost and $+3K+2$ gates/depth; \leanid{eitherKEM1\ub multiMeasure\ub linear\ub quantum\ub security} specializes $K=0$),
+  \[
+    \bigl(\gamma \le \tfrac{1}{5} \implies X.\mathrm{advantage}\;\text{exposed}\;E.\text{accepts} \le 2.38\,\gamma\bigr) \;\wedge\; X.\mathrm{advantage}\;\text{exposed}\;E.\text{accepts} \le 5\,\gamma.
+  \]
+  On the LWE branch alone (\leanid{level1\ub quantum\ub from\ub lwe\ub multiMeasure}), $E.\text{depth} \le D$ suffices directly (no $+2$ depth headroom) with $\gamma \le 1/5 \implies \text{adv} \le 1.01\,\gamma$.
+  \item \textbf{All purifiable attackers (\textup{\leanid{eitherKEM1\ub purifiable\ub linear\ub quantum\ub security}}):} For any $E$ satisfying \texttt{IsPurifiable E} with purified resource profile $g_p := 3\cdot\text{bodyCost} + 145\cdot\text{bodyGates} + 2 \le D$, $T_p := \text{preludeCost} + 5\cdot\text{bodyCost} + 145\cdot\text{bodyGates} + 3$, and $\gamma_p := \mathrm{level1}.\text{shannon}.\text{keySearch}(\mathrm{level1}.T'(T_p, J), g_p, D)$ (\texttt{General.lean:4278--4283}),
+  \begin{align*}
+    \gamma_p \le \tfrac{1}{4} &\implies X.\mathrm{advantage}\;\text{exposed}\;E.\text{accepts} \le 2.35\,\gamma_p, \\
+    &\text{and}\quad X.\mathrm{advantage}\;\text{exposed}\;E.\text{accepts} \le 4\,\gamma_p \quad \text{for all }\gamma_p.
+  \end{align*}
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Explicit Attacker-Class Scope (Not a General Impossibility Proof).}
+Upstream \noteid{000024/lean} quantifies over unrestricted \texttt{QuantumProgram}s and proves $2.1\sqrt{\gamma}$ via forward-only watching. Our \texttt{IsPurifiableInst} excludes \textbf{post-prelude classical RAM} (\texttt{.load}/\texttt{.store}) and \textbf{post-prelude classical \texttt{.ask .decaps}}, because our coherent deferred-measurement compiler \texttt{purify\_isPurifiable} uses zero QRAM and classical-only decapsulation queries. Deferring those instructions inside this coherent purification framework would require QRAM or a quantum-superposition decapsulation oracle, but \texttt{IsPurifiableInst}/\texttt{purify\_isPurifiable} proves \emph{sufficiency} for \texttt{IsPurifiable}, not a general impossibility theorem against alternative proof techniques. Moreover, while \texttt{IsMultiMeasurePostProc K} preserves shallow depth, \leanid{eitherKEM1\ub purifiable\ub linear\ub quantum\ub security} serializes all of \texttt{body} into $D$ ($g_p \le D$) and applies the $\le 145\times$ controlled-gate synthesis factor across all \texttt{bodyGates}, so nontrivial $\gamma_p \le 1/4$ requires $g_p \le 2^{82}$ ($\text{bodyGates} \lesssim 2^{74.82}$, approximately $2^{74.8}$), excluding shallow-wide adaptive attackers such as $D = 2^{40}, g = 2^{100}$.
+
+\subsection{Walk-Mode Obstructions and Lean-Certified EitherKEM-1-Compact (1.40~MB)}
+\label{sec:ek_walk_compact}
+
+Zero-QRAM \texttt{AmplifiedSegment} outperforms \noteid{000103}'s QRAM Walk mode across all three NIST levels (Table~\ref{tab:eitherkem}), because serialized Walk hits three formal obstructions certified in Tier~3 Lean.
+
+\begin{proposition}[Three Obstructions Against \noteid{000103} \texttt{DetectingCircuit} Walk on EitherKEM]
+\label{prop:walk_obstructions}
+\textup{(Tier~3 Lean~\texttt{v4.37.1}: \leanid{thm\ub fo\ub walk\ub serialized\ub overflow\ub vs\ub segment}, \leanid{eitherkem1\ub walk\ub punif\ub violates\ub budget}, \leanid{onebit\ub detector\ub breaks\ub hybrid\ub uniformAt}; decimal margins evaluated in \texttt{eitherkem\_tight.py:535--559}.)}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Serialized \textup{\texttt{thm:fo-walk}} overflow at Levels~3 and~5:} In \noteid{000103} \texttt{Statements.lean:124} (\texttt{TransformByWalk}), evaluating $250(Q{+}128)^2 \rho^\ell(J{+}1)/2^m$ at the shallow-wide $\gamma{=}1$ point exceeds $1$ at EitherKEM-3 ($2^{+18.19}$ at $J{=}1$, $2^{+37.19}$ at $J{=}2^{20}$) and EitherKEM-5 ($2^{+67.45}$ / $2^{+86.45}$; strict $>1$ overflow inequalities certified in \leanid{thm\ub fo\ub walk\ub serialized\ub overflow\ub vs\ub segment}). Splitting parallel layers to width $W_b=\lceil Q/\Delta\rceil$ keeps $\max_{\text{grid}} \mathrm{FA}_{\text{split}}/\gamma \le 2^{-90.71}$, but is not proved in \noteid{000103}'s \texttt{TransformByWalk} and still requires QRAM. Zero-QRAM \texttt{AmplifiedSegment} stays $< 2^{-98}$ across all levels with no splitting.
+  \item \textbf{Level-1 $p_{\text{unif}}$ budget failure:} On the explicit valid \texttt{Level1Attacker} \leanid{shallowWideWitness} ($T{=}2^{60}, D{=}2^{40}, g{=}(1-2^{-83})2^{117}, \gamma{=}1$), Tier~3 Lean (\leanid{EitherKEMBridge.lean:766--771}) certifies $2^{-90}\gamma < 8\cdot (2^{99})^2 \cdot 2^{20} / 2^{256}$ (and for $J{=}1$); \texttt{eitherkem\_tight.py:544} evaluates the full $4(2(Q{+}128)^2+(Q{+}128))\rho^\ell(J{+}1)/2^{256}$ uniform-syndrome bound at $2^{-32.6}$ ($J{=}2^{20}$), exceeding $2^{-90}\gamma$ by 57.4~bits.
+  \item \textbf{1-bit multi-challenge combinatorial obstruction:} For any $J \ge 2$, any family $F : \mathrm{Fin}\,J \to \mathrm{Bool} \to \mathrm{Prop}$ covering \texttt{true} admits $c_0 \ne c_1$ with $F\,c_0\,\mathrm{true}$ (\leanid{EitherKEMBridge.lean:797--799}), which breaks \noteid{000059} \texttt{HybridArgumentFor}'s \texttt{uniformAt X c\_0} condition when mapped to a 1-bit detector.
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[!tbp]
+\centering
+\caption{Zero-QRAM \texttt{AmplifiedSegment} vs.\ \noteid{000024} baseline across NIST Levels~1, 3, 5, contrasted with serialized \texttt{thm:fo-walk} and sub-layer-split parallel Walk (Python model \texttt{eitherkem\_tight.py:535--570} and \texttt{eitherkem\_tight\_results.txt}; Tier~1 Lean proves $W_{\text{LWE}} = 2^{241}/2^{259}$ at Level~1). Walk Ser.\ and Seg.\ FA include the $\rho^\ell(J{+}1)$ factor at shallow-wide $\gamma{=}1$ (with $(Q{+}128)^2$ for Walk Ser.); Walk Split ($\max_{\text{grid}} \mathrm{FA}_{\text{split}}/\gamma$) and Seg.\ FA are evaluated at $J{=}2^{20}$.}
+\label{tab:eitherkem}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Set (Size)} & $J$ & \textbf{Orig.} & \textbf{Segment (0 QR)} & \textbf{SVP$_q$/$W_{\max}$} & \textbf{Walk Ser.} & \textbf{Walk Split$^\dagger$} & \textbf{Seg.\ FA} \\
+ & & ($2.1\sqrt{\gamma}$) & ($\le\gamma$, gain) & & ($\gamma{=}1$ FA) & ($\max \mathrm{FA}/\gamma$) & ($\gamma{=}1$ FA) \\
+\midrule
+EitherKEM-1 & $1$ & $257$ & \textbf{238} ($-19$\,b) & $706$/$326$ & $2^{-46.62}$ & --- & --- \\
+(1.45~MB, $m{=}256$) & $2^{20}$ & $275$ & \textbf{256} ($-19$\,b) & $706$/$326$ & $2^{-27.62}$* & $2^{-92.94}$ & \textbf{$2^{-99.29}$} \\
+\addlinespace[2pt]
+EitherKEM-3 & $1$ & $351$ & \textbf{321} ($-30$\,b) & $944$/$459$ & \textbf{$2^{+18.19}$ OVF} & --- & --- \\
+(3.14~MB, $m{=}320$) & $2^{20}$ & $368$ & \textbf{338} ($-30$\,b) & $944$/$459$ & \textbf{$2^{+37.19}$ OVF} & $2^{-90.71}$ & \textbf{$2^{-98.48}$} \\
+\addlinespace[2pt]
+EitherKEM-5 & $1$ & $450$ & \textbf{409} ($-41$\,b) & $1209$/$558$ & \textbf{$2^{+67.45}$ OVF} & --- & --- \\
+(5.95~MB, $m{=}400$) & $2^{20}$ & $467$ & \textbf{427} ($-40$\,b) & $1209$/$558$ & \textbf{$2^{+86.45}$ OVF} & $2^{-104.57}$ & \textbf{$2^{-113.21}$} \\
+\bottomrule
+\multicolumn{8}{@{}p{0.97\textwidth}@{}}{\tiny *At EitherKEM-1 ($J=2^{20}$), serialized Walk's $p_{\text{unif}} = 2^{-32.6}$ violates $2^{-90}\gamma$ by 57.4~bits. $^\dagger$Sub-layer splitting is not proved in \noteid{000103}'s \texttt{TransformByWalk}, requires QRAM, and 1-bit \texttt{DetectingCircuit} still breaks \texttt{HybridArgumentFor} for $J \ge 2$.}
+\end{tabular}
+\end{table}
+
+\paragraph{Lean-Certified EitherKEM-1-Compact ($n{=}2048, \eta{=}2$, 1.40~MB).}
+Because the 16--19~bit LWE margin reduction leaves ample headroom against core-SVP ($706$~bits at $n{=}3072$), shrinking the LWE parameter set to $n{=}2048,\eta{=}2$ cuts another 53,248~B while maintaining $1.69\times$ core-SVP margin (Table~\ref{tab:shrink}). Five Tier~3 rational Lean~\texttt{v4.37.1} theorems in \leanid{QromBridge/EitherKEMBridge.lean} formally check:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \leanid{eitherkem1\ub compact\ub sizes\ub exact}: $\pk_2 = 53{,}288$~B, $\mathsf{ct}_2 = 53{,}936$~B, total LWE $= 107{,}224$~B ($< 8.3\%$ of ShannonKEM-1), total KEM $= \mathbf{1{,}399{,}163}$~\textbf{B} (\textbf{1.40~MB}, $-53{,}248$~B vs.\ EitherKEM-1, $-1{,}739{,}721$~B or $>55\%$ smaller than EitherKEM-3).
+  \item \leanid{eitherkem1\ub compact\ub chernoff\ub failure\ub le} (\texttt{EitherKEMBridge.lean:848--864}): checks the supplied CBD(2) counts $(1536, 2048, 512)$, \noteid{000059} reduced dimensions $(n_0,r_0)=(1914,2086)$, exact rational MGF identities at tilt $x = 13/8$ ($m_1 = 194481/173056$, $m_2 = 2947295521/1871773696$), and factored rational Chernoff arithmetic $< 2^{-742}$.
+  \item \leanid{eitherkem1\ub compact\ub segment\ub coeff\ub lt} (\texttt{:914--927}) proves the rational coefficient inequalities at both $W = 2^{236}/2^{254}$ (decoupled) and $W = 2^{234}/2^{252}$ (joint, 21--23~bits below upstream \noteid{000024}'s $2^{257}/2^{275}$); both end-to-end rational certificates \leanid{eitherkem1\ub compact\ub segment\ub end\ub to\ub end\ub discharged\ub J\{1,20\}} (\texttt{:931--1002}) use the decoupled exponents $W = 2^{236}/2^{254}$ and are conditional on \texttt{LinearFOO2H (twoPow 49)} plus five explicit rational bound hypotheses (\texttt{h\_omega}, \texttt{h\_punif}, \texttt{h\_fa}, \texttt{h\_tail}, \texttt{h\_Z}). (These are Tier~3 standalone rational certificates, not Tier~1 upstream \noteid{000024} circuit proofs.)
+\end{itemize}
+
+\begin{table}[!tbp]
+\centering
+\caption{\noteid{000059}-verified LWE shrinking candidates for EitherKEM-1 under zero-QRAM \texttt{AmplifiedSegment} (continuous-boundary Python model \texttt{eitherkem\_tight.py}; bold row \textbf{EitherKEM-1-Compact} has Tier~3 rational Lean certificates: joint $2^{234}/2^{252}$ coefficient inequalities, conditional end-to-end bounds at $W{=}2^{236}/2^{254}$, supplied-count CBD(2) Chernoff $< 2^{-742}$).}
+\label{tab:shrink}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$n$ & $\eta$ & $\lg\Lambda$ & $\log_2\delta_2$ & LWE (B) & Total KEM (B) & Python $W$ ($J{=}1/2^{20}$) & SVP$_q$ / $W_{\max}$ & SVP/Seg$_{20}$ \\
+\midrule
+3072 & 3 & 26.44 & $-210.1$ & 160,472 & 1,452,411 & 240 / 258 & 690 / 300 & 2.67$\times$ \\
+2560 & 3 & 25.96 & $-255.0$ & 133,848 & 1,425,787 & 239 / 257 & 558 / 301 & 2.17$\times$ \\
+2048 & 3 & 25.41 & $-321.9$ & 107,224 & 1,399,163 & 238 / 256 & 429 / 301 & 1.68$\times$ \\
+\textbf{2048} & \textbf{2} & \textbf{19.46} & \textbf{$-744.6$} & \textbf{107,224} & \textbf{1,399,163} & \textbf{233 / 251} & \textbf{424 / 303} & \textbf{1.69$\times$} \\
+1792 & 2 & 19.27 & $-828.6$ & 93,912 & 1,385,851 & 232 / 250 & 361 / 303 & 1.44$\times$ \\
+1536 & 2 & 19.00 & $-912.5$ & 80,600 & 1,372,539 & 232 / 250 & 299 / 303 & 1.20$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Universal Adaptive-O2H Impossibility and Interleaved Fidelity Telescoping}
+\label{sec:adaptive_o2h}
+
+Both \noteid{000013} Theorem~4 Step~7 and \noteid{000005} Sylvanite $\mathsf{G}_1 \to \mathsf{G}_2$ perform interactive adaptive reprogramming: the adversary queries a random oracle $H : [L] \to \mathbb{Z}_M$, receives classical reveals $(v_r^*, z_r^*)$ where the ideal world reprograms $H(v_r^*) := z_r^*$, and may continue querying $H$ afterward. We first prove that \emph{no} quantum simulator can beat $\Omega(\sqrt{q_1/L})$ on a single reveal or $\Omega(\sqrt{q_{\mathsf{E}} q_1/L})$ on shared-domain multi-reveals, and then resolve the open interleaved online domain-separated quantum-comb problem (eliminating both $\sqrt{q_{\mathsf{E}}}$ and $\sqrt{d}$).
+
+\subsection{Single-Reveal Minimax Tightness (\texorpdfstring{$q_{\mathsf{E}}=1, q_2=0$}{qE=1, q2=0}) and Stateful-Simulator Traps}
+\label{sec:single_reveal}
+
+Consider the adaptive-reprogramming game $\mathsf{AR}(L,M,q_1,q_2)$ on domain $[L]$ and range $\mathbb{Z}_M$ (any integer $M \ge 2$, with $\omega = e^{2\pi i / M}$). In Phase~1, a depth-1 distinguisher $\mathcal{A}_1$ ($q_1 = 1, q_2 = 0$) prepares $\ket{\phi_{\text{in}}} = \frac{1}{\sqrt{2}}\ket{u,\hat{0}} + \frac{1}{\sqrt{2(M-1)}}\sum_{k=1}^{M-1}\ket{u,\hat{k}}$ in the Fourier basis ($\ket{u} = L^{-1/2}\sum_v\ket{v}$) and makes one query to $H$. Upon receiving $(v^*, z^*)$, $\mathcal{A}_1$ makes \textbf{zero} post-reveal queries ($q_2 = 0$) and measures the valid POVM $E_{v^*,z^*} = \frac{1}{2}(I + M_{v^*,z^*})$, where $M_{v^*,z^*} = \ket{u,\hat{0}}\bra{e_{v^*,z^*}} + \ket{e_{v^*,z^*}}\bra{u,\hat{0}}$ and $\ket{e_{v^*,z^*}} = (M-1)^{-1/2}\sum_{k=1}^{M-1}\omega^{k z^*}\ket{v^*,\hat{k}}$.
+
+\begin{theorem}[Universal Single-Reveal Lower Bound and Minimax Sandwich]
+\label{thm:single_reveal}
+\textup{(Tier~2 Lean~\texttt{v4.37.1}: 12 audited declarations in \leanid{Audit.lean:11--23}---10 in \leanid{UniversalLowerBound.lean} plus 2 discrete Cauchy--Schwarz lemmas in \leanid{RatMath.lean}; Lean signal identities cover the binary case $M = 2$, while the prose proof above holds for every integer $M \ge 2$.)}
+For every simulator $\mathsf{Sim}$ (stateless reprogramming, compressed oracle~\cite{Zha19}, or any stateful/entangled CPTP map of unbounded internal dimension):
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Ideal-world invariance:} Because $\mathsf{Sim}$'s Phase-1 state $\rho^{\mathsf{Sim}}$ is independent of fresh uniform $z^*$ and $\sum_{z^*} M_{v^*,z^*} = 0$, $\Pr[\mathcal{A}_1^{\mathsf{Ideal}(\mathsf{Sim})} = 1] = \frac{1}{2}$ identically (\leanid{observable\ub zero\ub mean\ub all\ub simulators}).
+  \item \textbf{Real-world signal and $q_1$-query block partition:} Pointwise for every fixed $H$, $\bra{\Psi_H} M_{v^*,z^*} \ket{\Psi_H} = 1/\sqrt{L}$, yielding exact advantage $\frac{1}{2\sqrt{L}}$ (binary case in \leanid{real\ub world\ub pointwise\ub signal\ub exact}). Partitioning $[L]$ into $\min(q_1,L)$ balanced blocks in depth~1 ($q_2 = 0$, integer $q_1 \ge 1$) achieves exact advantage $\frac{1}{2L}\sum_j\sqrt{s_j} \ge \frac{1}{2}\min(1, 1/\sqrt{\lceil L/q_1\rceil})$ (\leanid{block\ub partition\ub ceil\ub lower\ub bound}).
+  \item \textbf{Minimax tightness across all $q_2 \ge 0$:} Zhandry's compressed-oracle simulator \texttt{Sim\_CO\_reprog} (which discards $D_{v^*}$ and programs $H(v^*):=z^*$) satisfies $\Delta \le \sqrt{q_1/L}$ ($M=2$, \leanid{compressed\ub oracle\ub upper\ub bound\ub cauchy\ub schwarz}) and $\le \min(\sqrt{2q_1/L}, \sqrt{q_1/L} + (1{-}1/M)q_1/L)$ ($M \ge 2$) for all depths $d \le q_1$ and even $q_2 = \infty$. For binary $M = 2$ whenever $q_1 \mid L$:
+  \[
+    \frac{1}{2}\sqrt{\frac{q_1}{L}} \;\le\; \varepsilon^*_{q_1,q_2}(L,2) \;\le\; \sqrt{\frac{q_1}{L}}.
+  \]
+  \item \textbf{Hidden-$v^*$ linear collapse and \textup{\texttt{Sim\_CO\_cheat}} trap:} When $v^*$ is hidden, advantage collapses to $\frac{1}{2L}$ ($M=2$; \leanid{hidden\ub vstar\ub averaged\ub signal\ub exact}). The unitary cheater \texttt{Sim\_CO\_cheat} fools a weak 2-query uncompute test ($0$ uncompute, $1/(2L)$ fresh consistency), but fails $\ket{u,+}$ consistency ($0.5$), gives $\frac{\sqrt{4L-3}+1}{4L} > \frac{1}{2\sqrt{L}}$ on a 3-query coherent test (\leanid{sim\ub co\ub cheat\ub 3q\ub coherent\ub beats\ub half\ub inv\ub sqrt}), and falls to $\frac{1}{2\sqrt{L}}$ on $\mathcal{A}_1$ (Table~\ref{tab:hilbert_sep}).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[!tbp]
+\centering
+\caption{Exact Hilbert-space separation across simulators (rows $L \in \{2,4,8,16\}$ match complex statevector simulations in \texttt{adaptive\_o2h\_hilbert.py} to $< 10^{-12}$; row $L = 32^*$ evaluates the exact closed-form formulas).}
+\label{tab:hilbert_sep}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$L$ & Stateless 2q & \texttt{Sim\_CO\_cheat} & \texttt{Sim\_CO\_cheat} & \texttt{Sim\_CO\_cheat} & \texttt{Sim\_CO\_cheat} 3q & \textbf{1q Universal} & Hidden $v^*$ \\
+ & Uncompute & 2q Uncomp. & 2q Fresh & $\ket{u,+}$ Cons. & $\frac{\sqrt{4L-3}+1}{4L}$ & \textbf{($q_2{=}0$, ALL Sim)} & ($M{=}2$, $\frac{1}{2L}$) \\
+\midrule
+2 & 0.50000000 & 0.00000000 & 0.25000000 & 0.50000000 & 0.40450850 & \textbf{0.35355339} & 0.25000000 \\
+4 & 0.43301270 & 0.00000000 & 0.12500000 & 0.50000000 & 0.28784695 & \textbf{0.25000000} & 0.12500000 \\
+8 & 0.33071891 & 0.00000000 & 0.06250000 & 0.50000000 & 0.19953640 & \textbf{0.17677670} & 0.06250000 \\
+16 & 0.24206146 & 0.00000000 & 0.03125000 & 0.50000000 & 0.13766015 & \textbf{0.12500000} & 0.03125000 \\
+32$^*$ & 0.17399264 & 0.00000000 & 0.01562500 & 0.50000000 & 0.09515891 & \textbf{0.08838835} & 0.01562500 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Multi-Reveal (\texorpdfstring{$q_{\mathsf{E}} \ge 1$}{qE >= 1}) Shared-Domain Sandwich vs.\ Domain Separation}
+\label{sec:multi_reveal}
+
+When $q_{\mathsf{E}} \ge 1$ distinct points are revealed, the optimal error separates sharply by domain architecture:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Shared Domain $[L]$:} On $q_1 = 1, q_2 = 0$, our multi-reveal POVM achieves exact pointwise advantage $\frac{1}{2}\sqrt{q_{\mathsf{E}}/L}$ against every CPTP simulator (\leanid{multiReveal\ub real\ub world\ub pointwise\ub signal\ub exact}). For $q_1 = t$ parallel blocks ($q_2 = 0$), revealed values $\mathbf{z}_j^*$ are mutually independent across disjoint blocks $B_1,\dots,B_t$, so every entangled $t$-register simulator density matrix $\rho^{\mathsf{Sim}}$ induces exact $\mathrm{Unif}(\{\pm 1\}^t)$ (proved in prose for general $t$; the $t=2$ entangled-register identity is proved in \leanid{product\ub povm\ub zero\ub correlation\ub entangled\ub sim} and verified across 30 random $16\times 16$ density matrices to $5.55\times 10^{-17}$). In the Real World, $(b_1,\dots,b_t) \sim \bigotimes_j \mathrm{Rad}(\mu_j)$ with exact $R = \sum_j \mu_j^2 = q_{\mathsf{E}} t / L$ for equal-size blocks ($t \mid L$, \texttt{multi\_reveal\_and\_adaptive\_pr.py:153--160}); algebraic 4th-moment induction ($M_2 \le \frac{6}{5}R, M_3 \le 5R^2, M_4 \le 9R^2$ for $R \le \frac{1}{12}$, \leanid{rademacher\ub 4th\ub moment\ub inductive\ub bound}) plus discrete $L_1$--$L_2$--$L_4$ H\"older (\leanid{discrete\ub holder\ub l1\ub l2\ub l4}) proves, with zero CLT,
+  \[
+    \frac{1}{6}\min\!\left(\frac{1}{\sqrt{24}},\; \sqrt{\frac{q_{\mathsf{E}}\cdot q_1}{L}}\right) \;\le\; \varepsilon^{*,\text{shared}}_{q_{\mathsf{E}},q_1,q_2}(L,M) \;\le\; \min\!\left(1,\; \sqrt{\frac{2 q_{\mathsf{E}}\cdot q_1}{L}}\right).
+  \]
+  \item \textbf{Batch Domain-Separated $[q_{\mathsf{E}}]\times [L]$:} When all $q_{\mathsf{E}}$ reveals occur in one batch after $q_1$ queries, every database slot $(i,v)\in D$ hits the revealed set $S$ with probability $1/L$ rather than $q_{\mathsf{E}}/L$, yielding $\Theta(\min(1, \sqrt{q_1/L}))$ with zero $\sqrt{q_{\mathsf{E}}}$ factor (\leanid{multiReveal\ub co\ub upper\ub bounds\ub shared\ub vs\ub domain\ub sep}).
+\end{itemize}
+
+\subsection{The Interleaved Fidelity-Telescoping Theorem (Eliminating Both \texorpdfstring{$\sqrt{q_{\mathsf{E}}}$}{sqrt(qE)} and \texorpdfstring{$\sqrt{d}$}{sqrt(d)})}
+\label{sec:fidelity_telescoping}
+
+Prior hybrid analyses of \emph{interleaved online} domain-separated reveals applied the triangle inequality to state differences $\sum_r \|\ket{\Psi_{\text{real}}^{(r)}} - \ket{\Psi_{\text{ideal}}^{(r)}}\| \le \sum_r \sqrt{2\mathbb{E}[\hat{N}_r]/L}$, incurring a spurious $\sqrt{q_{\mathsf{E}}}$ Cauchy--Schwarz blowup. Telescoping the \emph{purified fidelity} $\braket{\Psi_{\text{real}}}{\Psi_{\text{ideal}}}$ directly removes both $\sqrt{q_{\mathsf{E}}}$ and query-depth $\sqrt{d}$ completely.
+
+\begin{theorem}[Interleaved Domain-Separated Fidelity Telescoping]
+\label{thm:fidelity_telescoping}
+Let $\mathcal{A}$ be any adaptive interleaved quantum comb interacting with $q_{\mathsf{E}}$ domain-separated sub-oracles $H_1,\dots,H_{q_{\mathsf{E}}} : [L] \to \mathbb{Z}_M$ ($M \ge 2$), permitting arbitrary cross-suboracle query superpositions, history-dependent unitaries $W_r$, distinct adaptive reveals $I_1,\dots,I_{q_{\mathsf{E}}}$ (each sub-oracle revealed at most once, with revealed position $v_r^* \sim \mathrm{Unif}([L])$ sampled freshly and independently within domain $I_r$ per \texttt{interleaved\_domain\_sep.py:21--23}), deferred intermediate measurements, and arbitrary post-reveal requeries $q_{\text{rev}} \ge 0$ (even $q_{\text{rev}} = \infty$). Let $q_{\text{unrev}} := \frac{1}{2}(q_{\text{unrev}}^{\text{real}} + q_{\text{unrev}}^{\text{ideal}}) \le q_{\text{pre-last}} \le q_{\text{tot}}$ denote the two-world average total query weight placed on currently unrevealed sub-oracles. Then Zhandry's online simulator \texttt{Sim\_CO\_reprog} achieves the upper bound
+\begin{equation}
+  \TD(\rho_{\text{real}},\rho_{\text{ideal}})
+  \;\le\; \sqrt{1 - \max\!\left(0,\; 1 - \frac{q_{\text{unrev}}}{L}\right)^2}
+  \;\le\; \min\!\left(1,\; \sqrt{\frac{2 q_{\text{unrev}}}{L}}\right).
+  \label{eq:ft_bound}
+\end{equation}
+Conversely, for any positive integer budget $q_{\text{unrev}} \ge 1$ ($q_{\mathsf{E}} \ge 1$), embedding Theorem~\ref{thm:single_reveal}'s $q_2 = 0$ block-partition distinguisher on a single sub-oracle $H_1$ (with $q_{\text{unrev}}$ depth-1 queries and positive integer block parameters per \leanid{UniversalLowerBound.lean:225--247}, ignoring $H_2,\dots,H_{q_{\mathsf{E}}}$) gives the matching universal lower bound $\varepsilon^{*,\text{interleaved-DS}}_{q_{\mathsf{E}},q_{\text{unrev}},q_{\text{rev}}}(L,M) \ge \frac{1}{2}\min\bigl(1, 1/\sqrt{\lceil L/q_{\text{unrev}}\rceil}\bigr)$ against every CPTP simulator.
+\end{theorem}
+
+\begin{proof}
+The lower bound follows immediately by restricting the adversary to $H_1$ alone and invoking Theorem~\ref{thm:single_reveal}(2). For the upper bound~\eqref{eq:ft_bound}, we purify both worlds into Hilbert space $\mathcal{H}_{\text{adv}} \otimes \mathcal{H}_D \otimes \mathcal{H}_Z \otimes \mathcal{H}_E$, where $\mathcal{H}_D = \bigotimes_{i,v} \mathcal{H}_{D_{i,v}}$ is the compressed-oracle database in the Fourier basis $\{\ket{\hat{0}}=\ket{\bot},\ket{\hat{1}},\dots,\ket{\widehat{M-1}}\}$, $\mathcal{H}_Z$ stores classical revealed answers, and $\mathcal{H}_E = \bigotimes_{r=1}^{q_{\mathsf{E}}}\mathcal{H}_{E_r}$ holds untouched simulator trash registers.
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Exact reveal-isometry overlap (all $M \ge 2$):} On revealing domain $I_r$ at fresh uniform position $v \sim \mathrm{Unif}([L])$, the Real World applies the isometry $V^{\text{real}}_{r,v}\ket{\hat{k}} = M^{-1/2}\sum_{z=0}^{M-1}\omega^{kz}\ket{z}_{D_{I_r,v}}\ket{z}_{Z_r}\ket{\hat{0}}_{E_r}$ (equivalent to classical random-oracle averaging; binary classical-RO averaging verified to $2.08\times 10^{-17}$ and cyclic $M{\le}5$ reveal isometry to $4.44\times 10^{-16}$ in \texttt{interleaved\_domain\_sep.py}), while \texttt{Sim\_CO\_reprog} moves the Fourier slot into $E_r$ and injects a uniform sample: $V^{\text{ideal}}_{r,v}\ket{\hat{k}} = M^{-1/2}\sum_{z=0}^{M-1}\ket{z}_{D_{I_r,v}}\ket{z}_{Z_r}\ket{\hat{k}}_{E_r}$. By orthogonality $\braket{\hat{0}}{\hat{k}}_{E_r} = \delta_{k,0}$ and the DFT zero-sum $\sum_z \omega^{-jz} = M\delta_{j,0}$, averaging over $v \sim \mathrm{Unif}([L])$ gives
+  \[
+    (V^{\text{real}}_{r,v})^\dagger V^{\text{ideal}}_{r,v} = \ket{\hat{0}}\bra{\hat{0}}_{D_{I_r,v}} = I - \Pi_{D_{I_r,v} \neq \bot}
+    \quad\Longrightarrow\quad
+    (V^{\text{real}}_r)^\dagger V^{\text{ideal}}_r = I - \frac{1}{L}\hat{N}_{I_r},
+  \]
+  where $\hat{N}_i = \sum_{v \in [L]} \Pi_{D_{i,v}\neq \bot}$ counts non-$\bot$ slots in sub-oracle $i$.
+  \item \textbf{Unitary cancellation and linear fidelity telescoping:} After reveal $I_r$, both worlds hold identical computational-basis states $\ket{z_r^*}$ in $D_{I_r, v_r^*}$ and neither the adversary's history-dependent unitaries nor the oracle unitary $O_H$ acts on $E_1,\dots,E_{q_{\mathsf{E}}}$. Hence every intermediate unitary $W_r$ cancels ($W_r^\dagger W_r = I$), telescoping the purified inner product exactly without square roots:
+  \[
+    1 - \braket{\Psi_{\text{real}}}{\Psi_{\text{ideal}}} = \frac{1}{L}\sum_{r=1}^{q_{\mathsf{E}}} \bra{\Phi_{\text{real}}^{(r)}} \hat{N}_{I_r} \ket{\Phi_{\text{ideal}}^{(r)}}.
+  \]
+  \item \textbf{Diagonal-PSD AM--GM and unrevealed-weight conservation:} Because $\hat{N}_{I_r}$ is diagonal with nonnegative integer eigenvalues, $\mathrm{Re}\bra{u}\hat{N}_{I_r}\ket{v} \le \frac{1}{2}(\bra{u}\hat{N}_{I_r}\ket{u} + \bra{v}\hat{N}_{I_r}\ket{v})$. Let $\hat{N}_U = \sum_{i\in U}\hat{N}_i$ over currently unrevealed sub-oracles $U$. On every database basis state, querying an already-revealed sub-oracle changes $\hat{N}_U$ by $0$, querying an unrevealed sub-oracle increases $\hat{N}_U$ by at most $+1$ ($O_H^\dagger \hat{N}_U O_H \preceq \hat{N}_U + P_U$), and each distinct reveal $I_r$ permanently removes $\hat{N}_{I_r}$ from $\hat{N}_U$. Therefore $\sum_{r=1}^{q_{\mathsf{E}}} \mathbb{E}_{\text{world}}[\hat{N}_{I_r}] \le q_{\text{unrev}}^{\text{world}}$ in both worlds, independently of $q_{\mathsf{E}}$ and $q_{\text{rev}}$.
+  \item \textbf{Case split to trace distance:} Averaging the two worlds gives $1 - \mathrm{Re}\braket{\Psi_{\text{real}}}{\Psi_{\text{ideal}}} \le q_{\text{unrev}}/L$. If $q_{\text{unrev}} \le L$, then $\mathrm{Re}\braket{\Psi_{\text{real}}}{\Psi_{\text{ideal}}} \ge 1 - q_{\text{unrev}}/L \ge 0$, so partial-trace monotonicity and pure-state trace distance yield $\TD(\rho_{\text{real}},\rho_{\text{ideal}})^2 \le 1 - |\braket{\Psi_{\text{real}}}{\Psi_{\text{ideal}}}|^2 \le 1 - (1 - q_{\text{unrev}}/L)^2 = 2q_{\text{unrev}}/L - (q_{\text{unrev}}/L)^2 \le 2q_{\text{unrev}}/L$. If $q_{\text{unrev}} > L$, trivially $\TD \le 1 = \sqrt{1 - \max(0, 1 - q_{\text{unrev}}/L)^2} = \min(1, \sqrt{2q_{\text{unrev}}/L})$.
+\end{enumerate}
+\end{proof}
+
+\paragraph{Formalization Scope in Tier~2 Lean~\texttt{v4.37.1}.}
+\leanid{AdaptiveO2H/InterleavedDomainSep.lean} formalizes the five modular finite-dimensional algebraic ingredients of Theorem~\ref{thm:fidelity_telescoping} over exact \texttt{CInt} ($\mathbb{Z}[i]$) and \texttt{Nat}/\texttt{Int}: (6A/6B)~\leanid{reveal\ub isometry\ub overlap\ub M2} (explicit $M{=}2$ instance) and \leanid{reveal\ub isometry\ub overlap\ub general\ub M} (\texttt{InterleavedDomainSep.lean:461--481}, which assumes $0 < M$ and a supplied \texttt{CInt} character table with constant-$1$ zero row and orthogonal rows; comments note that cyclic $\mathbb{Z}_M$ DFT for $M \in \{1,2,4\}$ and $\mathbb{Z}_2^\kappa$ Walsh--Hadamard tables for all $M = 2^\kappa$ satisfy these algebraic hypotheses mathematically, without separately instantiating those general tables in Lean), (6C)~\leanid{oracle\ub query\ub weight\ub monotonicity\ub and\ub reveal\ub drain}, (6D)~\leanid{psd\ub diag\ub re\ub inner\ub le\ub avg}, (6E)~\leanid{interleaved\ub unrev\ub weight\ub conservation}, and (6F)~\leanid{interleaved\ub fidelity\ub telescoping\ub and\ub td\ub bound} (which takes a single common natural-number \texttt{qUnrev} upper bound for both worlds plus \texttt{reF 0 = S}, \texttt{hStep}, \texttt{hConsR}, \texttt{hConsI}, and the explicit premises \texttt{qUnrev $\le$ L} and \texttt{reF (Fin.last qE) $\le$ S} for the sharp squared conclusion, whereas Theorem~\ref{thm:fidelity_telescoping} in prose allows the potentially fractional two-world average $\frac{1}{2}(q_{\text{unrev}}^{\text{real}} + q_{\text{unrev}}^{\text{ideal}})$). Unitary cancellation $W_r^\dagger W_r = I$, Stinespring purification, Loewner lifting, general-$\mathbb{C}$ cyclic $\omega_M$, and partial-trace monotonicity over $\mathbb{C}$ are proved in prose above and verified numerically in \texttt{interleaved\_domain\_sep.py} (cyclic $M \in \{2,3,4,5\}$ max isometry error $4.44\times 10^{-16}$ at $M{=}5$, max overlap error $2.22\times 10^{-16}$; telescoping error $< 10^{-15}$ [max $9.992\times 10^{-16}$] across 7 full-requery schedules: 2 fixed-order and 5 adaptive/mixed).
+
+\subsection{Breaking the \texorpdfstring{$\sqrt{2}$}{sqrt(2)} Wall: Exact Universal Constants \texorpdfstring{$c^*_{\text{asymp}} = 1$}{c* asymp = 1} and \texorpdfstring{$c^*_{\text{global}} = 2/\sqrt{3}$}{c* global = 2/sqrt(3)} in Tier~1 Lean~\texttt{v4.34.1}}
+\label{sec:comb_sdp}
+
+Even with an optimal $z^*$-controlled Uhlmann rotation on the untouched trash register $E$, reduced-state fidelity obeys $F(\rho_{\text{real}},\rho_{\text{ideal}}) = 1 - \alpha + O(\alpha^2)$, so \emph{every} Fuchs--van de Graaf proof ($\TD \le \sqrt{1 - F^2}$) hits an irreducible ceiling at $\sqrt{2\alpha}$. We break through this $\sqrt{2}$ barrier completely---and formalize the entire $\mathbb{C}$-Hilbert interleaved comb theorem \emph{and} its matching witness end-to-end inside Tier~1 Lean~\texttt{v4.34.1} (\leanid{Bridges/SharpInterleavedComb.lean}, 4,105 lines, 39 audited theorems)---by splitting \texttt{Sim\_CO\_reprog}'s final state along $E = (\hat{0},\dots,\hat{0})$ versus $E \ne (\hat{0},\dots,\hat{0})$:
+\[
+  \rho_{\text{ideal}} = \ket{\Phi_{\text{proj}}}\bra{\Phi_{\text{proj}}} + \sigma, \qquad \sigma \succeq 0, \qquad \mathrm{tr}(\sigma) = \Delta := 1 - \|\Phi_{\text{proj}}\|^2.
+\]
+
+\begin{theorem}[Sub-Normalized Projection-World Sharp Interleaved Comb Theorem \& Exact Constants]
+\label{thm:sharp_comb}
+\textup{(Tier~1 Lean~\texttt{v4.34.1}: \leanid{Bridges/SharpInterleavedComb.lean}, 39 audited theorems over $\mathbb{C}$ for general finite \texttt{AddCommGroup Y} with $M = |Y| \ge 2$ and general finite \texttt{qE, L : $\mathbb{N}$}; \texttt{runReal}/\texttt{runIdeal} live in Zhandry's compressed-oracle representation \texttt{Shared.Quantum.Compressed.Cells}, whose binary classical-RO averaging equivalence is verified to $2.08{\times}10^{-17}$ and cyclic $M{\le}5$ reveal isometry to $4.44{\times}10^{-16}$ in \texttt{interleaved\_domain\_sep\_results.txt}.)}
+Define the sharp envelope
+\begin{equation}
+  \Phi_{\text{sharp}}(\alpha) := \begin{cases}
+    \dfrac{\alpha + \sqrt{4\alpha - 3\alpha^2}}{2} & 0 \le \alpha \le 1, \\[6pt]
+    1 & \alpha > 1.
+  \end{cases}
+  \label{eq:phi_sharp}
+\end{equation}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{End-to-end $\mathbb{C}$-Hilbert sharp upper bound (\textup{\leanid{CombStep.sharp\ub interleaved\ub comb\ub effect\ub bound}}, \textup{\leanid{sharp\ub interleaved\ub comb\ub adv\ub effect\ub bound}}):} For every adaptive interleaved comb \texttt{c : CombStep} (\texttt{unitary}, \texttt{query}, finite projective \texttt{measure}, \texttt{reveal}, arbitrary $q_{\text{rev}} = \infty$) with valid distinct reveals (\texttt{ValidReveals}), $L > 0$, any unit initial state (\texttt{IsState}), and every positive semidefinite effect $0 \preceq P \preceq I$ (\texttt{IsEffect P}, hence trace distance by Holevo--Helstrom), setting $\alpha_{\text{adapt}} := \max(q_{\text{unrev}}^{\text{real}}/L,\, q_{\text{unrev}}^{\text{proj}}/L) \le \alpha_{\text{budget}} := \texttt{c.maxUnrevQueries}/L$:
+  \[
+    \bigl|\mathrm{tr}(P\rho_{\text{real}}) - \mathrm{tr}(P\rho_{\text{ideal}})\bigr|
+    \;\le\; \Phi_{\text{sharp}}(\alpha_{\text{adapt}})
+    \;\le\; \Phi_{\text{sharp}}(\alpha_{\text{budget}})
+    \;\le\; \min\!\left(1,\; \frac{2}{\sqrt{3}}\sqrt{\alpha_{\text{budget}}}\right).
+  \]
+  Moreover, $\Phi_{\text{sharp}}(\alpha) < \sqrt{1 - \max(0, 1 - \alpha)^2}$ strictly for all $\alpha \in (0, 1)$ (\leanid{sharpBound\ub lt\ub fidelity\ub telescoping}), saving $+0.50$~bits universally over $\sqrt{2\alpha}$ as $\alpha \to 0$ (\leanid{sharpBound\ub tendsto\ub one}: $\Phi_{\text{sharp}}(\alpha)/\sqrt{\alpha} \to 1$).
+  \item \textbf{Exact matching $\mathbb{C}$-Hilbert witness (\textup{\leanid{witness\ub exact\ub sharpness\ub lower\ub bound}}, \textup{\leanid{witness\ub certifies\ub global\ub constant}}, \textup{\leanid{witness\ub certifies\ub asymptotic\ub constant}}):} For every $L \ge 2$ and every finite \texttt{AddCommGroup Y} ($M \ge 2$), the explicit 1-round comb \texttt{witnessComb} ($q_{\mathsf{E}}{=}1, q_1{=}1, q_{\text{rev}}{=}1$) with rank-1 projector \texttt{witnessEffect} satisfies
+  \[
+    p_{\text{real}} - p_{\text{ideal}} \;\ge\; \Phi_{\text{sharp}}\!\left(\frac{1}{L}\right) - \frac{1}{L(M-1)},
+  \]
+  certifying \textbf{$c^*_{\text{global}} = \frac{2}{\sqrt{3}} \approx 1.1547005384$} with zero gap at $L = 3$ as $M \to \infty$ ($\Phi_{\text{sharp}}(1/3) = \frac{2}{3} = \frac{2}{\sqrt{3}}\sqrt{1/3}$) and \textbf{$c^*_{\text{asymp}} = 1$} with zero gap as $L, M \to \infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline (formalized in \leanid{SharpInterleavedComb.lean})]
+At each reveal $r$, Pythagorean orthogonality across the zero-mean Fourier modes yields $\|\Psi_{\text{after}} - \Phi_{\text{after}}\|^2 \le \|\Psi - \Phi\|^2 + \frac{1}{L}\bra{\Psi}\hat{N}_{I_r}\ket{\Psi}$ (\leanid{cell\ub real\ub sub\ub proj\ub pythagoras}, \leanid{runReal\ub sub\ub runProj\ub normSq\ub le}), giving $\|\Psi_{\text{real}} - \Phi_{\text{proj}}\|^2 \le \mathrm{off}_{\text{real}} \le q_{\text{unrev}}^{\text{real}}/L$. Simultaneously, exact norm conservation in the projection branch yields $\Delta = 1 - \|\Phi_{\text{proj}}\|^2 = \mathrm{off}_{\text{proj}} \le q_{\text{unrev}}^{\text{proj}}/L$ (\leanid{runProj\ub norm\ub drain\ub eq}, \leanid{expectedUnrevWeight\ub queryOp\ub le}), with zero growth on $q_{\text{rev}} = \infty$ post-reveal queries. Applying the exact rank-2 effect bound $|2(\bra{\Psi}P\ket{\Psi} - \bra{\Phi}P\ket{\Phi}) - (\|\Psi\|^2 - \|\Phi\|^2)| \le \sqrt{(\|\Psi\|^2 + \|\Phi\|^2)^2 - 4|\braket{\Psi}{\Phi}|^2}$ (\leanid{rank2\ub effect\ub sub\ub le}) together with $0 \le \mathrm{tr}(P\sigma) \le \Delta$ (\leanid{expectation\ub effect\ub posSemidef\ub bounds}) and the 2-parameter monotone reduction (\leanid{twoParam\ub le\ub sharpBound}) yields $\Phi_{\text{sharp}}(\alpha_{\text{adapt}})$. For sharpness, \texttt{witnessComb} queries once in a uniform non-zero Fourier superposition, reveals $(v^*, z^*)$, applies one inverse query (\leanid{negYOp\ub conj\ub queryOp}), and projects onto the fixed $M{\to}\infty$ rank-1 eigenvector (\texttt{witnessVec}), achieving exact gap $\Phi_{\text{sharp}}(1/L) - s^2/(L(M-1)) \ge \Phi_{\text{sharp}}(1/L) - 1/(L(M-1))$.
+\end{proof}
+
+\paragraph{Numerical Dual SDP, Poisson Tensor Limit, and Cross-Suboracle Verification.}
+In \texttt{interleaved\_domain\_sep.py} and \texttt{sharp\_comb\_constant.py}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Per-round single-suboracle sequential combs $\cE^{(1)} \otimes \cE^{(2)}$ ($q_2 = 0$):} Table~\ref{tab:sdp} compares the Gutoski--Watrous~\cite{GW07,CDP08} floating-point Dual SDP ($10^{-12}$ feasibility check) against best-of-10 BFGS primal restarts ($+0.409\%$ to $+3.967\%$ adaptive gain, gaps $1.31{\times}10^{-6}$ to $5.78{\times}10^{-6}$). Allowing full $q_{\text{rev}} = \infty$ in a certified $36{\times}36$ 2-round Dual SDP ($M{=}2, L{=}2\text{--}1024$, gap $\le 2.81{\times}10^{-5}$, \texttt{sharp\_comb\_constant.py}) yields ratios strictly inside $\Phi_{\text{sharp}}(2/L)$ and converging to $1.000$ ($L{=}16$: $0.36258 \le 0.39907$; $L{=}1024$: $0.04466 \le 0.04514$).
+  \item \textbf{Poisson tensor limit and finite-$M$ witness:} For $q_{\mathsf{E}}$ copies of per-copy $q_2 = 1$ uncomputation ($M{=}2$), Weyl interlacing gives an exact secular equation whose joint Poisson limit ($\alpha = q_{\mathsf{E}}/L$ fixed) equals $\Phi_{\text{sharp}}(1 - e^{-\alpha}) = \sqrt{\alpha} + \frac{1}{2}\alpha - \frac{5}{8}\alpha^{3/2} + \cdots$, matching $\Phi_{\text{sharp}}(\alpha)$ to \emph{both} 1st and 2nd order and peaking globally at $1.0920957$ ($\alpha^* = 0.132811$, strictly below $2/\sqrt{3}$; finite $L{=}64, q_{\mathsf{E}}{=}5$ gives $1.062922$). At $L{=}3$, the exact optimal finite-$M$ rank-1 projector matches Lean's fixed-angle witness as $M \to \infty$: $M{=}2$ gives $0.47140$ (Lean witness $0.44444$, Lean LB $0.33333$), $M{=}16$ gives $0.65196$ ($0.65185$, $0.64444$), and $M{=}10^6$ reaches $0.66666644$ ($1.15470015\sqrt{1/3}$, gap to $2/\sqrt{3}$ only $3.85{\times}10^{-7}$; Figure~\ref{fig:scaling}).
+\end{enumerate}
+
+\begin{table}[!tbp]
+\centering
+\caption{Floating-point Gutoski--Watrous Dual SDP ($10^{-12}$ feasibility check) vs.\ best-of-10 BFGS primal for per-round single-suboracle sequential combs $\cE^{(1)} \otimes \cE^{(2)}$ (Query~1 on $H_1$ only, Query~2 on $H_2$ only, $q_2{=}0$; from \texttt{interleaved\_domain\_sep\_results.txt}), contrasted with Theorem~\ref{thm:sharp_comb}'s $\Phi_{\text{sharp}}(2/L)$ and Theorem~\ref{thm:fidelity_telescoping}'s $\min(1,\sqrt{4/L})$.}
+\label{tab:sdp}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$L$ & Best-of-10 BFGS & Floating-Point & Primal--Dual & 2-Copy & Adaptive & Sharp UB & Old FT UB \\
+ & $\cE^{(1)}\otimes \cE^{(2)}$ Comb & Dual SDP UB & Gap & Product TD & Gain & $\Phi_{\text{sharp}}(2/L)$ & $\min(1,\sqrt{4/L})$ \\
+\midrule
+2 & 0.5768684201 & 0.5768735144 & $5.09\times 10^{-6}$ & 0.57451961 & $+0.409\%$ & 1.0000000000 & 1.0000000000 \\
+3 & 0.4850872989 & 0.4850912848 & $3.99\times 10^{-6}$ & 0.48108197 & $+0.833\%$ & 0.9106836025 & 1.0000000000 \\
+4 & 0.4266745495 & 0.4266766004 & $2.05\times 10^{-6}$ & 0.42175860 & $+1.166\%$ & 0.8090169944 & 1.0000000000 \\
+8 & 0.3094419194 & 0.3094432319 & $1.31\times 10^{-6}$ & 0.30336694 & $+2.003\%$ & 0.5756939094 & 0.7071067812 \\
+16 & 0.2219248827 & 0.2219306587 & $5.78\times 10^{-6}$ & 0.21590720 & $+2.787\%$ & 0.3990728004 & 0.5000000000 \\
+64 & 0.1122169983 & 0.1122223890 & $5.39\times 10^{-6}$ & 0.10793472 & $+3.967\%$ & 0.1903178107 & 0.2500000000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!tb]
+\centering
+\begin{tikzpicture}[x=1.45cm, y=2.6cm, font=\scriptsize]
+  % Axes: x = q_E (1..5), y = TD / sqrt(q_E / L) at L=64 (0.4..1.52)
+  \draw[->] (0.7,0.4) -- (5.4,0.4) node[right] {$q_{\mathsf{E}}$ (rounds, $L=64$)};
+  \draw[->] (0.7,0.4) -- (0.7,1.52) node[above] {$\TD / \sqrt{q_{\text{unrev}}/L}$};
+  \foreach \x in {1,2,3,4,5} {
+    \draw (\x,0.38) -- (\x,0.42);
+    \node[below] at (\x,0.38) {\x};
+  }
+  \foreach \y in {0.5,0.75,1.0,1.1547,1.4142} {
+    \draw (0.66,\y) -- (0.74,\y);
+  }
+  \node[left] at (0.66,0.5) {0.50};
+  \node[left] at (0.66,0.75) {0.75};
+  \node[left] at (0.66,1.0) {1.00};
+  \node[left,purple!75!black] at (0.66,1.1547) {$2/\sqrt{3}$};
+  \node[left,blue!60!black] at (0.66,1.4142) {$\sqrt{2}$};
+
+  % Old FT UB y = sqrt(2)
+  \draw[thick, blue!65!black, dashed] (0.7,1.4142) -- (5.2,1.4142) node[right,blue!65!black] {Old FT UB $\sqrt{2} \approx 1.414$};
+  % New Sharp Global Constant y = 2/sqrt(3) = 1.1547 (exact at L=3, M->inf)
+  \draw[thick, purple!75!black, densely dashed] (0.7,1.1547) -- (5.2,1.1547) node[right,purple!75!black] {Sharp global $c^* = 2/\sqrt{3} \approx 1.155$};
+  % Asymptotic constant y = 1.0
+  \draw[thin, gray!75, dotted] (0.7,1.0) -- (5.2,1.0) node[right,gray!55!black] {Asymp.\ $c^* = 1.000$};
+
+  % Sharp UB Phi_sharp(q_E/64) / sqrt(q_E/64): (1,1.0566), (2,1.0766), (3,1.0905), (4,1.1013), (5,1.1100)
+  \draw[thick, purple!75!black] plot coordinates {(1,1.0566) (2,1.0766) (3,1.0905) (4,1.1013) (5,1.1100)};
+  \foreach \x/\y in {1/1.0566, 2/1.0766, 3/1.0905, 4/1.1013, 5/1.1100} {
+    \fill[purple!75!black] (\x,\y) circle (1.5pt);
+  }
+  \node[above left, purple!75!black] at (5.0,1.122) {$\Phi_{\text{sharp}}(q_{\mathsf{E}}/64)/\sqrt{q_{\mathsf{E}}/64}$};
+
+  % q2 = 1 collective uncompute at L=64: (1,0.9922), (2,1.0261), (3,1.0439), (4,1.0552), (5,1.0629)
+  \draw[thick, red!70!black] plot coordinates {(1,0.9922) (2,1.0261) (3,1.0439) (4,1.0552) (5,1.0629)};
+  \foreach \x/\y in {1/0.9922, 2/1.0261, 3/1.0439, 4/1.0552, 5/1.0629} {
+    \fill[red!70!black] (\x,\y) circle (1.8pt);
+  }
+  \node[below right, red!70!black] at (2.85,1.01) {$q_2{=}1$ collective uncompute ($1.0629$)};
+
+  % q2 = 0 collective at L=64: (1,0.5000), (2,0.6106), (3,0.6619), (4,0.6899), (5,0.7069)
+  \draw[thick, green!50!black] plot coordinates {(1,0.5000) (2,0.6106) (3,0.6619) (4,0.6899) (5,0.7069)};
+  \foreach \x/\y in {1/0.5000, 2/0.6106, 3/0.6619, 4/0.6899, 5/0.7069} {
+    \fill[green!50!black] (\x,\y) circle (1.8pt);
+  }
+  \node[below right, green!50!black] at (2.85,0.65) {$q_2{=}0$ non-adaptive ($0.7069$)};
+
+  % 2-round Dual SDP point at L=64, qE=2: 0.112222 / sqrt(2/64) = 0.6348
+  \fill[orange!85!black] (2,0.6348) circle (2.2pt);
+  \draw[thin, orange!85!black] (2,0.6348) -- (1.65,0.77) node[above, text=orange!85!black] {Dual SDP ($0.635$)};
+\end{tikzpicture}
+\caption{Normalized interleaved domain-separated trace distance $\TD/\sqrt{q_{\text{unrev}}/L}$ at $L=64$ ($q_{\text{unrev}}=q_{\mathsf{E}}$, data from \texttt{interleaved\_domain\_sep\_results.txt} and \texttt{sharp\_comb\_constant\_results.txt}). Theorem~\ref{thm:sharp_comb}'s sharp projection-world envelope $\Phi_{\text{sharp}}(\alpha)$ (solid purple) breaks cleanly beneath the old $\sqrt{2}$ Fidelity-Telescoping wall (dashed blue) and hits the exact global universal constant $c^*_{\text{global}} = 2/\sqrt{3} \approx 1.1547$ at $L{=}3, M{\to}\infty$ (and $c^*_{\text{asymp}} = 1$ as $\alpha \to 0$).}
+\label{fig:scaling}
+\end{figure}
+
+\section{Lattice VRF (\noteid{000013}): Tight Sponge Win, Step-7 Bounds, and Fully Adaptive \texttt{Pseudorandom}}
+\label{sec:vrf}
+
+\subsection{Unconditional +128.5-Bit Cat-1 Sponge Upgrade (\noteid{000094})}
+\label{sec:vrf_sponge}
+
+Shipped Category-1 Lattice VRF (\texttt{Witness/Sponge.lean:4--34}) absorbs the entire 323,328-byte public key into \texttt{SHAKE128} ($c=256$) on every call to $H$, inflating a 3-attempt proof to $42{,}019$ native blocks ($84{,}030$ permutation calls under per-call $2k_i{-}1$ accounting) and leaving the quantum sponge upper-bound formula larger than $2^{-4}$ after $2^{64}$ proofs under both \noteid{000012} ($2^{-3.88}$) and \noteid{000094}'s conservative per-call $2k{-}1$ accounting ($2^{-3.56}$), while native $k$ accounting gives $2^{-5.05}$ under \noteid{000094}'s $15\,q\sqrt{(q+4)/2^c}$.
+
+Replacing \texttt{SHAKE128 + full pk} in $H$ with \textbf{\texttt{SHAKE256} ($r=136$\,B, $c=512$) + cached 64-byte \texttt{pk\_hash}} (while preserving full 311,040\,B \texttt{pk\_prefix} absorption in $A_7$ for binding uniqueness) yields an unconditional Pareto improvement across all three categories (Table~\ref{tab:sponge}). In Tier~1 Lean~\texttt{v4.34.1} (\leanid{Bridges/QuantumSpongeCat1.lean:178--192}), \leanid{cat1\ub shake256\ub pkhash\ub composition\ub and\ub search} instantiates upstream \texttt{QuantumSponge.sponge\_is\_indifferentiable}, \texttt{composition}, and \texttt{search\_games} on \texttt{SHA3.shake256.mode} for the native total budget \texttt{cat1NativeCost} ($k = 32{,}887$ per proof, certifying decision error $\le 2^{-133}$ and search-game bound $p_{\text{real}} \le 2\,p_{\text{ideal}} + 2^{-266}$), alongside separate conservative arithmetic lemmas at $\sum_{i=1}^8 (2k_i - 1) = 65{,}766$ (\leanid{fifteen\ub theta\ub cat1\ub conservative\ub le} $\le 2^{-132}$, \leanid{search\ub error\ub cat1\ub conservative\ub le} $\le 2^{-263}$). Tier~3 Lean~\texttt{v4.37.1} (\leanid{VrfSpongeBridge.lean:304--307,348--352}) certifies the squared rational inequalities under conservative per-call $2k{-}1$ accounting ($> (2^{-4})^2$ for shipped Cat-1 vs.\ $< 2^{-264}$ for \texttt{SHAKE256 + 64\,B pk\_hash}). The decimal gains (\textbf{+128.5~bits} apples-to-apples and \textbf{21.7\% fewer sponge blocks} at zero extra proof bytes) are computed in \texttt{silo1\_qrom\_rescue.py} (neither Lean tier verifies a Rust protocol implementation).
+
+\begin{table}[!tbp]
+\centering
+\caption{Tight \noteid{000094} ($15\,q\sqrt{(q+4)/2^c}$) quantum sponge upper-bound formulas after $2^{64}$ proofs ($t=3$ attempts) on \noteid{000013} Lattice VRF (\texttt{silo1\_qrom\_rescue.py}).}
+\label{tab:sponge}
+\scriptsize
+\setlength{\tabcolsep}{1.9pt}
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+\textbf{Category \& Hash Design} & $k_{\text{proof}}$ & $\sum(2k_i{-}1)$ & \noteid{000012} & \noteid{000094} ($k$) & \noteid{000094} ($2k{-}1$) & \textbf{Bound Verdict ($2^{64}$)} \\
+\midrule
+Cat-1: Shipped \texttt{SHAKE128 + pk} & 42,019 & 84,030 & $2^{-3.88}$ & $2^{-5.05}$ & $2^{-3.56}$ & $>2^{-4}$ (\noteid{000012}/$2k{-}1$); $2^{-5.05}$ ($k$) \\
+Cat-1: \texttt{SHAKE256 + pk} & 51,903 & 103,798 & $2^{-131.42}$ & $2^{-132.60}$ & $2^{-131.10}$ & Safe, $+23.5\%$ blocks \\
+\textbf{Cat-1: \texttt{SHAKE256 + 64\,B pk\_hash}} & \textbf{32,887} & \textbf{65,766} & \textbf{$2^{-132.41}$} & \textbf{$2^{-133.59}$} & \textbf{$2^{-132.09}$} & \textbf{+128.5\,b, $-21.7\%$ blocks} \\
+\addlinespace[2pt]
+Cat-3: Shipped \texttt{SHAKE256 + pk} & 107,573 & 215,138 & $2^{-129.84}$ & $2^{-131.02}$ & $2^{-129.52}$ & Safe \\
+\textbf{Cat-3: \texttt{SHAKE256 + 64\,B pk\_hash}} & \textbf{68,093} & \textbf{136,178} & \textbf{$2^{-130.83}$} & \textbf{$2^{-132.01}$} & \textbf{$2^{-130.51}$} & \textbf{$-36.7\%$ blocks} \\
+\addlinespace[2pt]
+Cat-5: Shipped \texttt{SHAKE256 + pk} & 160,082 & 320,156 & $2^{-128.98}$ & $2^{-130.16}$ & $2^{-128.66}$ & Safe \\
+\textbf{Cat-5: \texttt{SHAKE256 + 64\,B pk\_hash}} & \textbf{109,547} & \textbf{219,086} & \textbf{$2^{-129.80}$} & \textbf{$2^{-130.98}$} & \textbf{$2^{-129.48}$} & \textbf{$-31.6\%$ blocks} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Step-7 Barrier, Fidelity-Telescoping Gain, and Cat-5 Step-1 Linearization}
+\label{sec:vrf_step7}
+
+Per \noteid{000013} \texttt{params.json} and \texttt{Vrf/Lattice/Spec/Params.lean:35--46} (with Category-5 \texttt{Room} data in \texttt{Rows.lean:23}), Step~7's secret digit string $d^*$ has length $m\beta = 136 / 200 / 264$~bits (Cat-1/3/5). Because \texttt{Prove(x)} adaptively reprograms $H(2,(\pk,x,d^*))$ and reveals $d^*$, Theorem~\ref{thm:single_reveal}'s $q_2 = 0$ distinguisher ($d=1$) refutes static \noteid{000103} \texttt{cor:sparse} against every quantum simulator by \textbf{+119.0~bits} at Cat-5 $t{=}1$ ($2^{-133.00}$ vs.\ $2^{-252.00}$), \textbf{+56.0~bits} at Cat-5 $W{=}2^{128}$ ($2^{-70.00}$ vs.\ $2^{-126.00}$), \textbf{+48.0~bits} at Cat-3 $W{=}2^{96}$, \textbf{+32.0~bits} at Cat-1 $W{=}2^{64}$, and \textbf{+25.5~bits} at Cat-1 $W{=}2^{77}$ (Tier~2 \leanid{ConcreteBreakthroughs.lean:92--103} certifies the rational refutation inequalities at Cat-5 $t{=}1$, Cat-5 $W{=}2^{128}$, Cat-3 $W{=}2^{96}$, and Cat-1 $W{=}2^{77}$; for our depth-2 uncompute distinguisher $\Delta(r,t)=\frac{1}{2}\sqrt{1-(1-2/2^r)^{2t}}$, Tier~3 \leanid{VrfSpongeBridge.lean:119--124} certifies the Cat-5 $t{=}1$ squared rational inequalities $2^{-265} < \Delta^2$ against static \texttt{cor:sparse} squared $< 2^{-495}$ and Walk squared $< 2^{-487}$, while the depth-1 decimal margins---including +119.0/+56.0/+48.0/+32.0/+25.5~bits across all five rows---are computed in \texttt{concrete\_breakthroughs.py} (\texttt{adaptive-o2h/\allowbreak results/\allowbreak concrete\_breakthroughs\_results.txt:7--13}), and the depth-2 decimal margins (including +116.3~bits at Cat-5 $t{=}1$) are computed in \texttt{silo1\_qrom\_rescue.py} (\texttt{results/\allowbreak silo1\_qrom\_rescue\_results.txt:10--16})).
+
+At the same time, two positive improvements apply to \noteid{000013} \texttt{Secrecy}:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Step~7 via Interleaved Fidelity Telescoping:} Because Step~7 queries are domain-separated by input $x$, Theorem~\ref{thm:fidelity_telescoping} bounds Step~7 by $\sqrt{2q/2^{m\beta}}$ (independent of both $q_{\mathsf{E}}$ and depth $d$). Against the simplified $c = 0$ O2H Step-7 baseline $\sqrt{8dq/2^{m\beta}}$ evaluated in \texttt{interleaved\_domain\_sep\_results.txt} (pinned upstream \texttt{Plan.lean:18,127} defines that hop via \texttt{gain q d h (1/$2^{m\beta}$)}), this drops Step~7 by \textbf{+1.0~bit} at $d=1$ ($2^{-35.50}\to 2^{-36.50}$, $2^{-51.50}\to 2^{-52.50}$, $2^{-67.50}\to 2^{-68.50}$) and by \textbf{+33.0~bits} at deep sequential circuits $d = q = 2^{64}$ ($W = 4dq = 2^{130}$: Cat-1 $2^{-2.50}\to 2^{-35.50}$, Cat-3 $2^{-34.50}\to 2^{-67.50}$, Cat-5 $2^{-66.50}\to 2^{-99.50}$). Full upstream \noteid{000013} \texttt{Secrecy} retains the full work measure $W = (\sqrt{c} + 2\sqrt{qd})^2$ with $c = h + 2N + 8$ (\texttt{Work.lean:12}, \texttt{Sum.lean:62}; simplified to $W = 4dq$ in our $c=0$ numerical model) in Step~1 (seed) and Step~6 (dense LWE noise tail).
+  \item \textbf{Cat-5 Step~1 seed linearization:} Linearizing Step~1's static 256-bit seed via \noteid{000103} \texttt{UnpredictableSet} ($8dq/2^{256} \le W/2^{255}$, with equality in the $c=0$ model $W = 4dq$) cuts Step~1 by +63.0~bits at $W=2^{128}$ ($2^{-64.00}\to 2^{-127.00}$) and drops the Step-1-vs.-Step-7 root error from $2^{-63.50}$ to $2^{-67.50}$ (+4.0~bits) throughout the sub-$2^{247}$ regime ($W \le 2^{247}$). Lifting universal \texttt{root} $> 255$ requires lengthening the 256-bit seed (since $W/2^{255}$ and $\sqrt{W/2^{255}}$ both reach $1$ at $W = 2^{255}$), and upstream \texttt{Sum.lean:12--14}'s \texttt{Room} \texttt{n5} inequality caps \texttt{root} $\le 260$ (failing specifically at \texttt{root} $= 263$, certified in \leanid{ConcreteBreakthroughs.lean:159--168}), so reaching \texttt{root} $> 260$ also requires relaxing \texttt{n5}.
+\end{itemize}
+
+\subsection{Closing Caveat \#4: Linearized Step~7 for Fully Adaptive \noteid{000013} \texttt{Pseudorandom}}
+\label{sec:adaptive_pr}
+
+Upstream \noteid{000013} \texttt{Pseudorandom} (\texttt{Vrf/\allowbreak Core/\allowbreak Statement/\allowbreak System.lean:83--105}, \texttt{Secrecy.lean:101--105}, \texttt{Main.lean:21}) already defines an adaptive multi-challenge game (permitting repeated challenges, checking \texttt{Fresh} as an end-of-game acceptance predicate, and counting both requests and challenges inside $N \le 2^{64}$), but bounds Step~7 by $\sqrt{W/2^{m\beta}}$. Because $d^*(x) \sim \mathrm{Unif}([L])$ independently for every $x \in \cX$ ($L = 2^{m\beta}$) after Steps~1--6 (\texttt{uniformGame}) and \texttt{Fresh} ensures $d^*(x^*)$ is never revealed on any accepting challenge, we lift our earlier selective linear Step-7 upgrade (Caveat~\#4) to $C$ \textbf{fully adaptive} challenges with zero $|\cX|$ factor and zero Coron loss.
+
+\begin{theorem}[Fully Adaptive Orthogonal-Challenge Collapse]
+\label{thm:adaptive_pr}
+For any quantum adversary $\mathcal{A}$ making $q = q_1 + q_2$ total quantum queries in query depth $d$, adaptive \texttt{Prove} requests and $C$ adaptive \texttt{Challenge} calls (counted together inside upstream $N \le 2^{64}$, subject to end-of-game \texttt{Fresh}), the Step-7 pseudorandomness gap satisfies
+\begin{equation}
+  \bigl|\Pr[\mathcal{A}^{\mathsf{Real}} = 1] - \Pr[\mathcal{A}^{\mathsf{Ideal}} = 1]\bigr|
+  \;\le\; \frac{40\,C\,d\,q}{2^{m\beta}}
+  \;\le\; \frac{10\,C\,W}{2^{m\beta}},
+  \label{eq:adaptive_pr}
+\end{equation}
+with equality on the right in our simplified $c = 0$ model $W = 4dq$ (since upstream \texttt{Work.lean:12} and \texttt{Sum.lean:62} define $W = (\sqrt{c} + 2\sqrt{qd})^2 \ge 4dq$ with $c = h + 2N + 8$).
+\end{theorem}
+
+\begin{proof}
+In upstream \texttt{System.lean:95--98}, a real-world \texttt{Challenge($x$)} directly evaluates the deterministic output $H(x, d^*(x))$ (so repeats on $x$ deterministically return the same value), whereas an ideal-world \texttt{Challenge($x$)} samples $u_x \sim \mu$ on first call and caches it in \texttt{s.2.2} so repeated calls to $x$ return the cached ideal answer (and $C$ total challenge calls touch at most $C$ distinct inputs). For $C = 1$ (general $C$ follows by an expectation-level hybrid over the at most $C$ distinct challenged inputs, where step $k$ replaces the $k$-th distinct challenged input's answer from deterministic $H(x_k, d^*(x_k))$ to an independent cached uniform $u_k$ while answering all classical \texttt{Prove($x'$)} and remaining real challenges via an independent table $d_{\text{alt}} : \cX \to [L]$, keeping all repeated calls to $x_k$ consistent across both sides), disjoint challenge choices $x \in \cX$ partition the acceptance event, so $|\Pr[\mathcal{A}^{\mathsf{Real}} = 1] - \Pr[\mathcal{A}^{\mathsf{Ideal}} = 1]| \le \sum_{x \in \cX} |\mathbb{E}[p_{\text{real}}(x) - p_{\text{ideal}}(x)]|$. Fix any $x \in \cX$. On every accepting branch ($\text{chal} = x \wedge \texttt{Fresh} \wedge \text{out} = 1$), \texttt{Prove($x$)} was never called, so the adversary never observes $d_{\text{alt}}(x)$; replacing $d_{\text{alt}}(x)$ with an independent uniform $d^*(x) \sim \mathrm{Unif}([L])$ leaves the distribution identical, and by the measure-preserving involution $(H, u_x) \mapsto (H[(x, d^*(x)) \mapsto u_x], H(x, d^*(x)))$ (\leanid{single\ub point\ub reprogram\ub ex\ub eq}), answering \texttt{Challenge($x$)} (and any repeat on $x$) with $u_x$ while giving oracle access to $O_{0,x} = H_0[(x, d^*(x)) \mapsto u_x]$ matches the real game's expectation exactly. Crucially, because \texttt{Prove($x'$)} is answered from $d_{\text{alt}}$ for \emph{all} $x'$ (with no $x$-dependent branching or dummy $\bot$ responses), the forward quantum circuit and all forward states $\ket{\psi_j}$ are \textbf{identical across every $x \in \cX$}, and only the final acceptance projector $\Pi_{\text{acc}, x}$ depends on $x$. Comparing static oracles $O_{0,x}$ versus $O_{1,x} = H_0$ via \noteid{000103} \texttt{gap\_le\_weight} (\texttt{OneWayToHiding/Measured/Bounds.lean:169}, invoked through \texttt{advantage\_le\_weight} at \texttt{Extractors.lean:98}) gives
+\[
+  \bigl|\mathbb{E}[p_{\text{real}}(x) - p_{\text{ideal}}(x)]\bigr| \le 4d\cdot\mathbb{E}\bigl[\mathrm{weight}(\mathcal{A}_x.\text{thereAndBack}, \{(x,d^*(x))\})\bigr].
+\]
+Summing over $x \in \cX$ at each query $j$: on the common forward branch, $\sum_x \frac{1}{L}\|P_x\ket{\psi_j}\|^2 = \frac{1}{L}\|\psi_j\|^2 = \frac{1}{L}$. On the backward branch ($\ket{\chi_j^{(x)}} = \ket{\psi_j} - 2\ket{\phi_j^{(x)}}$), applying $\|a - 2b\|^2 \le 3\|a\|^2 + 6\|b\|^2$ (\leanid{norm\ub sub\ub two\ub mul\ub sq\ub le}) and pairwise orthogonality of $\{\Pi_{\text{acc},x}\}_{x\in\cX}$ ($\sum_x \|\phi_j^{(x)}\|^2 = \sum_x p_{\text{ideal}}(x) \le 1$) gives $\sum_x \frac{1}{L}(3\|P_x\ket{\psi_j}\|^2 + 6\|\phi_j^{(x)}\|^2) \le \frac{9}{L}$. Combining forward ($\frac{1}{L}$) and backward ($\frac{9}{L}$) across $q$ queries and multiplying by $4d$ yields $40dq/L$.
+\end{proof}
+
+Tier~1 Lean~\texttt{v4.34.1} (\leanid{Bridges/AdaptiveOrthogonalPR.lean}, 790 lines, 19 audited theorems directly importing \noteid{000103} \texttt{OneWayToHiding}) formally verifies the linear single-challenge collapse $\sum_x \mathbb{E}[|p_{\text{real}}(x) - p_{\text{ideal}}(x)|] \le 40 d q / L$ for both query-free test circuits (\leanid{adaptive\ub orthogonal\ub single\ub challenge\ub 000103}) and arbitrary pairwise-orthogonal star projections (\leanid{adaptive\ub orthogonal\ub general\ub proj\ub single\ub challenge}), expectation-level multi-challenge telescoping (\leanid{adaptive\ub orthogonal\ub multi\ub challenge\ub bound}: $\le 40 C d q / L$, taking the expectation-level telescoping premise \texttt{htele} at \texttt{AdaptiveOrthogonalPR.lean:688--709}), and the uniform single-point reprogramming bijection (\leanid{single\ub point\ub reprogram\ub ex\ub eq}); the full interactive \noteid{000013} equivalence (\texttt{Prove}, deterministic real vs.\ cached ideal \texttt{Challenge} outputs per \texttt{System.lean:95--98}, \texttt{Fresh}, and classical-side-query $d_{\text{alt}}$ coupling establishing \texttt{htele}) is proved in prose above and exceeds what Lean formally verifies (since \texttt{OneWayToHiding.Circuit.sideQuery} permits superposition). Tier~2 Lean verifies the natural-number weight-collapse and rational parameter certificates; Python verifies exact multi-input adaptive Hilbert-space execution ($|\cX|{=}3, L{=}4, M{=}2$) and evaluates the \textbf{modeled 4-term non-lattice adaptive \texttt{PR} contribution} (summing Step~6 noise tail, adaptive Step~7, Step~1 linearized seed, and aborts in \texttt{multi\_reveal\_and\_adaptive\_pr.py:337--344}, explicitly excluding pinned upstream \texttt{Secrecy.lean:101--105}'s two lattice-advantage terms and $2\cdot\text{rest}$; Table~\ref{tab:adaptive_pr}). Even at $C = 2^{20}$ adaptive challenges, Step~7 alone stays $7.2 / 23.7 / 39.7$~bits below Step~6's dense LWE subset-sum noise tail $2\sqrt{W/2^{\text{lucky}}}$ (\texttt{Plan.lean:121--125}), leaving the modeled Cat-3/5 values unchanged and shifting Cat-1 by only $0.01$~bits ($2^{-41.50}\to 2^{-41.49}$).
+
+\begin{table}[!tbp]
+\centering
+\caption{Modeled 4-term non-lattice adaptive \texttt{PR} contribution for \noteid{000013} Cat-1/3/5 (\texttt{multi\_reveal\_and\_adaptive\_pr.py:337--344}; excludes pinned upstream \texttt{Secrecy.lean:101--105}'s two lattice-advantage terms and $2\cdot\text{rest}$).}
+\label{tab:adaptive_pr}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Category} & Orig Base & Adapt S7 & Adapt S7 & Step~6 & \textbf{4-Term Non-Lattice} & Gain & Noise Proxy \\
+(\texttt{Rows.lean}) & @ $W$ & ($C{=}1$) & ($C{=}2^{20}$) & $2\sqrt{W/2^{\text{lucky}}}$ & \textbf{\texttt{PR} ($C{=}1$ / $C{=}2^{20}$)} & ($C{=}1$) & (\texttt{lucky}$-12$)$^\dagger$ \\
+\midrule
+Cat-1 ($W{=}2^{64}$) & $2^{-35.50}$ & $2^{-68.68}$ & $2^{-48.68}$ & \textbf{$2^{-41.50}$} & \textbf{$2^{-41.50}$ / $2^{-41.49}$} & \textbf{+6.0\,b} & 137 \\
+Cat-3 ($W{=}2^{96}$) & $2^{-51.50}$ & $2^{-100.68}$ & $2^{-80.68}$ & \textbf{$2^{-57.00}$} & \textbf{$2^{-57.00}$ / $2^{-57.00}$} & \textbf{+5.5\,b} & 200 \\
+Cat-5 ($W{=}2^{128}$) & $2^{-63.50}$ & $2^{-132.68}$ & $2^{-112.68}$ & \textbf{$2^{-73.00}$} & \textbf{$2^{-73.00}$ / $2^{-73.00}$} & \textbf{+9.5\,b} & 264* \\
+\bottomrule
+\multicolumn{8}{@{}p{0.96\textwidth}@{}}{\tiny $^\dagger$Noise-only proxy for \texttt{Sum.lean:14}'s \texttt{Room} \texttt{n7} conjunct $(2^{-(4T+1)} + 2^{-\text{lucky}}) \le 2^{-12-\text{root}}$. *\texttt{Sum.lean:13} \texttt{Room} \texttt{n5} caps \texttt{root} at 260 at Cat-5.}
+\end{tabular}
+\end{table}
+
+\section{Sylvanite (\noteid{000005}): Four-Fold Obstruction, Sylvanite~v2 Blueprint, and Counter-Domain-Separated Salting}
+\label{sec:sylvanite}
+
+In \noteid{000005} \texttt{SOUNDNESS.md}, the statistical NIZK ceilings (setting A2 and A3 to 0) on bottleneck suite \texttt{P192T} ($K=15$, $\text{qlwe}=2^{195.3}$, $\ell = 2^{213.017}$) are $2^{95.7}$ (POPRF) and $2^{85.4}$ (Passwords). Alongside $W_{\text{own}} = 2^{128}$ own work units, square-root O2H collapses \texttt{qprf} down to $2^{28.9}$ (POPRF) and $2^{18.6}$ (Passwords, $2^{16.3} \approx 80{,}700$ sessions), creating a \textbf{66.8-bit} computational gap.
+
+\subsection{Four-Fold Structural Obstruction on Shipped Sylvanite \texttt{P192T}}
+\label{sec:syl_obs}
+
+\begin{theorem}[Four-Fold Obstruction Against Static \noteid{000103} O2H on Shipped Sylvanite]
+\label{thm:sylvanite_obs}
+\textup{(Tier~3 Lean~\texttt{v4.37.1}: \leanid{SylvaniteBridge.lean}, 7 audited declarations: 1 parameterized vacuity bound at \texttt{:67--70} plus 6 fixed rational obstruction/ceiling certificates.)}
+Under \noteid{000005}'s original hybrid order on \texttt{P192T} ($K=15$, $\ell = 2^{213.017}$, $W_{\text{own}} = 2^{128}$), every static \noteid{000103} extractor fails, even with an ideal QPRF:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Power-residue PRF and \textup{\texttt{cor:guess}} vacuity:} Sylvanite's power-residue PRF (\texttt{000005/README.md:11}, generalizing the Legendre $\ell{=}2$ special case) is assumed secure under A3 against quantum adversaries making classical queries (\texttt{SOUNDNESS.md:288}), blocking coherent quantum membership testing; moreover, \texttt{lem:renyi} (TV $\sim 2^{-4}$) applies only to search events. Test-free \texttt{cor:guess} hits vacuity at $2^{28.40}$ POPRF (0.50\,b worse than \noteid{000005}'s $2^{28.9}$) and $2^{18.90}$ Passwords.
+  \item \textbf{1-bit \textup{\texttt{DetectingCircuit}} overflow:} 1-bit detection breaks \texttt{lem:renyi}, and \texttt{FalseAlarms} $31 K\cdot 8 a^2/\ell$ explodes to $2^{+141.84}$ at $a = 2^{171}$.
+  \item \textbf{\textup{\texttt{FindingCircuit}}\hspace{3pt}ideal-game Grover-hit blowup:} In verbatim simulation of \noteid{000103} \texttt{BlockSetting.walk} (\texttt{silo1\_qrom\_rescue.py}), \texttt{lingeringMirror} acts as a Grover phase flip on $\cS$, giving $(12\lg n + 50)\mathbb{E}[\mathrm{findProb}] \ge 69.59\,n^2/\ell$ at $n{=}256$. This overflows to $\ge 2^{+128.01}$ at $a{=}2^{165}$ and $\ge 2^{+54.01}$ under \texttt{ConstantOverhead} ($n{=}2^{128}$).
+  \item \textbf{Adaptive reprogramming in $\mathsf{G}_1 \to \mathsf{G}_2$:} Upstream \texttt{Proof/\allowbreak Math/\allowbreak Quantum/\allowbreak PrfDefs.lean:25--51} (\texttt{patched}, \texttt{seenBy}), \texttt{Spec/\allowbreak Math/\allowbreak Quantum/\allowbreak PrfDefs.lean:127--171} (\texttt{reveals}, \texttt{server}, \texttt{Shown}, subject to input validation, cache, and corruption checks), and \texttt{Proof/\allowbreak Math/\allowbreak Quantum/\allowbreak PrfVeilDefs.lean:64--86} (\texttt{vask}, \texttt{toVeil}, \texttt{meaning}) adaptively reprogram $H_2(\mathrm{kid},\mathrm{tag},x,y^*)$ after \texttt{BlindEvaluate($x$)}. Even with an ideal random PRF, our universal $q_2=0$ distinguisher achieves $2^{-107.51}$ (and depth-2 uncompute $2^{-106.51}$), refuting static \texttt{FindingCircuit} ($2^{-192.14}$) by +84.6/+85.6\,b and static \texttt{TransformBySegment} ($2^{-203.41}$) by +95.9/+96.9\,b.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Pathway 1: Sylvanite~v2 Hybrid-Order Flip Blueprint (Regime A vs.\ Regime B)}
+\label{sec:syl_v2}
+
+Because Theorem~\ref{thm:single_reveal} rules out linear adaptive O2H under \noteid{000005}'s original hybrid order, we resolve Sylvanite's 66.8-bit gap by \textbf{flipping the hybrid order}: perform \texttt{Online Extraction} $\to$ \textbf{Linear Module-LWE} $\to$ \textbf{Linear Oblivious QPRF} $\to$ \textbf{Statistically-Hiding Key Proof} ($\lambda_{\text{ZK}} \ge 128$\,b, eliminating R\'enyi $K=15/3$) $\to$ \textbf{Information-Theoretic $\mathsf{G}_1 \to \mathsf{G}_2$} on uniform random $G$. Pulling $\Adv_{\text{MLWE}} + \Adv_{\text{QPRF}}$ out of the square root leaves only the information-theoretic reprogramming term (\texttt{Flip-CO}: $2\sqrt{q_{\mathsf{E}} H / \ell} + 2H/\sqrt{\ell}$, improved via Theorem~\ref{thm:fidelity_telescoping} to $\sqrt{2H/\ell} + 2H/\sqrt{\ell}$).
+
+We separate upstream \noteid{000005}'s two work-accounting regimes at $\text{own} = 2^{128}$ (\texttt{sylvanite\_v2\_blueprint.py}), using $E = 2^{63}$ as a common modeled full-lifetime workload across all four suites (actual per-suite key-retirement request limits vary by suite per \texttt{000005/writeup/USE.md:69}):
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Regime A (single-axis \texttt{queries} column, $n.\text{eval} = 0$, matching \noteid{000005} \texttt{SOUNDNESS.md}):} \texttt{on\_lists("searches", ...)}, \texttt{ops}, and the \texttt{(n.eval + stop)} measurement-cost term run at $n.\text{eval} = 0$ ($W_{\text{red}}(\text{tree}) \approx 2^{128}$), while $q_{\mathsf{E}} = 2^{63}$ is plugged into \texttt{T5: Reprog}.
+  \item \textbf{Regime B (simultaneous full-lifetime mixed calls, $n.\text{eval} = E = 2^{63}$, verbatim \noteid{000005} \texttt{writeup/facts.py:163--167} \texttt{told}, \texttt{ops}, \texttt{on\_lists("searches", ...)}, and \texttt{(n.eval + stop)} measurement-cost term):} $(E + 1)\cdot 15\cdot(2H+1)$ raises $W_{\text{red}}(\text{tree})$ at $H = 2^{96}$ from $2^{128}$ to \textbf{$2^{163.9}$}.
+\end{itemize}
+
+Tables~\ref{tab:syl_sweep} and~\ref{tab:syl_budget} summarize the 4-suite sensitivity sweep and 6-term budget. Under Regime~B, $\lambda_{\text{PRF}} = 128$\,b is vacuous and $\lambda_{\text{PRF}} = 160$\,b drops \texttt{P192T} trees from $2^{96.9}$ to $2^{91.0}$ POPRF ($2^{72.0}$ PW). Choosing \textbf{$\lambda_{\text{PRF}} = 192$\,b} and $\lambda_{\text{ZK}} \ge 128$\,b achieves the full decimal ceilings \textbf{$2^{96.9}$ POPRF} and \textbf{$2^{86.7}$ (Regime~A) / $2^{86.6}$ (Regime~B) Passwords} across all four suites (Tier~2 Lean \leanid{sylvanite\ub v2\ub simultaneous\ub mixed\ub calls\ub E63} formally certifies the fixed integer points $H = 2^{96}$ [POPRF, all 4 suites] and $H = 2^{86}$ [PW, explicitly for \texttt{P192T}]), while $\lambda_{\text{PRF}} \ge 209$\,b reaches the MLWE-limited zero-QRAM scan POPRF ceilings of $2^{90.7}$--\textbf{$2^{93.5}$} in Regime~A and $2^{88.7}$--\textbf{$2^{93.2}$} in Regime~B. Applying Theorem~\ref{thm:fidelity_telescoping} cuts \texttt{T5}'s online-reveal subterm by \textbf{+32.0~bits} at $q_{\mathsf{E}} = 2^{63}$ ($2^{-26.01} \to 2^{-58.01}$ at $H=2^{96}$) and makes it independent of $q_{\mathsf{E}}$ (even at $q_{\mathsf{E}} = 2^{128}$); because \texttt{T1: Ext} $= 2^{-2.00}$ and the unrevealed-input term $2H/\sqrt{\ell} = 2^{-9.51}$ already dominate \texttt{T5}, the headline tree ceilings and rounded statistical total ($2^{-0.99}$) do not change.
+
+\begin{table}[!tbp]
+\centering
+\caption{Sylvanite~v2 QPRF security-level sweep across all four suites ($\text{own}=2^{128}$, $\lambda_{\text{ZK}}=202$, \texttt{Flip-CO} $q_{\mathsf{E}}=2^{63}$; verbatim values from \texttt{sylvanite\_v2\_blueprint\_results.txt}). Baseline v1 POPRF/PW: \texttt{P192T} $2^{28.9}/2^{18.6}$, \texttt{V192} $2^{32.9}/2^{22.6}$, \texttt{V192T} and \texttt{B192} $2^{32.6}/2^{22.3}$.}
+\label{tab:syl_sweep}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Suite} & $\lambda_{\text{PRF}}$ & \textbf{Regime A Tree} & \textbf{Regime A Scan} & \textbf{Regime B ($E{=}2^{63}$) Tree} & \textbf{Regime B ($E{=}2^{63}$) Scan} \\
+ & & \texttt{POPRF / PW} & \texttt{POPRF / PW} & \texttt{POPRF / PW} & \texttt{POPRF / PW} \\
+\midrule
+\texttt{P192T} & 128\,b & $2^{0.0}$ / $2^{0.0}$ & $2^{0.0}$ / $2^{0.0}$ & $2^{0.0}$ / $2^{0.0}$ & $2^{0.0}$ / $2^{0.0}$ \\
+\texttt{P192T} & 160\,b & \textbf{$2^{96.9}$ / $2^{86.7}$} & $2^{73.9}$ / $2^{64.4}$ & $2^{91.0}$ / $2^{72.0}$ & $2^{0.0}$ / $2^{0.0}$ \\
+\texttt{P192T} & 170\,b & --- & --- & \textbf{$2^{96.9}$} / $2^{82.0}$ & $2^{65.1}$ / $2^{0.0}$ \\
+\texttt{P192T} & 192\,b & \textbf{$2^{96.9}$ / $2^{86.7}$} & \textbf{$2^{89.7}$ / $2^{80.2}$} & \textbf{$2^{96.9}$ / $2^{86.6}$} & \textbf{$2^{86.7}$ / $2^{67.7}$} \\
+\texttt{P192T} & 209 / 256\,b & \textbf{$2^{96.9}$ / $2^{86.7}$} & \textbf{$2^{90.7}$ / $2^{81.2}$} & \textbf{$2^{96.9}$ / $2^{86.6}$} & \textbf{$2^{88.7}$ / $2^{69.8}$} \\
+\addlinespace[2pt]
+\texttt{V192} & 192\,b & \textbf{$2^{96.9}$ / $2^{86.7}$} & \textbf{$2^{89.9}$ / $2^{80.4}$} & \textbf{$2^{96.9}$ / $2^{86.6}$} & \textbf{$2^{87.1}$ / $2^{68.1}$} \\
+\texttt{V192} & 209 / 256\,b & \textbf{$2^{96.9}$ / $2^{86.7}$} & \textbf{$2^{93.5}$ / $2^{84.0}$} & \textbf{$2^{96.9}$ / $2^{86.6}$} & \textbf{$2^{93.2}$ / $2^{75.6}$} \\
+\addlinespace[2pt]
+\texttt{V192T} & 192\,b & \textbf{$2^{96.9}$ / $2^{86.7}$} & \textbf{$2^{89.9}$ / $2^{80.4}$} & \textbf{$2^{96.9}$ / $2^{86.6}$} & \textbf{$2^{87.1}$ / $2^{68.1}$} \\
+\texttt{V192T} & 209 / 256\,b & \textbf{$2^{96.9}$ / $2^{86.7}$} & \textbf{$2^{93.3}$ / $2^{83.7}$} & \textbf{$2^{96.9}$ / $2^{86.6}$} & \textbf{$2^{92.8}$ / $2^{75.0}$} \\
+\addlinespace[2pt]
+\texttt{B192} & 192\,b & \textbf{$2^{96.9}$ / $2^{86.7}$} & \textbf{$2^{89.9}$ / $2^{80.4}$} & \textbf{$2^{96.9}$ / $2^{86.6}$} & \textbf{$2^{87.1}$ / $2^{68.1}$} \\
+\texttt{B192} & 209 / 256\,b & \textbf{$2^{96.9}$ / $2^{86.7}$} & \textbf{$2^{93.2}$ / $2^{83.7}$} & \textbf{$2^{96.9}$ / $2^{86.6}$} & \textbf{$2^{92.8}$ / $2^{74.9}$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!tbp]
+\centering
+\caption{Selected 6-term Sylvanite~v2 security budgets ($\text{own}=2^{128}$, \texttt{Flip-CO} $q_{\mathsf{E}}=2^{63}$; $W_{\text{red}}$, \texttt{T1}--\texttt{T5}, and \texttt{Total} from \texttt{sylvanite\_v2\_blueprint\_results.txt}; \texttt{T6: Coll} and game labels from \texttt{sylvanite\_v2\_blueprint\_results.json}; the \texttt{PW} row uses password-guessing total normalization).}
+\label{tab:syl_budget}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\textbf{Operating Point} & $W_{\text{red}}$ & \texttt{T1:Ext} & \texttt{T2:MLWE} & \texttt{T3:QPRF} & \texttt{T4:ZK} & \texttt{T5:Rep} & \texttt{T6:Coll} & \textbf{Total} \\
+\midrule
+\texttt{P192T} tree $E{=}0$, $H{=}2^{96}$, $\lambda{=}192$, \texttt{zk}${=}128$ (POPRF) & $2^{128.0}$ & $2^{-2.0}$ & $2^{-65.7}$ & $2^{-64.0}$ & $2^{-128}$ & $2^{-9.5}$ & $2^{-115}$ & \textbf{$2^{-0.99}$} \\
+\texttt{P192T} tree $E{=}2^{63}$, $H{=}2^{96}$, $\lambda{=}192$, \texttt{zk}${=}128$ (POPRF) & \textbf{$2^{163.9}$} & $2^{-2.0}$ & $2^{-29.8}$ & $2^{-28.1}$ & $2^{-128}$ & $2^{-9.5}$ & $2^{-115}$ & \textbf{$2^{-0.99}$} \\
+\texttt{P192T} tree $E{=}2^{63}$, $H{=}2^{86}$, $\lambda{=}192$, \texttt{zk}${=}128$ (PW) & $2^{153.9}$ & $2^{-11.9}$ & $2^{-39.8}$ & $2^{-38.1}$ & $2^{-128}$ & $2^{-19.5}$ & $2^{-115}$ & \textbf{$2^{-0.32}$} \\
+\texttt{P192T} scan $E{=}2^{63}$, $H{=}2^{86}$, $\lambda{=}192$, \texttt{zk}${=}202$ (POPRF) & $2^{189.9}$ & $2^{-11.9}$ & $2^{-3.9}$ & $2^{-2.1}$ & $2^{-202}$ & $2^{-19.5}$ & $2^{-115}$ & \textbf{$2^{-0.76}$} \\
+\texttt{P192T} scan $E{=}2^{63}$, $H{=}2^{88}$, $\lambda{=}256$, \texttt{zk}${=}202$ (POPRF) & $2^{191.9}$ & $2^{-10.0}$ & $2^{-1.8}$ & $2^{-64.1}$ & $2^{-202}$ & $2^{-17.5}$ & $2^{-115}$ & \textbf{$2^{-0.81}$} \\
+\texttt{V192} scan $E{=}2^{63}$, $H{=}2^{93}$, $\lambda{=}256$, \texttt{zk}${=}202$ (POPRF) & $2^{198.0}$ & $2^{-5.0}$ & $2^{-1.5}$ & $2^{-58.0}$ & $2^{-202}$ & $2^{-12.5}$ & $2^{-115}$ & \textbf{$2^{-0.34}$} \\
+\texttt{V192T} scan $E{=}2^{63}$, $H{=}2^{92}$, $\lambda{=}256$, \texttt{zk}${=}202$ (POPRF) & $2^{196.5}$ & $2^{-6.0}$ & $2^{-2.3}$ & $2^{-59.5}$ & $2^{-202}$ & $2^{-13.5}$ & $2^{-115}$ & \textbf{$2^{-1.24}$} \\
+\texttt{B192} scan $E{=}2^{63}$, $H{=}2^{92}$, $\lambda{=}256$, \texttt{zk}${=}202$ (POPRF) & $2^{196.5}$ & $2^{-6.0}$ & $2^{-2.3}$ & $2^{-59.5}$ & $2^{-202}$ & $2^{-13.5}$ & $2^{-115}$ & \textbf{$2^{-1.15}$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Pathway 2 (Unmodified Shipped \noteid{000005}) and Pathway 3 (Counter-Domain-Separated Salting)}
+\label{sec:syl_p2_p3}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Pathway 2 (zero protocol changes on \texttt{P192T}):} Upstream \texttt{C10} \texttt{OMU} (\texttt{000005/SOUNDNESS.md:139--140,177--180}, using the upstream table's no-extra-own-work convention) reports $2^{97.8}$ (trees) / $2^{91.7}$ (scans) in the no-direct-eval / no-honest-sessions game and $2^{96.5}$ (trees) in the all-calls game. Alongside $\text{own} = 2^{128}$ for offline-phase unqueried-challenge \texttt{PR-OPRF} (\texttt{concrete\_breakthroughs.py}), zero-QRAM \texttt{AmplifiedSegment} achieves $2^{83.3}$ ($d{=}H$) and $2^{96.9}$ under NIST \texttt{MAXDEPTH} $d \le 2^{64}$, while giant-block QRAM \texttt{DetectingCircuit} ($n{=}H, h \approx 2^{32}$, using \texttt{Extractors.lean:163}'s $\mathrm{stepGates}(k,h,l) = (13 + 24k)h + 12l + 47$, giving $13h + 12l + 47 \ge 13h$ at $k{=}0$) reaches $2^{96.9}$ (whereas \texttt{ConstantOverhead} at $n{=}2^{128}$ overflows to $2^{+54.8}$).
+  \item \textbf{Pathway 3 (Counter-Domain-Separated Salted Sylvanite):} Changing $H_2$ to include a fresh server salt $r \in \{0,1\}^s$ suits stored-record password hardening (\texttt{porter.rs}/\texttt{harden.rs}) and salted tokens. Without a per-session counter (shared domain $[2^s]$ on repeated $x$), $\Theta(\sqrt{q_{\mathsf{E}} H / 2^s})$ is tight. Adding an explicit \textbf{public 64-bit monotonic server-side session counter \texttt{ctr}} into $H_2(\mathrm{kid},t,x,\mathrm{ctr},r,v^*)$ is an \emph{additional protocol requirement} (pinned upstream \noteid{000005} \texttt{SOUNDNESS.md:290} states that no code counts requests and \texttt{writeup/USE.md:69} delegates lifetime enforcement to the application). Under Theorem~\ref{thm:fidelity_telescoping}, domain separation $[q_{\mathsf{E}}]\times [2^s]$ eliminates $\sqrt{q_{\mathsf{E}}} = \mathbf{31.5}$~\textbf{bits} across all five sampled salt sizes (Table~\ref{tab:salted}), flipping $s=128$\,b from vacuous ($2^{+16.00}$) to non-vacuous ($2^{-15.50}$ at $H=2^{96}$; $2^{-20.50}$ at $H=2^{86}$, 20-bit PW norm $0.5007 < 1$ reprogramming-only and $0.7821 < 1$ with \texttt{T1: Ext}) and making $s=192$\,b ($2^{-47.50}$) the smallest sampled size meeting the model's $\le 2^{-30}$ \texttt{SAFE} threshold (saving 64~bits of salt vs.\ the sampled $256$-bit point). Tier~2 Lean certifies both the bare shared-domain fixed-point inequalities (\leanid{ConcreteBreakthroughs.lean:545--549}: $1 < q_{\mathsf{E}} H / 2^{128}$, $q_{\mathsf{E}} H / 2^{256} < 2^{-96}$, $q_{\mathsf{E}} H / 2^{469} \le 2^{-310}$) and the $\sqrt{2}$-factor Counter-DS inequalities (\leanid{InterleavedDomainSep.lean:1042--1055}: $1 < 2\cdot 2^{63}\cdot 2^{96}/2^{128}$, $2\cdot 2^{96}/2^{128} \le 2^{-31} < (2^{-15})^2$, $2\cdot 2^{86}/2^{128} \le 2^{-41} < (2^{-20})^2$ with $(2^{-10}+2^{-20})^2 < 2^{-19}$, $2\cdot 2^{96}/2^{192} \le 2^{-95} < (2^{-47})^2$, and $2\cdot 2^{96}/2^{256} \le 2^{-159} < (2^{-79})^2$).
+\end{itemize}
+
+\begin{table}[!tbp]
+\centering
+\caption{Salted Sylvanite across five sampled salt sizes ($q_{\mathsf{E}}=2^{63}, H=2^{96}, \ell=2^{213.017}$; \texttt{interleaved\_domain\_sep.py:849--858} labels \texttt{VACUOUS} $\ge 2^0$, \texttt{WEAK}/\texttt{NON-VAC} $\in (2^{-30}, 2^0)$, \texttt{SAFE} $\le 2^{-30}$).}
+\label{tab:salted}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Salt $s$ & Effective $2^s \ell$ & Shared-Domain CO UB & \textbf{Counter-DS FT UB} & Gain & \textbf{Counter-DS} \\
+ & & $\sqrt{2 q_{\mathsf{E}} H / 2^s}$ (no \texttt{ctr}) & \textbf{$\sqrt{2 H / 2^s}$ (with \texttt{ctr})} & & \textbf{+ Random $G$} \\
+\midrule
+0\,b & $2^{213.02}$ & $2^{+80.00}$ (VACUOUS) & $2^{+48.50}$ (VACUOUS) & $+31.5$\,b & $2^{-58.01}$ \\
+64\,b & $2^{277.02}$ & $2^{+48.00}$ (VACUOUS) & $2^{+16.50}$ (VACUOUS) & $+31.5$\,b & $2^{-90.01}$ \\
+\textbf{128\,b} & $2^{341.02}$ & \textbf{$2^{+16.00}$ (VACUOUS)} & \textbf{$2^{-15.50}$ (NON-VAC; PW: $2^{-20.50}$)} & \textbf{$+31.5$\,b} & $2^{-122.01}$ \\
+\textbf{192\,b} & $2^{405.02}$ & $2^{-16.00}$ (WEAK) & \textbf{$2^{-47.50}$ (SAFE $\le 2^{-30}$)} & \textbf{$+31.5$\,b} & $2^{-154.01}$ \\
+\textbf{256\,b} & $2^{469.02}$ & $2^{-48.00}$ (SAFE $\le 2^{-30}$) & \textbf{$2^{-79.50}$ (SAFE $\le 2^{-30}$)} & \textbf{$+31.5$\,b} & \textbf{$2^{-186.01}$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Explicit Unchanged \noteid{000005} Limits and Non-Claims}
+\label{sec:syl_limits}
+
+Sylvanite~v2 resolves only the QROM pseudorandomness and password-guessing collapse and removes the power-residue PRF assumption. Three upstream \noteid{000005} limitations remain unchanged:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Not a drop-in patch on \noteid{000005/code}:} Sylvanite's blinding $\chi(\mu(k+x)) = \chi(\mu)\chi(k+x)$ depends on multiplicative characters $\chi$. Replacing the power-residue PRF with a 192-bit oblivious QPRF (such as a Module-LWR, algebraic, or MPC-in-the-head OPRF) requires redesigning the homomorphic evaluation layer; Sylvanite~v2 is a QROM security-proof and parameter blueprint.
+  \item \textbf{Cut-and-choose malicious-server verifiability:} Per upstream \noteid{000005} \texttt{params/bounds.md} and \texttt{README.md}, \texttt{P192T} has no check slots (requiring an authenticated channel and unsuitable for tokens), while \texttt{V192}/\texttt{V192T} have per-request cheat probability $p_{\max} = 2^{-39.0}$ (\texttt{B192}: $2^{-42.2}$). That error accumulates additively across all clients: over $10^6$ clients at 8 rejected responses per day for 366~days, the probability that at least one client accepts a wrong output is bounded only by $10^6 \cdot 366 \cdot 8 \cdot 2^{-39} \approx 2^{-7.5}$. Reaching $2^{-79}$ per attempt requires $\approx 95.3$\,kB requests with a key of the same shape (or 76,208~B with a larger key per \texttt{slots.out}), or replacing check slots with a full server zero-knowledge proof.
+  \item \textbf{Operational and lifecycle duties:} Keys must still be retired after $2^{55}$--$2^{63}$ requests (and sooner if the server evaluates or verifies adversary-chosen inputs per \texttt{USE.md}), password accounts unused before retirement are lost, token origins require a single-writer store, and client unlinkability requires an external oblivious relay.
+\end{enumerate}
+
+\section{NIST PQC Round-3 QROM Breakthroughs: \noteid{000006} FAEST' and \noteid{000008} Threshold MQOM~3.0 / SDitH~3.0}
+\label{sec:nist_r3}
+
+Extending the same QROM toolkit (\noteid{000103}, \noteid{000094}, compressed-oracle recording, and Theorem~\ref{thm:sharp_comb}) to Anthropic's live NIST Round-3 Additional Signature notes \noteid{000006} (\emph{FAEST'} + Potluck) and \noteid{000008} (threshold \emph{MQOM~3.0}, \emph{SDitH~3.0}, \emph{Mirath}, and \emph{RYDE}) closes two major documented gaps via \textbf{44 Tier~1 $\mathbb{C}$-Hilbert Lean~\texttt{v4.34.1} theorems} (\leanid{Bridges/FaestQuantumBindingHilbert.lean}, 2,766 lines directly on unmodified \noteid{000017} \texttt{Shared.Quantum.Compressed}) and \textbf{42 standalone Lean~\texttt{v4.37.1} theorems} in \texttt{antmath/track4-nist-qrom/} (\leanid{NistQrom/}, zero Mathlib, zero \texttt{sorry}, zero \texttt{native\_decide}; 3 zero-axiom theorems).
+
+\subsection{Zero-QRAM FAEST' Quantum Message Binding (+16.6 / +27.0 / +37.6 Bits)}
+\label{sec:faest_qmb}
+
+In \noteid{000006} (\texttt{potluck/tex/app-default.tex:79,83--94}, \texttt{README.md:63}), Edit~C3 XORs the message digest $\mu$ into QuickSilver coefficients $(a_1, a_2)$, proving classical message binding $O(\lambda q/2^\lambda)$, whereas for a quantum signer upstream states only the generic $2^{\lambda/3}$ BHT collision ceiling ($2^{42.67}$ at $\lambda{=}128$). By \texttt{000006/lean/Potluck/Spec/Binding.lean:21--25}, \texttt{Spec/Scheme.lean:120--139}, and \texttt{Binding/Verify.lean:15--71,114--150} (\texttt{value\_fixed} at lines~64--70), a single signature verifying against two distinct messages with $\mu \ne \mu'$ forces distinct degree-$\le 2$ polynomials $\phi_z \ne \phi_{z'} \in \mathbb{F}_{2^\lambda}[X]_{\le 2}$ to agree at the admissible challenge $\Delta$ (where $\Delta$ is injective on \texttt{grindOk} outputs), so each fresh $H_2^3$ output meets a fixed $\phi$ with probability $p \le 2/2^\lambda$ (Tier~1 Lean: \leanid{card\ub meets\ub le\ub two}, \leanid{pr\ub meets\ub le\ub two\ub div\ub card}, \leanid{edit\ub c3\ub xor\ub distinct\ub poly\ub and\ub agree}, plus \texttt{[CharP F 2]} \leanid{edit\ub c3\ub char2\ub eq}; Track~4 Lean: \leanid{polyDeg2\ub distinct\ub at\ub most\ub two\ub roots}, \leanid{polyDeg2\ub meeting\ub prob\ub le\ub two\ub div\ub pow}).
+
+\begin{theorem}[End-to-End $\mathbb{C}$-Hilbert Zero-QRAM Pascal + Hockey-Stick FAEST' Message Binding]
+\label{thm:faest_qmb}
+\textup{(Tier~1 Lean~\texttt{v4.34.1}: \leanid{Bridges/FaestQuantumBindingHilbert.lean}, 44 audited $\mathbb{C}$-Hilbert theorems directly on unmodified \noteid{000017} \texttt{Shared.Quantum.Compressed}, with zero QROM representation gap against classical random-oracle averaging \texttt{(unif (X0 -> Y0)).prod (unif (X3 -> Y3))}; companion standalone \texttt{NNRat} certs in Track~4 \leanid{NistQrom/FaestQuantumBinding.lean}, 12 theorems; simulated over $\mathbb{C}$ in \texttt{nist\_r3\_qrom\_verify.py} up to $\mathbb{F}_{16}$, dim $235{,}824$. External \noteid{000006} scope: compiles inside \noteid{000017} without cross-importing \noteid{000006}; the one-signature/two-message game, concrete \texttt{verify'}/\texttt{verifyBits'}, and algebraic/trace Edit~C3 correspondence are verified externally against \texttt{000006/lean/Potluck/Spec/Binding.lean:21--25}, \texttt{Spec/Scheme.lean:120--139}, and \texttt{Binding/Verify.lean:15--71,114--150}.)}
+Modeling $H_2^0 : X_0 \to Y_0$ ($|Y_0| = 2^{2\lambda}$) and $H_2^3 : X_3 \to Y_3$ ($|Y_3| = |F| = 2^\lambda$, any finite \texttt{AddCommGroup} $Y_0, Y_3$ and finite field $F$) as independent uniform random oracles, for any fixed-schedule interleaved two-oracle quantum algorithm (\texttt{TwoOracleAlgorithm}, \texttt{FaestQuantumBindingHilbert.lean:1332--1348}; \leanid{faest\ub prime\ub qmb\ub two\ub oracle\ub hilbert\ub bound}, \leanid{faest\ub prime\ub edit\ub c3\ub qmb\ub two\ub oracle\ub hilbert\ub bound}) making $q_0 \ge 0$ queries to $H_2^0$ and $q_3 \ge 0$ queries to $H_2^3$---and likewise for any quantum algorithm querying \texttt{either (standardOracle H0) (standardOracle H3)} in arbitrary superposition with total queries $q_0 = q_3 = q$ (\leanid{faest\ub prime\ub qmb\ub superposition\ub either\ub hilbert\ub bound})---with no QRAM or circuit restriction and zero AES assumptions, for every integer $m \ge 1$:
+\begin{equation}
+\begin{aligned}
+  \mathbb{E}_{H_0,H_3}\bigl[\Pr[\text{FAEST' MsgBind}]\bigr]
+  \;\le\;& \left(\frac{2}{3}\sqrt{\frac{6\,q_0^3}{2^{2\lambda}}} + 2\sqrt{\frac{2}{2^{2\lambda}}}\right)^2 \\
+  &+ \left(q_3\sqrt{\frac{6(m-1)}{2^\lambda}}
+  + 2^{3\lambda}\binom{q_3}{m}\!\left(\sqrt{\frac{12}{2^\lambda}}\right)^m
+  + \sqrt{\frac{2}{2^\lambda}}\right)^2.
+\end{aligned}
+  \label{eq:faest_qmb}
+\end{equation}
+(As a prose specialization outside the cited Tier~1 signatures, when the two classical verification queries to $H_2^0$ are counted inside $q_0$ and $m \ge 2$ is even, dropping the $H_0$ extraction term $2\sqrt{2/2^{2\lambda}}$ yields the simplified $\frac{8q_0^3}{3\cdot 2^{2\lambda}}$ form used in Track~4's standalone \texttt{NNRat} certificates and \texttt{nist\_r3\_qrom\_verify.py}.)
+\end{theorem}
+
+The $\mathbb{C}$-Hilbert proof first upgrades unmodified upstream \noteid{000017} \texttt{Shared.Quantum.Compressed.Transition} (\texttt{Transition.lean:108--109}) from $\sqrt{8p}$ to sharp \textbf{$\sqrt{6p}$} for monotone/empty-cell database properties ($\neg P(\mathrm{update}\;D\;x\;\mathrm{none})$, an additional premise relative to \texttt{Transition.lean:108--109}) over \emph{every} finite \texttt{AddCommGroup Y} with zero character theory via an elementary zero-mean orthogonal projection lemma on $\mathbb{C}^{Y \times Y}$ (\leanid{normSq\ub rowSum\ub add\ub diagSum\ub zeroMean\ub le}, \leanid{norm\ensuremath{_2}\ub transition\ub monotone\ub six\ub p\ub le}), immediately sharpening upstream \texttt{Collisions.lean} from $8(q{+}1)^3/|Y|$ to $(\frac{2}{3}\sqrt{6q^3/|Y|} + 2\sqrt{2/|Y|})^2$ (\leanid{prob\ub collision\ub sharp\ub six\ub p\ub le}, $\approx 3\times$ tighter asymptotic constant $8/3$ vs.\ $8$). On $H_2^3$, tracking $\mathsf{Bad}(D) = \mathsf{PolyWin}(D) \vee \mathsf{Heavy}_m(D)$ where $\mathsf{Heavy}_m(D)$ holds iff some $\phi \in F[X]_{\le 2}$ (out of $|F|^3 = 2^{3\lambda}$) is met by $\ge m$ database entries, Pascal binomial amplitude induction (\leanid{sqrt\ub memoryProb\ub le\ub choose\ub six\ub p}; standalone \leanid{pascal\ub amplitude\ub induction}) gives $\|P_{\ge k,\phi}\varphi_t\| \le \binom{t}{k}(6p)^{k/2}$, and the Hockey-Stick identity $\sum_{t=0}^{q_3-1}\binom{t}{m-1} = \binom{q_3}{m}$ (\leanid{hockey\ub stick\ub nat}) bounds the union-bound tail across all $|F|^3$ polynomials; upstream \texttt{Outputs.lean} \texttt{sqrt\_prob\_claims\_le} ($k{=}2$) supplies the exact $+\sqrt{2/2^\lambda}$ database-extraction term against uniform classical random-oracle averaging (\leanid{faest\ub h3\ub poly\ub binding\ub hilbert\ub prob\ub le}). Table~\ref{tab:faest_qmb} separates the Python-computed conservative $6m$ fractional crossings ($+16.59/+27.05/+37.57$~bits over BHT; \texttt{nist\_r3\_qrom\_verify.py:134--139}) from the Lean-certified integer-exponent budgets ($q \le 2^{59}/2^{91}/2^{122}$), including \textbf{nine Tier~1 real-number $< 1/2$ certificates} instantiating $\mathrm{ext}=\sqrt{2/2^\lambda}$ and $H_0$ extraction directly inside $\mathbb{R}$ across all three models (\leanid{faest\ub prime\ub qmb\ub hilbert\ub \{128,192,256\}\ub lt\ub half}, \leanid{faest\ub prime\ub edit\ub c3\ub qmb\ub hilbert\ub \{128,192,256\}\ub lt\ub half}, and \leanid{faest\ub prime\ub qmb\ub superposition\ub either\ub hilbert\ub \{128,192,256\}\ub lt\ub half}, under each certificate's explicit structural, cardinality, and query-budget premises). Separately, restoring key-field conditioning and \texttt{ass:tree} in \noteid{000006} \texttt{app-qrom.tex:109,112--114,148,154,160,202} (\texttt{quantum\_bounds.py:78--79}; cf.\ \texttt{faest-v3-security/tex/qrom.tex:175--179}) lifts FAEST' repeated-message ($q_{\mathrm{rep}} = q_{\mathsf{s}} = 2^{64}$, row~2 at \texttt{app-qrom.tex:202}) from vacuous (\texttt{--}) to $2^{41}$ on FAEST' (both linearized with mandatory $2(1+\eta)$ + exact Game~3$\to$4 clash/IV-sharing and unlinearized; $2^{73}$ at $\lambda{=}192$, $2^{104}$ at $\lambda{=}256$; unmodified FAEST~v3 reference gives $2^{42}/2^{74}/2^{105}$; \texttt{thm:secret-rho} gives $2^{51}/2^{81}/2^{113}$).
+
+\begin{table}[!tbp]
+\centering
+\caption{Zero-QRAM FAEST' quantum message binding (Theorem~\ref{thm:faest_qmb}). Tier~1 \leanid{Bridges/FaestQuantumBindingHilbert.lean} proves $\mathbb{E}_{H_0,H_3}[\Pr[\text{Win}]] < 1/2$ directly in $\mathbb{R}$ (instantiating $\mathrm{ext}=\sqrt{2/2^\lambda}$ and $H_0$ extraction directly for all $q_0, q_3 \le 2^{59}/2^{91}/2^{122}$ across fixed-schedule \texttt{TwoOracleAlgorithm}, \texttt{EditC3}, and superposition \texttt{either}, under each certificate's explicit structural and cardinality premises). The crossing column reports the Python-computed conservative main-term crossing $6m q_3^2/2^\lambda = 1/2$ ($6(m{-}1)$ gives $2^{59.27}/2^{91.06}/2^{122.91}$; \texttt{nist\_r3\_qrom\_verify.py:134--139}); Track~4 standalone \leanid{faest\ub prime\ub qbind\ub \{128,192,256\}\ub cert} also certifies the \texttt{NNRat} component inequalities and envelopes $A + 2B + B^2 + 2^{-10} < 1/2$ independently (composing with \leanid{combined\ub qbind\ub lt\ub half} given $\text{tail}+\text{ext} \le B$ at $B{=}2^{-59}/2^{-65}/2^{-61}$), while \texttt{nist\_r3\_qrom\_verify.py:173--181} evaluates the simplified combined totals ($0.3457/0.4629/0.1421 < 1/2$).}
+\label{tab:faest_qmb}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$\lambda$ & $m$ & Upstream BHT & $6m$ Crossing & Gain vs.\ BHT & Lean-Cert $q_3$ & Union Tail @ $q_3$ & $H_0$ @ $q_0{=}q_3$ \\
+\midrule
+128 & 60 & $2^{42.67}$ & \textbf{$2^{59.25}$} & \textbf{+16.59\,b} & $2^{59}$ & $2^{-80.58} < 2^{-60}$ & $2^{-77.58} < 2^{-10}$ \\
+192 & 80 & $2^{64.00}$ & \textbf{$2^{91.05}$} & \textbf{+27.05\,b} & $2^{91}$ & $2^{-75.43} < 2^{-66}$ & $2^{-109.58} < 2^{-10}$ \\
+256 & 98 & $2^{85.33}$ & \textbf{$2^{122.90}$} & \textbf{+37.57\,b} & $2^{122}$ & $2^{-155.83} < 2^{-62}$ & $2^{-144.58} < 2^{-10}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{First Tight QROM Presignature Reduction (\texorpdfstring{$\varepsilon_{\mathsf{pre}}$}{eps pre}) for \noteid{000008} Threshold MQOM~3.0 \& SDitH~3.0}
+\label{sec:selection_qrom}
+
+Upstream \noteid{000008} (\texttt{SOUNDNESS.md:158}, \texttt{tex/sec-related.tex:15}, \texttt{tex/sec-class.tex:82--84}) leaves all of threshold MQOM~3.0, SDitH~3.0, Mirath, and RYDE classical-only. We lift \noteid{000008} Theorem~2 to QROM via two scheme-native decoy constructions (algebraically checked on locally generated random instances matching \texttt{000008/tex/app-simulators.tex:30--47} in \texttt{nist\_r3\_qrom\_verify.py:1009--1111}, with their algebraic cores proved in \leanid{NistQrom/SelectionQrom.lean}, 24 audited theorems):
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Form-(T) zero-algebra XOR decoy (MQOM~3.0, Mirath, RYDE):} Shifting hidden-repetition leaves $(v_{e,i^*}, v_{e,i^{**}}) \mapsto (v_{e,i^*}\oplus\xi, v_{e,i^{**}}\oplus\xi)$ preserves $\mathsf{pub}$ and $\alpha_1$ identically with zero linear equations and yields $\kappa_{\mathrm{dec}} = 256/264/318$~bits (\leanid{formT\ub decoy\ub bijection\ub and\ub pub\ub invariance} proves the leaf-pair XOR involution, preservation of the leaf XOR sum $v_{i^*}\oplus v_{i^{**}}$ and XOR with \texttt{rest1}, and bijectivity of $\xi \mapsto \mathsf{base}_0 \oplus \mathrm{mulDelta}(\xi)$ given inverse-map hypotheses, implying concrete upstream $\mathsf{pub}$ invariance in prose via \texttt{app-simulators.tex:30--38,47}). Parameterized pair-order symmetry (\leanid{selection\ub qrom\ub master\ub algebraic\ub param}) and its concrete $N{=}256$ ($r_{\mathrm{sym}} = 256^2/255^2 \approx 1.0079$) and $N{=}32$ ($r_{\mathrm{sym}} = 32^2/31^2 \approx 1.0656$) instantiations (\leanid{selection\ub qrom\ub master\ub algebraic}) establish the uniform $20(K+3)^2$ constant across $N \ge 32$ by monotonicity in prose (tightenable to $18(K+3)^2$ via Theorem~\ref{thm:sharp_comb}'s $\Phi_{\text{sharp}}$ in \leanid{selection\ub qrom\ub sharp\ub reprog\ub comparison}).
+  \item \textbf{Form-(V) constructive $\mathbb{F}_2$ kernel decoy (SDitH~3.0):} Every binary check submatrix $M_{\mathrm{rnd}} \in \mathbb{F}_2^{144\times 384}$ (\texttt{app-simulators.tex:39--47}) admits an injective $\mathbb{F}_2$-linear embedding $\mathbb{F}_2^{240} \hookrightarrow \ker(M_{\mathrm{rnd}})$ (\leanid{formV\ub sditH\ub kernel\ub dimension\ub lower\ub bound}), leaving $\alpha'_{\mathrm{plain}}$ and $\alpha'_{\mathrm{base}}$ invariant over $\mathbb{F}_{2^{128}}$ (\leanid{formV\ub sditH\ub pub\ub invariance}) with $\kappa_{\mathrm{dec}} \ge 240$~bits.
+\end{itemize}
+
+\begin{theorem}[Tight QROM Presignature Reduction ($\varepsilon_{\mathsf{pre}}$) for \noteid{000008} Selection Signatures]
+\label{thm:selection_qrom}
+\textup{(Track~4 Lean~\texttt{v4.37.1}: \leanid{NistQrom/SelectionQrom.lean}, 24 audited theorems including cleared-denominator rational \texttt{lem:q-inspect} over all $\theta = p/q \in [0,1]$; full QICM/QPGOW game reductions and 3-oracle $(g_1, g_2, H)$ MQOM hybrid proved in prose in \texttt{NIST\_R3\_QROM\_REPORT.md}.)}
+For $K = \lceil\log_2 q_{\mathsf{p}}\rceil$,
+\[
+  \Adv^{\mathsf{pre\text{-}Q}}
+  \;\le\; 2\,\Adv^{\mathsf{euf\text{-}nma\text{-}Q}}
+  \;+\; \underbrace{20(K+3)^2\,\varepsilon_{\mathsf{zk}}^{\mathsf{Q}}
+  \;+\; 20(K+3)^2\cdot\frac{d_{\mathrm{mult}}\cdot 16(q + q_{\mathsf{p}})^2}{2^{\kappa_{\mathrm{dec}}}}}_{\varepsilon_{\mathsf{pre}}},
+\]
+where $d_{\mathrm{mult}} = 1$ for SDitH~3.0, Mirath, and RYDE ($d = 0$ per \texttt{sec-schemes.tex:10,33}) and $d_{\mathrm{mult}} = q_{\mathsf{p}} + 3$ for MQOM~3.0 ($d = 2$ per \texttt{sec-schemes.tex:10}, 3-oracle $(g_1,g_2,H)$ hybrid; at $q_{\mathsf{p}}{=}2^{64}, q{=}2^{53}$, the decoy term is $2^{-43.54}$, zero integer-bit loss).
+\end{theorem}
+
+Table~\ref{tab:nist_r3} summarizes $\varepsilon_{\mathsf{pre}}$ (keeping $2\,\Adv^{\mathsf{euf\text{-}nma\text{-}Q}}$ symbolic, apples-to-apples with FAEST' $\varepsilon_{\mathsf{pre}}$). For flagship MQOM~3.0 correlated trees ($\nu = 4$ salt-prefix collisions in \texttt{app-simulators.tex:167,179--184,208--210}), testing forward and inverse cipher images requires $2\nu = 8$ quantum-oracle PGOW calls per cipher query, scaling $P_{\mathsf{QPGOW}}(Q) = 64Q^2/2^{128}$ by $8^2 = 64\times$ (and $3q/6q$ in \noteid{000103} \texttt{AmplifiedSegment} gives $24q/48q$, i.e.\ $576\times/2304\times$ in $Q^2$); separating Decision-QPGOW (\texttt{walk.tex:19} \texttt{l:walk}, \texttt{segments.tex:23--28} \texttt{cor:segments}) from quantum Search-QPGOW (the quantum-oracle search analogue of \noteid{000008}'s classical PGOW game via \texttt{walk.tex:44--46} \texttt{thm:find}, \texttt{segments.tex:33--34} \texttt{rem:extract}) still yields \textbf{+23.4 to +25.5~bits} (QRAM) and \textbf{+11.5 to +12.6~bits} (zero QRAM) over naive AHU O2H.
+
+\begin{table}[!tbp]
+\centering
+\caption{NIST Round-3 threshold selection signature QROM presignature ceilings $\varepsilon_{\mathsf{pre}} < 1/2$ at $\lambda = 128$ (apples-to-apples keeping $2\,\Adv^{\mathsf{euf\text{-}nma\text{-}Q}}$ symbolic; all rows computed in \texttt{nist\_r3\_qrom\_results.txt}, with rows marked $^\star$ also certified in \leanid{SelectionQrom.lean}; naive AHU Lean-certified for $q_{\mathsf{p}}\in\{2^{20},2^{64}\}$ and Python-checked for $2^{32}$).}
+\label{tab:nist_r3}
+\scriptsize
+\setlength{\tabcolsep}{1.9pt}
+\begin{tabular}{@{}lllrrr@{}}
+\toprule
+\textbf{Scheme (\noteid{000008} / \noteid{000006})} & \textbf{Decoy ($\kappa_{\mathrm{dec}}, d$)} & \textbf{O2H / QPGOW Regime} & $q_{\mathsf{p}}{=}2^{20}$ & $q_{\mathsf{p}}{=}2^{32}$ & $q_{\mathsf{p}}{=}2^{64}$ \\
+\midrule
+\textbf{SDitH~3.0}$^\star$ (fast$^\star$; short Py) & Form-(V) ($240$\,b, $d{=}0$) & QICM averaged ($c_q{=}33$) & \textbf{$2^{54}$} & \textbf{$2^{53}$} & \textbf{$2^{52}$} \\
+\textbf{MQOM~3.0 one-tree}$^\star$ & Form-(T) ($256$\,b, $d{=}2$) & QICM averaged ($c_q{=}64$) & \textbf{$2^{53}$} & \textbf{$2^{53}$} & \textbf{$2^{52}$} \\
+\textbf{Mirath / RYDE} (fast, Py) & Form-(T) ($256$\,b$^\dagger$, $d{=}0$) & QICM averaged ($c_q{=}488$) & \textbf{$2^{52}$} & \textbf{$2^{51}$} & \textbf{$2^{50}$} \\
+MQOM~3.0 corr.\ (naive) & Form-(T) ($256$\,b, $d{=}2$) & Naive AHU ($>1$ @ $2^{24\star}/2^{23}/2^{22\star}$) & $2^{22}$ & $2^{22}$ & $2^{21}$ \\
+\textbf{MQOM~3.0 corr.\ (R1, QRAM)}$^\star$ & Form-(T) ($256$\,b, $d{=}2$) & \noteid{000103} \texttt{l:walk} (31, Dec, $8q$) & \textbf{$2^{48}$} & \textbf{$2^{47}$} & \textbf{$2^{46}$} \\
+\textbf{MQOM~3.0 corr.\ (R2, QRAM)}$^\star$ & Form-(T) ($256$\,b, $d{=}2$) & \noteid{000103} \texttt{thm:find} (Src, $8q$) & \textbf{$2^{46}$} & \textbf{$2^{45}$} & \textbf{$2^{44}$} \\
+\textbf{MQOM~3.0 corr.\ (R3, 0-QR)}$^\star$ & Form-(T) ($256$\,b, $d{=}2$) & \noteid{000103} \texttt{cor:segments} (Dec, $24q$) & \textbf{$2^{35}$} & \textbf{$2^{34}$} & \textbf{$2^{34}$} \\
+\textbf{MQOM~3.0 corr.\ (R4, 0-QR)}$^\star$ & Form-(T) ($256$\,b, $d{=}2$) & \noteid{000103} \texttt{rem:extract} (Src, $48q$) & \textbf{$2^{34}$} & \textbf{$2^{33}$} & \textbf{$2^{33}$} \\
+\midrule
+\emph{Apples-to-apples (Py):} FAEST' $\varepsilon_{\mathsf{pre}}$ & Silent ($256$\,b) & \texttt{thm:qrom-tight} ($c_q{=}33$ / $64$) & $2^{54}$/$2^{53}$ & $2^{53}$/$2^{53}$ & $2^{52}$/$2^{52}$ \\
+\emph{Ref.\ (Py, G4--G6):} FAEST' EUF-CMA & Silent ($256$\,b) & \texttt{thm:qrom-tight} + $44\lambda$ key rec. & $2^{51}$ & $2^{51}$ & $2^{50}$ \\
+\bottomrule
+\multicolumn{6}{@{}l@{}}{\tiny $^\dagger$Evaluated conservatively at Mirath's $\kappa_{\mathrm{dec}}=256$\,b (strictly upper-bounding RYDE's $318$\,b decoy term).}
+\end{tabular}
+\end{table}
+
+\paragraph{\noteid{000094} SHAKE256 MPC Stream Upgrade and Adaptive Two-Message Deterministic-FAEST Barrier.}
+Two companion results complete Track~4:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{MPC stream upgrade (\leanid{mpc\ub stream\ub aes\ub ctr\ub vs\ub shake256\ub 000094\ub cert}):} Potluck's AES-CTR MPC streams cap queries at $2^{44}$ (3-party) and $2^{38}$ (15--63 party). Replacing AES-CTR with SHAKE256 under \noteid{000094} (\texttt{hashing.tex:39--41,47,71--72}) requires exact two-game distinguishing bound $30\,\theta$ (\texttt{hashing.tex:47}) AND widening MPC seeds from 128 to \textbf{256~bits} (128-bit ideal-world seed search $8(3T)^2/2^{128}$ hits $2^{-11.83}$ at $T{=}2^{55}$ and exceeds $1$ at $T{=}2^{61}$, whereas 256-bit seeds stay $< 2^{-139}$ / $< 2^{-95}$). With 256-bit seeds, joint Keccak-$f[1600]$ with SHAKE128 ($c{=}256$ per \texttt{cor:multirate}) gives $30\,\theta = 2^{-40.59}$ ($q{=}2^{55}$) and $2^{-7.59}$ ($q_{\mathrm{tot}}{=}2^{77}$), cleanly clearing the $2^{44}/2^{38}$ wall; an independent permutation ($c{=}512$) reaches $2^{-168.59}$ / $2^{-135.59}$.
+  \item \textbf{Deterministic-FAEST backward-teleportation counterexample (\leanid{deterministic\ub faest\ub backward\ub teleportation\ub exact}):} With an adaptive second message $\mathsf{msg}_2 = f(\sigma_1)$ after $\sigma_1 = \mathcal{O}_{\mathsf{Sign}}(\mathsf{msg}_1)$ (so pre-programming $H_2^3(B_2)$ at $t{=}0$ is impossible), applying a 2D Hadamard conditioned on $B_2$ causes a backward-running \noteid{000103} extractor on $G_0 \to G_1$ ($H_3$) to map $\ket{0} \mapsto H_2 Z_{\mathrm{win}} H_2 \ket{0} = \ket{B_2}$, teleporting probability $1$ backwards to $t{=}0$ onto $H_2^3(B_2)$ (Lean proves the exact $2{\times}2$ kernel $\widetilde{H}_2 Z_{\mathrm{win}} \widetilde{H}_2 (1,0) = (0,2)$ with 0 axioms; Python simulates a synthetic 64-dim adaptive two-message model in \texttt{nist\_r3\_qrom\_verify.py:852--928} to err $4.44{\times}10^{-16}$). By contrast, \noteid{000006} \texttt{thm:secret-rho} (\texttt{faest-v3-security/tex/qrom.tex:221--224}) replaces the circular hop with averaged O2H additive term $8 q_3^2/2^{128}$, which is $< 2^{-24}$ at $q_3 = 2^{50}$ (\leanid{faest\ub secret\ub rho\ub lifts\ub to\ub 2\ub 50}, certifying that additive term).
+\end{enumerate}
+
+\section{Reproducibility and Open Research Directions}
+\label{sec:repro}
+
+All 315 Lean~4 theorems and nine Python verification suites reproduce directly from \texttt{antmath/track2-qrom-bridge/} (273 theorems) and \texttt{antmath/track4-nist-qrom/} (42 theorems; checked-in axiom logs in \texttt{upstream-lean-bridge/audit\_output.txt}, \texttt{adaptive-o2h/results/lean\_audit.txt}, \texttt{results/lean\_audit.txt}, and \texttt{track4-nist-qrom/results/lean\_audit.txt}; exact verification scope documented in repository \texttt{SOUNDNESS.md}):
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Tier~1 (198 upstream Lean~\texttt{v4.34.1} $\mathbb{C}$-Hilbert theorems):} \texttt{upstream-lean-bridge/verify.sh <path-to-000017>} copies the 11 untracked bridge files (21,936 lines) into \texttt{lean/bridges/Bridges/}, prints the upstream commit, builds with zero errors or warnings, and compares the resulting axiom log against \texttt{audit\_output.txt} (pinned commit and tracked-file cleanliness are checked separately via \texttt{git rev-parse HEAD}, \texttt{git diff --stat}, and \texttt{git diff --cached --stat}).
+  \item \textbf{Tier~2 (44 standalone Lean~\texttt{v4.37.1} theorems, $<3$\,s local build):} \texttt{(cd adaptive-o2h/lean \&\& lake clean \&\& lake build \&\& lake env lean AdaptiveO2H/Audit.lean)}.
+  \item \textbf{Tier~3 (31 standalone Lean~\texttt{v4.37.1} theorems, $<3$\,s local build):} \texttt{(cd lean \&\& lake clean \&\& lake build \&\& lake env lean QromBridge/Audit.lean)}.
+  \item \textbf{Track~4 (42 standalone Lean~\texttt{v4.37.1} NIST Round-3 theorems, $<3$\,s local build):} \texttt{(cd track4-nist-qrom/lean \&\& lake clean \&\& lake build \&\& lake env lean NistQrom/Audit.lean)}.
+  \item \textbf{Python verification suites (Python~3 + \texttt{numpy}; \texttt{scipy} for SDP scripts; \texttt{mpmath} for upstream \noteid{000006} imports):} \texttt{python/eitherkem\_tight.py}, \texttt{python/silo1\_qrom\_rescue.py}, the six scripts in \texttt{adaptive-o2h/python/} (including \texttt{sharp\_comb\_constant.py}), and \texttt{track4-nist-qrom/python/nist\_r3\_qrom\_verify.py} (which imports upstream \noteid{000006} scripts requiring \texttt{mpmath} from the pinned checkout specified by \texttt{CRYPTO\_NOTES\_DIR}, defaulting to \texttt{/tmp/antmath-moonshots/crypto-notes}, and writes to \texttt{track4-nist-qrom/results/}) reproduce all checked-in \texttt{results/*\_results.txt} and \texttt{results/*\_results.json} outputs (\texttt{results/eitherkem\_original.txt} is a separate upstream reference log).
+\end{itemize}
+
+\paragraph{Open Research Directions.}
+Having resolved the full $\mathbb{C}$-Hilbert interleaved quantum-comb formalization, exact sharp constants ($c^*_{\text{asymp}} = 1, c^*_{\text{global}} = 2/\sqrt{3}$), and end-to-end $\mathbb{C}$-Hilbert FAEST' quantum message binding in Tier~1 Lean~\texttt{v4.34.1}, four crisp open problems remain: (1)~determining whether any proof technique without QRAM or superposition decapsulation can achieve linear-in-$\gamma$ \texttt{EitherKEM-1} security for attackers that execute post-prelude RAM or \texttt{.ask .decaps}, or remove depth serialization on shallow-wide adaptive \texttt{IsPurifiable} attackers; (2)~extending Tier~1 upstream Lean verification from unmodified 1.45~MB \texttt{EitherKEM.level1} to 1.40~MB \texttt{EitherKEM-1-Compact}, cross-importing \noteid{000006} \texttt{Spec/Binding}, \texttt{Spec/Scheme}, and \texttt{Binding/Verify} into \leanid{FaestQuantumBindingHilbert.lean}, and formalizing the interactive \noteid{000013} $d_{\text{alt}}$ coupling and Track~4 \noteid{000008} QICM/QPGOW game reductions directly inside Lean~\texttt{v4.34.1}; (3)~determining whether any compact ($<100$\,kB, 2-message) depth-1 algebraically blindable QPRF can satisfy decisional POPRF under superposition queries without large smudging moduli or heavy client zero-knowledge proofs; and (4)~replacing \noteid{000005}'s cut-and-choose check slots with a compact 128-bit PQ server zero-knowledge proof.
+
+\FloatBarrier
+\begin{thebibliography}{9}
+\small
+\bibitem{AnthropicNotes}
+Anthropic Cryptography Research. \emph{crypto-notes} (pinned commit \texttt{a9d52cd52f43\allowbreak 9085d5bcb306a8c3\allowbreak 18cd258878e9}): Notes \texttt{000005}, \texttt{000006}, \texttt{000008}, \texttt{000012}, \texttt{000013}, \texttt{000017}, \texttt{000021}, \texttt{000024}, \texttt{000059}, \texttt{000060}, \texttt{000094}, \texttt{000103}. GitHub, MIT/CC0~1.0 (third-party material keeps its own license), Dec.\ 2026. \url{https://github.com/anthropics/crypto-notes}.
+
+\bibitem{AHU19}
+A.~Ambainis, M.~Hamburg, and D.~Unruh. Quantum security proofs using semi-classical oracles. \emph{CRYPTO 2019} (ePrint 2018/904).
+
+\bibitem{BHHHP19}
+N.~Bindel, M.~Hamburg, K.~H{\"o}velmanns, A.~H{\"u}lsing, and E.~Persichetti. Tighter proofs of CCA security in the quantum random oracle model. \emph{TCC 2019} (ePrint 2019/590).
+
+\bibitem{CDP08}
+G.~Chiribella, G.~M.~D'Ariano, and P.~Perinotti. Quantum circuit architecture. \emph{Physical Review Letters} 101(6):060401, 2008.
+
+\bibitem{GLX24}
+J.~Ge, H.~Liao and R.~Xue. Measure-rewind-extract: tighter proofs of one-way to hiding and CCA security in the quantum random oracle model. In \emph{ASIACRYPT 2024}, pages 3--34. ePrint 2024/777.
+
+\bibitem{GW07}
+G.~Gutoski and J.~Watrous. Toward a general theory of quantum games. \emph{STOC 2007}, pp.~565--574.
+
+\bibitem{Zha19}
+M.~Zhandry. How to record quantum queries, and applications to quantum indifferentiability. \emph{CRYPTO 2019} (ePrint 2018/276).
+\end{thebibliography}
+
+\end{document}

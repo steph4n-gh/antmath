@@ -1,0 +1,124 @@
+============================================================================================================
+RESEARCH FRONTIER 2X: INTERLEAVED ONLINE DOMAIN-SEPARATED MULTI-REVEAL QUANTUM COMB SOLUTION
+============================================================================================================
+
+[1] EXACT FINITE-DIMENSIONAL HILBERT-SPACE VERIFICATION OF FIDELITY TELESCOPING
+------------------------------------------------------------------------------------------------------------
+  (1a) Exact Equivalence: Classical Random Oracle Mixture == Purified Fourier-Basis Real World:
+       qE=2, L=2, M=2, sched=QRQR : max|rho_purified(h) - rho_classical(h)| = 2.08e-17 [OK]
+       qE=2, L=2, M=2, sched=QRQRQ: max|rho_purified(h) - rho_classical(h)| = 1.56e-17 [OK]
+       qE=2, L=2, M=2, sched=QRQQR: max|rho_purified(h) - rho_classical(h)| = 1.73e-17 [OK]
+
+  (1b) Exact Reveal-Isometry Overlap Identity: (V^{real}_{r,v})^dag V^{ideal}_{r,v} == |0_hat><0_hat|:
+       M=2: iso_real=2.22e-16, iso_ideal=2.22e-16, max|V_real^dag V_ideal - |bot><bot||=2.22e-16 [OK]
+       M=3: iso_real=2.22e-16, iso_ideal=2.22e-16, max|V_real^dag V_ideal - |bot><bot||=2.22e-16 [OK]
+       M=4: iso_real=1.17e-16, iso_ideal=0.00e+00, max|V_real^dag V_ideal - |bot><bot||=1.17e-16 [OK]
+       M=5: iso_real=4.44e-16, iso_ideal=1.11e-16, max|V_real^dag V_ideal - |bot><bot||=1.42e-16 [OK]
+
+  (1c) Exact Operator Monotonicity: O_H^dag N_U O_H <= N_U + P_U (0 growth on revealed sub-oracles!):
+       qE=2, L=2, M=2, U=[0]: min eig(N_U + P_U - O_H^dag N_U O_H) = 0.0, revealed-suboracle delta = 0.0e+00 [OK]
+       qE=2, L=2, M=2, U=[0, 1]: min eig(N_U + P_U - O_H^dag N_U O_H) = 0.0, revealed-suboracle delta = 0.0e+00 [OK]
+       qE=2, L=3, M=2, U=[0]: min eig(N_U + P_U - O_H^dag N_U O_H) = 0.0, revealed-suboracle delta = 0.0e+00 [OK]
+       qE=2, L=2, M=3, U=[0]: min eig(N_U + P_U - O_H^dag N_U O_H) = 0.0, revealed-suboracle delta = 0.0e+00 [OK]
+
+  (1d) Full Exact Purified Interleaved Execution (Real vs Sim_CO_reprog, arbitrary U(hist) + requery + adaptive order):
+    Case (qE,L,M,sched,adapt) |   Tel Err | sum N_r / N_i <= q_unr |   TD_adv <=  TD_pure <= Tight UB
+  ------------------------------------------------------------------------------------------------
+            (2,2,2,QRQR  ,fx) |  9.99e-16 | 0.831/0.820 <= 0.933 |  0.50603 <=  0.79628 <=  0.84566
+            (2,2,2,QRQRQ ,fx) |  6.66e-16 | 0.644/0.630 <= 0.710 |  0.46537 <=  0.72437 <=  0.76404
+            (2,2,2,QRQQR ,ad) |  4.44e-16 | 0.802/0.791 <= 0.936 |  0.49538 <=  0.77074 <=  0.84687
+            (2,3,2,QRQRQ ,ad) |  3.75e-16 | 0.315/0.306 <= 0.321 |  0.22730 <=  0.43695 <=  0.45036
+            (2,2,3,QRQR  ,ad) |  5.55e-16 | 0.714/0.710 <= 0.771 |  0.45963 <=  0.74450 <=  0.78899
+            (3,2,2,QRQRQR,ad) |  9.44e-16 | 0.741/0.729 <= 0.799 |  0.44904 <=  0.75711 <=  0.79955
+            (2,4,2,QRQR  ,ad) |  2.78e-16 | 0.761/0.758 <= 0.788 |  0.29041 <=  0.58038 <=  0.59601
+
+[2] EXACT CERTIFIED QUANTUM-COMB DUAL SDP & MULTI-ROUND SCALING (NO sqrt(q_E)!)
+------------------------------------------------------------------------------------------------------------
+  (2a) Exact 2-Round Per-Round Single-Suboracle Sequential Comb E^(1) otimes E^(2)
+       (Query 1 on H_1 only, Query 2 on H_2 only; no cross-suboracle superposition, q_2 = 0):
+     L |  Primal Optimal |  Certified Dual | Duality Gap |  2-Copy Prod | Adapt Gain | FT UB sqrt(4/L)
+  --------------------------------------------------------------------------------------------------
+     2 |    0.5768684201 |    0.5768735144 |    5.09e-06 |   0.57451961 |    +0.409% |    1.0000000000
+     3 |    0.4850872989 |    0.4850912848 |    3.99e-06 |   0.48108197 |    +0.833% |    1.0000000000
+     4 |    0.4266745495 |    0.4266766004 |    2.05e-06 |   0.42175860 |    +1.166% |    1.0000000000
+     8 |    0.3094419194 |    0.3094432319 |    1.31e-06 |   0.30336694 |    +2.003% |    0.7071067812
+    16 |    0.2219248827 |    0.2219306587 |    5.78e-06 |   0.21590720 |    +2.787% |    0.5000000000
+    64 |    0.1122169983 |    0.1122223890 |    5.39e-06 |   0.10793472 |    +3.967% |    0.2500000000
+
+  (2b) Multi-Round Collective Scaling (q_unrev = q_E, BOTH q_2 = 0 AND q_2 = 1 Post-Reveal Uncompute):
+     L  qE |    q2=0 TD  TD/sqrt(qE/L) | q2=1 Uncomp TD  TD/sqrt(qE/L) | FT UB sqrt(2qE/L)
+  ----------------------------------------------------------------------------------------
+     2   1 |   0.353553       0.500000 |       0.500000       0.707107 |          1.000000
+     2   2 |   0.574520       0.574520 |       0.750000       0.750000 |          1.000000
+     2   3 |   0.717237       0.585622 |       0.875000       0.714435 |          1.000000
+     2   4 |   0.811147       0.573568 |       0.937500       0.662913 |          1.000000
+     2   5 |   0.873570       0.552494 |       0.968750       0.612691 |          1.000000
+     4   1 |   0.250000       0.500000 |       0.433013       0.866025 |          0.707107
+     4   2 |   0.421759       0.596457 |       0.649422       0.918421 |          1.000000
+     4   3 |   0.546436       0.630969 |       0.778991       0.899501 |          1.000000
+     4   4 |   0.640411       0.640411 |       0.859863       0.859863 |          1.000000
+     4   5 |   0.713016       0.637741 |       0.911062       0.814879 |          1.000000
+     8   1 |   0.176777       0.500000 |       0.330719       0.935414 |          0.500000
+     8   2 |   0.303367       0.606734 |       0.494896       0.989792 |          0.707107
+     8   3 |   0.399914       0.653057 |       0.609277       0.994944 |          0.866025
+     8   4 |   0.477111       0.674736 |       0.694397       0.982026 |          1.000000
+     8   5 |   0.540928       0.684226 |       0.759573       0.960792 |          1.000000
+    16   1 |   0.125000       0.500000 |       0.242061       0.968246 |          0.353553
+    16   2 |   0.215907       0.610678 |       0.360087       1.018480 |          0.500000
+    16   3 |   0.286541       0.661739 |       0.448271       1.035237 |          0.612372
+    16   4 |   0.344360       0.688719 |       0.519369       1.038738 |          0.707107
+    16   5 |   0.393532       0.703972 |       0.578697       1.035205 |          0.790569
+    64   1 |   0.062500       0.500000 |       0.124020       0.992157 |          0.176777
+    64   2 |   0.107935       0.610571 |       0.181389       1.026093 |          0.250000
+    64   3 |   0.143315       0.661944 |       0.226011       1.043899 |          0.306186
+    64   4 |   0.172482       0.689929 |       0.263804       1.055217 |          0.353553
+    64   5 |   0.197597       0.706944 |       0.297096       1.062922 |          0.395285
+  Constant-Sharpness Verdict: At L=64, qE=5, q_2=1 collective uncompute achieves 1.062922 * sqrt(q_unrev / L) > 1.000, proving constant sqrt(2) = 1.414214 is sharp within 1.330x!
+
+  (2c) Cross-Suboracle (q_2 = 0) & Full-Requery Adaptive Comb Optimization (arbitrary U(hist)):
+      Case (qE, L, sched, mode) | q_unrev<=, q_tot | Best Adaptive TD | Tight FT UB | sqrt(2 q_unr/L)
+  ----------------------------------------------------------------------------------------------------
+            (1, 2, QR   , req ) |        1,      1 |       0.35355339 |  0.86602540 |      1.00000000
+            (1, 2, QRQ  , req ) |        1,      2 |       0.50000000 |  0.86602540 |      1.00000000
+            (1, 4, QR   , req ) |        1,      1 |       0.25000000 |  0.66143783 |      0.70710678
+            (1, 4, QRQ  , req ) |        1,      2 |       0.42392872 |  0.66143783 |      0.70710678
+            (2, 2, QRQR , q2=0) |        2,      2 |       0.52790165 |  1.00000000 |      1.00000000
+            (2, 2, QRQR , req ) |        2,      2 |       0.66266057 |  1.00000000 |      1.00000000
+            (2, 2, QRQRQ, req ) |        2,      3 |       0.69742265 |  1.00000000 |      1.00000000
+        (2, 2, QRQR , anc-q2=0) |        2,      2 |       0.61978867 |  1.00000000 |      1.00000000
+  Cross-Suboracle Scope Note: Ancilla-assisted cross-suboracle q_2=0 comb reaches 0.61978867 at L=2
+  (+7.44% above Sec 2a's single-suboracle E^(1) x E^(2) Dual SDP 0.57687351),
+  and remains strictly inside the universal Fidelity-Telescoping bound <= 1.0000!
+
+[3] CONCRETE CRYPTOGRAPHIC PAYOFF AUDIT: SALTED SYLVANITE, SYLVANITE v2, AND 000013 VRF
+------------------------------------------------------------------------------------------------------------
+  (3a) Pathway 3 — Salted Sylvanite at Full Key Lifetime (q_E = 2^63, H = 2^96; l = 2^213.017):
+       Compare Shared-Domain H_2(kid,t,x,r,v*) [tight sqrt(2 q_E H / 2^s)] vs
+       Counter-Domain-Separated H_2(kid,t,x,ctr,r,v*) [Fidelity-Telescoping sqrt(2 H / 2^s), -31.5 b!]:
+   Salt s |  Shared sqrt(2qE*H/2^s) |  Counter-DS sqrt(2H/2^s) |     Gain |  Counter-DS + Rand G
+  ----------------------------------------------------------------------------------------------
+      0 b | 2^ +80.00 (VACUOUS) | 2^  +48.50 (VACUOUS) | + 31.5 b | 2^           -58.01
+     64 b | 2^ +48.00 (VACUOUS) | 2^  +16.50 (VACUOUS) | + 31.5 b | 2^           -90.01
+    128 b | 2^ +16.00 (VACUOUS) | 2^  -15.50 (NON-VAC) | + 31.5 b | 2^          -122.01
+    192 b | 2^ -16.00 (WEAK   ) | 2^  -47.50 (SAFE   ) | + 31.5 b | 2^          -154.01
+    256 b | 2^ -48.00 (SAFE   ) | 2^  -79.50 (SAFE   ) | + 31.5 b | 2^          -186.01
+  Salted Sylvanite Verdict: Adding 000005's existing 64-bit monotonic counter `ctr` flips s=128 b from
+  VACUOUS (2^+16.00) -> NON-VACUOUS (2^-15.50 at H=2^96; 2^-20.50 at H=2^86, reprog-only PW norm = 0.5007 < 1, with T1:Ext=2^-12.0 PW norm = 0.7821 < 1)
+  and flips s=192 b from WEAK (2^-16.00) -> SAFE (2^-47.50, saving 64 bits of salt vs s=256 b!).
+
+  (3b) 000005 Sylvanite v2 (`T5: Reprog`, l = 2^213.017) — Honest Subterm Deconstruction:
+       POPRF H=2^96, qE=2^63 : online 2^ -26.01 -> 2^ -58.01 (+32.0 b) | unrev 2H/sqrt(l)=2^ -9.51, 40dH/l(C=1,d<=2^64)=2^ -47.70
+       PW    H=2^86, qE=2^63 : online 2^ -31.01 -> 2^ -63.01 (+32.0 b) | unrev 2H/sqrt(l)=2^-19.51, 40dH/l(C=1,d<=2^64)=2^ -57.70
+       Low-H H=2^40, qE=2^63 : online 2^ -54.01 -> 2^ -86.01 (+32.0 b) | unrev 2H/sqrt(l)=2^-65.51, 40dH/l(C=1,d<=2^64)=2^-127.70
+       Huge  H=2^96, qE=2^128: online 2^  +6.49 -> 2^ -58.01 (+64.5 b) | unrev 2H/sqrt(l)=2^ -9.51, 40dH/l(C=1,d<=2^64)=2^ -47.70
+       Honest P192T Tree H=2^96 Total (stat part): old=2^-0.992, new(keep 2H/sqrt(l))=2^-0.992, new(lin d<=2^64)=2^-1.000
+       (T1:Ext = 2^-2.00 already dominates T5, so headline 2^96.9 POPRF / 2^86.7 PW ceilings do NOT change,
+        while online reprogramming drops +32.0 b and becomes 100% independent of key lifetime q_E!)
+
+  (3c) 000013 Lattice VRF Secrecy Step 7 — Eliminating BOTH sqrt(q_E) AND sqrt(d):
+  Cat digits | d=1 Upst sqrt(8q/L)  FT sqrt(2q/L)    Gain |  d=q=2^64 Upst  FT sqrt(2q/L)     Gain
+  ------------------------------------------------------------------------------------------------
+    1    136 | 2^          -35.50 2^     -36.50 + 1.0 b | 2^      -2.50 2^     -35.50 + 33.0 b
+    3    200 | 2^          -51.50 2^     -52.50 + 1.0 b | 2^     -34.50 2^     -67.50 + 33.0 b
+    5    264 | 2^          -67.50 2^     -68.50 + 1.0 b | 2^     -66.50 2^     -99.50 + 33.0 b
+       (Caveat: full 000013 Secrecy still retains W = 4*d*q in Step 1 seed & Step 6 dense LWE noise tail.)

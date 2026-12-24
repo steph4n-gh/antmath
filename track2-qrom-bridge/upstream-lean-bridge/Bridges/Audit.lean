@@ -1,0 +1,235 @@
+import Bridges.OneCircuitCompiler
+import Bridges.SegmentRelativeFalseAlarms
+import Bridges.SegmentSolver
+import Bridges.EitherKEM000103
+import Bridges.EitherKEMLevel1Linear
+import Bridges.EitherKEMLevel1General
+import Bridges.QuantumSpongeCat1
+import Bridges.SharpInterleavedComb
+import Bridges.AdaptiveOrthogonalPR
+import Bridges.FaestQuantumBindingHilbert
+
+/-!
+# Axiom & Signature Audit for the `EitherKEM` ↔ `OneWayToHiding` (`000103`) Hilbert-Space Bridge
+
+Every theorem below must report ONLY standard Lean 4 axioms (`propext`, `Classical.choice`, `Quot.sound`) —
+zero `sorryAx`, zero `Lean.ofReduceBool`, zero custom axioms.
+-/
+
+-- 1. Compiler & Hilbert-Space Semantics (`Bridges.OneCircuit`) — 10 theorems
+#print axioms Bridges.OneCircuit.compileAttacker_memory
+#print axioms Bridges.OneCircuit.compileAttacker_queries
+#print axioms Bridges.OneCircuit.compileAttacker_hasQueryDepth
+#print axioms Bridges.OneCircuit.usage_delta_le_depth
+#print axioms Bridges.OneCircuit.compileAttacker_cost_le
+#print axioms Bridges.OneCircuit.compileAttacker_threeRuns_le
+#print axioms Bridges.OneCircuit.compileAttacker_accepts_eq_mean
+#print axioms Bridges.OneCircuit.accepts_eq_compileAttacker
+#print axioms Bridges.OneCircuit.foldl_run_eq_of_classicalStop_none
+#print axioms Bridges.OneCircuit.classicalStop_indicator_le_stopsAt
+
+-- 2. Output Laws, Chebyshev-Impulse Bound & Linear-in-Q Multi-Challenge Relative False-Alarms (`Bridges.Segments`) — 14 theorems
+#print axioms Bridges.Segments.pr_extractorOutputLaw
+#print axioms Bridges.Segments.normSq_watched_union_sub_le
+#print axioms Bridges.Segments.watchedGoalWeight_le_four_watchedWeight
+#print axioms Bridges.Segments.finish_outputs_raised_add_unflagged
+#print axioms Bridges.Segments.normSq_chebState_fst_le
+#print axioms Bridges.Segments.amplifyBody_diff_le
+#print axioms Bridges.Segments.ex_amplify_outputs_union_le
+#print axioms Bridges.Segments.sqrt_outputs_union_le
+#print axioms Bridges.Segments.ex_outputs_union_le_of_sound
+#print axioms Bridges.Segments.segmentExtractor_uses
+#print axioms Bridges.Segments.segmentExtractor_gap_le
+#print axioms Bridges.Segments.segmentExtractor_advantage_le
+#print axioms Bridges.Segments.segmentExtractor_falseAlarms
+#print axioms Bridges.Segments.segmentExtractor_relative_falseAlarms
+
+-- 3. Unconditional Zero-QRAM Segment Solver Compiler (`Bridges.SegmentSolver`) — 11 theorems
+#print axioms Bridges.SegmentSolver.runCostSeg_le_three_runCost
+#print axioms Bridges.SegmentSolver.symSegmentProg_compile
+#print axioms Bridges.SegmentSolver.symSegmentProg_cost_le
+#print axioms Bridges.SegmentSolver.compileSymProg
+#print axioms Bridges.SegmentSolver.compileClassicalPrelude
+#print axioms Bridges.SegmentSolver.compileControlPrecompute
+#print axioms Bridges.SegmentSolver.exists_segHardware
+#print axioms Bridges.SegmentSolver.isTest_weightedSegmentSlice
+#print axioms Bridges.SegmentSolver.weightedSegmentExperiment_computed_unconditional
+#print axioms Bridges.SegmentSolver.weightedSegmentKeyTest_computed
+#print axioms Bridges.SegmentSolver.weightedSegmentChallengeTest_computed
+
+-- 4. End-to-End `EitherKEM` + `OneInstance` + `OneWayToHiding` Bridge (`Bridges.EitherKEM000103`) — 19 theorems
+#print axioms Bridges.EitherKEM000103.oneCircuit_amplified_segment_verbatim
+#print axioms Bridges.EitherKEM000103.play_linear_o2h
+#print axioms Bridges.EitherKEM000103.staged_linear_advantage_bound
+#print axioms Bridges.EitherKEM000103.segmentExperiment_uniform_rarely_stops_single
+#print axioms Bridges.EitherKEM000103.segmentExperiment_uniform_rarely_stops
+#print axioms Bridges.EitherKEM000103.segment_rarely_stops
+#print axioms Bridges.EitherKEM000103.segment_rarely_stops_single
+#print axioms Bridges.EitherKEM000103.lwe_component_linear_o2h_security
+#print axioms Bridges.EitherKEM000103.lwe_component_linear_o2h_security_single
+#print axioms Bridges.EitherKEM000103.segmentCount_max3_le_queries
+#print axioms Bridges.EitherKEM000103.weighted_play_linear_o2h
+#print axioms Bridges.EitherKEM000103.weighted_staged_linear_advantage_bound
+#print axioms Bridges.EitherKEM000103.weightedSegmentExperiment_uniform_rarely_stops_single
+#print axioms Bridges.EitherKEM000103.weightedSegmentExperiment_uniform_rarely_stops
+#print axioms Bridges.EitherKEM000103.weightedSegment_rarely_stops
+#print axioms Bridges.EitherKEM000103.weightedSegment_rarely_stops_single
+#print axioms Bridges.EitherKEM000103.lwe_component_linear_o2h_security_unconditional
+#print axioms Bridges.EitherKEM000103.lwe_component_linear_o2h_security_single_unconditional
+#print axioms Bridges.EitherKEM000103.lwe_component_linear_o2h_security_any_depth
+
+-- 5. End-to-End Unconditional Zero-Floor `EitherKEM-1` Linear-in-γ Quantum Security (`Bridges.EitherKEMLevel1Linear`) — 18 theorems
+#print axioms Bridges.EitherKEMLevel1Linear.exists_staged_oneCircuit
+#print axioms Bridges.EitherKEMLevel1Linear.Hybrid.exists_program_oneCircuit
+#print axioms Bridges.EitherKEMLevel1Linear.Hybrid.reduces_oneCircuit
+#print axioms Bridges.EitherKEMLevel1Linear.reduces_to_shannonKEM_oneCircuit
+#print axioms Bridges.EitherKEMLevel1Linear.reduces_to_lwe_component_oneCircuit
+#print axioms Bridges.EitherKEMLevel1Linear.weightedSegmentTrun_staged_le
+#print axioms Bridges.EitherKEMLevel1Linear.level1_Phi_one_le
+#print axioms Bridges.EitherKEMLevel1Linear.level1_Phi_many_le
+#print axioms Bridges.EitherKEMLevel1Linear.level1_combinerError_linear
+#print axioms Bridges.EitherKEMLevel1Linear.failures_are_not_found_linear
+#print axioms Bridges.EitherKEMLevel1Linear.reading_the_tags_linear
+#print axioms Bridges.EitherKEMLevel1Linear.without_secret_key_linear
+#print axioms Bridges.EitherKEMLevel1Linear.game_can_be_staged_linear
+#print axioms Bridges.EitherKEMLevel1Linear.lwe_component_linear_o2h_security_any_depth_zero_floor
+#print axioms Bridges.EitherKEMLevel1Linear.level1_quantum_from_lwe_oneCircuit
+#print axioms Bridges.EitherKEMLevel1Linear.level1_quantum_from_lwe_assumed_oneCircuit
+#print axioms Bridges.EitherKEMLevel1Linear.level1_quantum_from_decoding_oneCircuit
+#print axioms Bridges.EitherKEMLevel1Linear.eitherKEM1_oneCircuit_linear_quantum_security
+
+-- 6. Companion `000094` Quantum Sponge Cat-1 `SHAKE256 + 64 B pk_hash` Bridge (`Bridges.QuantumSpongeCat1`) — 8 theorems
+#print axioms Bridges.QuantumSpongeCat1.spongeCompliant_shake256
+#print axioms Bridges.QuantumSpongeCat1.shake256_indifferentiable
+#print axioms Bridges.QuantumSpongeCat1.fifteen_theta_cat1_native_le
+#print axioms Bridges.QuantumSpongeCat1.fifteen_theta_cat1_conservative_le
+#print axioms Bridges.QuantumSpongeCat1.search_error_cat1_native_le
+#print axioms Bridges.QuantumSpongeCat1.search_error_cat1_conservative_le
+#print axioms Bridges.QuantumSpongeCat1.cat1_shake256_pkhash_distinguisher_bound
+#print axioms Bridges.QuantumSpongeCat1.cat1_shake256_pkhash_composition_and_search
+
+-- 7. Zero-QRAM SSA Deferred-Measurement Purification & Multi-Measurement `EitherKEM-1` Security (`Bridges.EitherKEMLevel1General`) — 16 theorems
+#print axioms Bridges.EitherKEMLevel1General.exists_twoLevel_decomp
+#print axioms Bridges.EitherKEMLevel1General.exists_twoLevel_decomp_bits3
+#print axioms Bridges.EitherKEMLevel1General.exists_compileCtrlGate3
+#print axioms Bridges.EitherKEMLevel1General.isOneCircuit_isMultiMeasureOnePhase
+#print axioms Bridges.EitherKEMLevel1General.IsMultiMeasurePostProc.isPurifiable
+#print axioms Bridges.EitherKEMLevel1General.purify_isPurifiable
+#print axioms Bridges.EitherKEMLevel1General.purify_multiMeasurePostProc
+#print axioms Bridges.EitherKEMLevel1General.purify_multiMeasureOnePhase
+#print axioms Bridges.EitherKEMLevel1General.keySearch_add_const_le
+#print axioms Bridges.EitherKEMLevel1General.level1_quantum_from_lwe_multiMeasure
+#print axioms Bridges.EitherKEMLevel1General.eitherKEM1_postProc_multiMeasure_linear_quantum_security
+#print axioms Bridges.EitherKEMLevel1General.eitherKEM1_multiMeasure_linear_quantum_security
+#print axioms Bridges.EitherKEMLevel1General.eitherKEM1_purifiable_linear_quantum_security
+#print axioms Bridges.EitherKEMLevel1General.exists_multiMeasure_not_oneCircuit
+#print axioms Bridges.EitherKEMLevel1General.exists_purifiable_not_multiMeasure
+#print axioms Bridges.EitherKEMLevel1General.exists_adaptive_not_multiMeasure
+
+-- 8. End-to-End ℂ-Hilbert Sharp Interleaved Adaptive Quantum-Comb Theorem (`Bridges.SharpInterleavedComb`) — 39 theorems
+#print axioms Bridges.SharpInterleavedComb.sharpBound_nonneg
+#print axioms Bridges.SharpInterleavedComb.sharpBound_le_one
+#print axioms Bridges.SharpInterleavedComb.sharpBound_le_two_div_sqrt_three
+#print axioms Bridges.SharpInterleavedComb.sharpBound_at_one_third
+#print axioms Bridges.SharpInterleavedComb.sharpBound_le_fidelity_telescoping
+#print axioms Bridges.SharpInterleavedComb.sharpBound_lt_fidelity_telescoping
+#print axioms Bridges.SharpInterleavedComb.sharpBound_asymp_sandwich
+#print axioms Bridges.SharpInterleavedComb.sharpBound_tendsto_one
+#print axioms Bridges.SharpInterleavedComb.twoParam_le_sharpBound
+#print axioms Bridges.SharpInterleavedComb.posSemidef_cauchy_schwarz
+#print axioms Bridges.SharpInterleavedComb.rank2_effect_sub_le
+#print axioms Bridges.SharpInterleavedComb.expectation_effect_posSemidef_bounds
+#print axioms Bridges.SharpInterleavedComb.rank2_effect_sharpBound_of_psd_split
+#print axioms Bridges.SharpInterleavedComb.isUnitary_queryOp
+#print axioms Bridges.SharpInterleavedComb.cell_real_sub_proj_pythagoras
+#print axioms Bridges.SharpInterleavedComb.sum_normSq_realRevealCell
+#print axioms Bridges.SharpInterleavedComb.sum_normSq_projRevealCell
+#print axioms Bridges.SharpInterleavedComb.sum_normSq_realRevealCell_sub_projRevealCell_le
+#print axioms Bridges.SharpInterleavedComb.sum_normSq_idealRevealCell
+#print axioms Bridges.SharpInterleavedComb.expectedUnrevWeight_queryOp_le
+#print axioms Bridges.SharpInterleavedComb.CombStep.runReal_normSq
+#print axioms Bridges.SharpInterleavedComb.CombStep.runIdeal_normSq
+#print axioms Bridges.SharpInterleavedComb.CombStep.runIdeal_emptyTrash_eq_runProj
+#print axioms Bridges.SharpInterleavedComb.CombStep.runReal_sub_runProj_normSq_le
+#print axioms Bridges.SharpInterleavedComb.CombStep.runProj_norm_drain_eq
+#print axioms Bridges.SharpInterleavedComb.CombStep.offReal_mul_L_le
+#print axioms Bridges.SharpInterleavedComb.CombStep.offProj_mul_L_le
+#print axioms Bridges.SharpInterleavedComb.CombStep.qUnrevReal_le_maxUnrevQueries
+#print axioms Bridges.SharpInterleavedComb.CombStep.qUnrevProj_le_maxUnrevQueries
+#print axioms Bridges.SharpInterleavedComb.CombStep.sharp_interleaved_comb_effect_bound
+#print axioms Bridges.SharpInterleavedComb.CombStep.sharp_interleaved_comb_adv_effect_bound
+#print axioms Bridges.SharpInterleavedComb.isState_witnessStart
+#print axioms Bridges.SharpInterleavedComb.isEffect_witnessEffect
+#print axioms Bridges.SharpInterleavedComb.witnessComb_valid
+#print axioms Bridges.SharpInterleavedComb.witnessComb_maxUnrevQueries
+#print axioms Bridges.SharpInterleavedComb.negYOp_conj_queryOp
+#print axioms Bridges.SharpInterleavedComb.witness_exact_sharpness_lower_bound
+#print axioms Bridges.SharpInterleavedComb.witness_certifies_global_constant
+#print axioms Bridges.SharpInterleavedComb.witness_certifies_asymptotic_constant
+
+-- 9. Theorem 4.1: Fully Adaptive Orthogonal-Challenge Collapse over 000103 Circuits (`Bridges.AdaptiveOrthogonalPR`) — 19 theorems
+#print axioms Bridges.AdaptiveOrthogonalPR.norm_sub_two_mul_sq_le
+#print axioms Bridges.AdaptiveOrthogonalPR.normSq_sub_two_smul_le
+#print axioms Bridges.AdaptiveOrthogonalPR.outcomeProb_sub_two_smul_le
+#print axioms Bridges.AdaptiveOrthogonalPR.weight_sub_two_smul_le
+#print axioms Bridges.AdaptiveOrthogonalPR.sum_normSq_orthogonal_proj_le
+#print axioms Bridges.AdaptiveOrthogonalPR.computational_challenge_partition_isOrthogonal
+#print axioms Bridges.AdaptiveOrthogonalPR.sum_outcomeProb_disjoint_le
+#print axioms Bridges.AdaptiveOrthogonalPR.sum_weight_disjoint_sets_le
+#print axioms Bridges.AdaptiveOrthogonalPR.weight_of_no_queries
+#print axioms Bridges.AdaptiveOrthogonalPR.marginallyUniform_unif
+#print axioms Bridges.AdaptiveOrthogonalPR.forward_weight_sum_le
+#print axioms Bridges.AdaptiveOrthogonalPR.backward_weight_sum_le
+#print axioms Bridges.AdaptiveOrthogonalPR.thereAndBack_weight_eq_fwd_add_bwd
+#print axioms Bridges.AdaptiveOrthogonalPR.adaptive_orthogonal_single_challenge_000103
+#print axioms Bridges.AdaptiveOrthogonalPR.proj_gap_le_weight_000103
+#print axioms Bridges.AdaptiveOrthogonalPR.adaptive_orthogonal_general_proj_single_challenge
+#print axioms Bridges.AdaptiveOrthogonalPR.adaptive_orthogonal_multi_challenge_bound
+#print axioms Bridges.AdaptiveOrthogonalPR.single_point_reprogram_bijection_ex_eq
+#print axioms Bridges.AdaptiveOrthogonalPR.single_point_reprogram_ex_eq
+
+-- 10. Theorem 6.1: FAEST' Zero-QRAM Quantum Message Binding (`Bridges.FaestQuantumBindingHilbert`) — 44 theorems
+#print axioms Bridges.FaestQuantumBindingHilbert.normSq_zeroMean_le
+#print axioms Bridges.FaestQuantumBindingHilbert.normSq_rowSum_add_diagSum_zeroMean_le
+#print axioms Bridges.FaestQuantumBindingHilbert.normSq_cell_transition_monotone_six_p_le
+#print axioms Bridges.FaestQuantumBindingHilbert.norm₂_transition_monotone_six_p_le
+#print axioms Bridges.FaestQuantumBindingHilbert.sqrt_memoryProb_compressed_monotone_le
+#print axioms Bridges.FaestQuantumBindingHilbert.sqrt_memoryProb_compressed_succ_monotone_le
+#print axioms Bridges.FaestQuantumBindingHilbert.sqrt_memoryProb_le_choose_six_p
+#print axioms Bridges.FaestQuantumBindingHilbert.sum_sqrt_range_le
+#print axioms Bridges.FaestQuantumBindingHilbert.prob_collision_sharp_six_p_le
+#print axioms Bridges.FaestQuantumBindingHilbert.quadAt_three_points_eq
+#print axioms Bridges.FaestQuantumBindingHilbert.card_meets_le_two
+#print axioms Bridges.FaestQuantumBindingHilbert.pr_meets_le_two_div_card
+#print axioms Bridges.FaestQuantumBindingHilbert.edit_c3_xor_distinct_poly_and_agree
+#print axioms Bridges.FaestQuantumBindingHilbert.edit_c3_char2_eq
+#print axioms Bridges.FaestQuantumBindingHilbert.hockey_stick_nat
+#print axioms Bridges.FaestQuantumBindingHilbert.sqrt_memoryProb_bad_le
+#print axioms Bridges.FaestQuantumBindingHilbert.faest_h3_poly_binding_hilbert_sqrt_le
+#print axioms Bridges.FaestQuantumBindingHilbert.faest_h3_poly_binding_hilbert_prob_le
+#print axioms Bridges.FaestQuantumBindingHilbert.TwoOracleAlgorithm.prob_mono
+#print axioms Bridges.FaestQuantumBindingHilbert.TwoOracleAlgorithm.prob_or_le
+#print axioms Bridges.FaestQuantumBindingHilbert.TwoOracleAlgorithm.compileFixedH3_queries
+#print axioms Bridges.FaestQuantumBindingHilbert.TwoOracleAlgorithm.compileFixedH3_prob
+#print axioms Bridges.FaestQuantumBindingHilbert.TwoOracleAlgorithm.compileFixedH0_queries
+#print axioms Bridges.FaestQuantumBindingHilbert.TwoOracleAlgorithm.compileFixedH0_prob
+#print axioms Bridges.FaestQuantumBindingHilbert.faestEditC3Win_imp_faestMsgBindWin
+#print axioms Bridges.FaestQuantumBindingHilbert.faest_prime_qmb_two_oracle_hilbert_bound
+#print axioms Bridges.FaestQuantumBindingHilbert.faest_prime_edit_c3_qmb_two_oracle_hilbert_bound
+#print axioms Bridges.FaestQuantumBindingHilbert.compileEitherLeft_queries
+#print axioms Bridges.FaestQuantumBindingHilbert.compileEitherLeft_prob
+#print axioms Bridges.FaestQuantumBindingHilbert.faest_prime_qmb_superposition_either_hilbert_bound
+#print axioms Bridges.FaestQuantumBindingHilbert.choose_le_pow_div_fact
+#print axioms Bridges.FaestQuantumBindingHilbert.heavy_tail_real_lt_invTwoPow
+#print axioms Bridges.FaestQuantumBindingHilbert.h0_sharp_collision_lt_invTwoPow
+#print axioms Bridges.FaestQuantumBindingHilbert.sqrt_two_div_twoPow_lt_invTwoPow
+#print axioms Bridges.FaestQuantumBindingHilbert.combined_real_qmb_lt_half
+#print axioms Bridges.FaestQuantumBindingHilbert.faest_prime_qmb_hilbert_128_lt_half
+#print axioms Bridges.FaestQuantumBindingHilbert.faest_prime_qmb_hilbert_192_lt_half
+#print axioms Bridges.FaestQuantumBindingHilbert.faest_prime_qmb_hilbert_256_lt_half
+#print axioms Bridges.FaestQuantumBindingHilbert.faest_prime_edit_c3_qmb_hilbert_128_lt_half
+#print axioms Bridges.FaestQuantumBindingHilbert.faest_prime_edit_c3_qmb_hilbert_192_lt_half
+#print axioms Bridges.FaestQuantumBindingHilbert.faest_prime_edit_c3_qmb_hilbert_256_lt_half
+#print axioms Bridges.FaestQuantumBindingHilbert.faest_prime_qmb_superposition_either_hilbert_128_lt_half
+#print axioms Bridges.FaestQuantumBindingHilbert.faest_prime_qmb_superposition_either_hilbert_192_lt_half
+#print axioms Bridges.FaestQuantumBindingHilbert.faest_prime_qmb_superposition_either_hilbert_256_lt_half

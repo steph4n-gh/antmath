@@ -1,0 +1,366 @@
+'Bridges.OneCircuit.compileAttacker_memory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.OneCircuit.compileAttacker_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.OneCircuit.compileAttacker_hasQueryDepth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.OneCircuit.usage_delta_le_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.OneCircuit.compileAttacker_cost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.OneCircuit.compileAttacker_threeRuns_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.OneCircuit.compileAttacker_accepts_eq_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.OneCircuit.accepts_eq_compileAttacker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.OneCircuit.foldl_run_eq_of_classicalStop_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.OneCircuit.classicalStop_indicator_le_stopsAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.Segments.pr_extractorOutputLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.Segments.normSq_watched_union_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.Segments.watchedGoalWeight_le_four_watchedWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.Segments.finish_outputs_raised_add_unflagged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.Segments.normSq_chebState_fst_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.Segments.amplifyBody_diff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.Segments.ex_amplify_outputs_union_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.Segments.sqrt_outputs_union_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.Segments.ex_outputs_union_le_of_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.Segments.segmentExtractor_uses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.Segments.segmentExtractor_gap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.Segments.segmentExtractor_advantage_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.Segments.segmentExtractor_falseAlarms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.Segments.segmentExtractor_relative_falseAlarms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SegmentSolver.runCostSeg_le_three_runCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SegmentSolver.symSegmentProg_compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SegmentSolver.symSegmentProg_cost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SegmentSolver.compileSymProg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SegmentSolver.compileClassicalPrelude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SegmentSolver.compileControlPrecompute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SegmentSolver.exists_segHardware' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SegmentSolver.isTest_weightedSegmentSlice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SegmentSolver.weightedSegmentExperiment_computed_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.SegmentSolver.weightedSegmentKeyTest_computed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SegmentSolver.weightedSegmentChallengeTest_computed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.EitherKEM000103.oneCircuit_amplified_segment_verbatim' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.EitherKEM000103.play_linear_o2h' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.EitherKEM000103.staged_linear_advantage_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.EitherKEM000103.segmentExperiment_uniform_rarely_stops_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.EitherKEM000103.segmentExperiment_uniform_rarely_stops' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.EitherKEM000103.segment_rarely_stops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.EitherKEM000103.segment_rarely_stops_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.EitherKEM000103.lwe_component_linear_o2h_security' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.EitherKEM000103.lwe_component_linear_o2h_security_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.EitherKEM000103.segmentCount_max3_le_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.EitherKEM000103.weighted_play_linear_o2h' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.EitherKEM000103.weighted_staged_linear_advantage_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.EitherKEM000103.weightedSegmentExperiment_uniform_rarely_stops_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.EitherKEM000103.weightedSegmentExperiment_uniform_rarely_stops' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.EitherKEM000103.weightedSegment_rarely_stops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.EitherKEM000103.weightedSegment_rarely_stops_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.EitherKEM000103.lwe_component_linear_o2h_security_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.EitherKEM000103.lwe_component_linear_o2h_security_single_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.EitherKEM000103.lwe_component_linear_o2h_security_any_depth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.EitherKEMLevel1Linear.exists_staged_oneCircuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.EitherKEMLevel1Linear.Hybrid.exists_program_oneCircuit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.EitherKEMLevel1Linear.Hybrid.reduces_oneCircuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.EitherKEMLevel1Linear.reduces_to_shannonKEM_oneCircuit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.EitherKEMLevel1Linear.reduces_to_lwe_component_oneCircuit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.EitherKEMLevel1Linear.weightedSegmentTrun_staged_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.EitherKEMLevel1Linear.level1_Phi_one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.EitherKEMLevel1Linear.level1_Phi_many_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.EitherKEMLevel1Linear.level1_combinerError_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.EitherKEMLevel1Linear.failures_are_not_found_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.EitherKEMLevel1Linear.reading_the_tags_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.EitherKEMLevel1Linear.without_secret_key_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.EitherKEMLevel1Linear.game_can_be_staged_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.EitherKEMLevel1Linear.lwe_component_linear_o2h_security_any_depth_zero_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.EitherKEMLevel1Linear.level1_quantum_from_lwe_oneCircuit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.EitherKEMLevel1Linear.level1_quantum_from_lwe_assumed_oneCircuit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.EitherKEMLevel1Linear.level1_quantum_from_decoding_oneCircuit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.EitherKEMLevel1Linear.eitherKEM1_oneCircuit_linear_quantum_security' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.QuantumSpongeCat1.spongeCompliant_shake256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.QuantumSpongeCat1.shake256_indifferentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.QuantumSpongeCat1.fifteen_theta_cat1_native_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.QuantumSpongeCat1.fifteen_theta_cat1_conservative_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.QuantumSpongeCat1.search_error_cat1_native_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.QuantumSpongeCat1.search_error_cat1_conservative_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.QuantumSpongeCat1.cat1_shake256_pkhash_distinguisher_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.QuantumSpongeCat1.cat1_shake256_pkhash_composition_and_search' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.EitherKEMLevel1General.exists_twoLevel_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.EitherKEMLevel1General.exists_twoLevel_decomp_bits3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.EitherKEMLevel1General.exists_compileCtrlGate3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.EitherKEMLevel1General.isOneCircuit_isMultiMeasureOnePhase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.EitherKEMLevel1General.IsMultiMeasurePostProc.isPurifiable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.EitherKEMLevel1General.purify_isPurifiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.EitherKEMLevel1General.purify_multiMeasurePostProc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.EitherKEMLevel1General.purify_multiMeasureOnePhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.EitherKEMLevel1General.keySearch_add_const_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.EitherKEMLevel1General.level1_quantum_from_lwe_multiMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.EitherKEMLevel1General.eitherKEM1_postProc_multiMeasure_linear_quantum_security' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.EitherKEMLevel1General.eitherKEM1_multiMeasure_linear_quantum_security' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.EitherKEMLevel1General.eitherKEM1_purifiable_linear_quantum_security' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.EitherKEMLevel1General.exists_multiMeasure_not_oneCircuit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.EitherKEMLevel1General.exists_purifiable_not_multiMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.EitherKEMLevel1General.exists_adaptive_not_multiMeasure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.SharpInterleavedComb.sharpBound_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SharpInterleavedComb.sharpBound_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SharpInterleavedComb.sharpBound_le_two_div_sqrt_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.SharpInterleavedComb.sharpBound_at_one_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SharpInterleavedComb.sharpBound_le_fidelity_telescoping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.SharpInterleavedComb.sharpBound_lt_fidelity_telescoping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.SharpInterleavedComb.sharpBound_asymp_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SharpInterleavedComb.sharpBound_tendsto_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SharpInterleavedComb.twoParam_le_sharpBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SharpInterleavedComb.posSemidef_cauchy_schwarz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SharpInterleavedComb.rank2_effect_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SharpInterleavedComb.expectation_effect_posSemidef_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.SharpInterleavedComb.rank2_effect_sharpBound_of_psd_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.SharpInterleavedComb.isUnitary_queryOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SharpInterleavedComb.cell_real_sub_proj_pythagoras' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SharpInterleavedComb.sum_normSq_realRevealCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SharpInterleavedComb.sum_normSq_projRevealCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SharpInterleavedComb.sum_normSq_realRevealCell_sub_projRevealCell_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.SharpInterleavedComb.sum_normSq_idealRevealCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SharpInterleavedComb.expectedUnrevWeight_queryOp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SharpInterleavedComb.CombStep.runReal_normSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SharpInterleavedComb.CombStep.runIdeal_normSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SharpInterleavedComb.CombStep.runIdeal_emptyTrash_eq_runProj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.SharpInterleavedComb.CombStep.runReal_sub_runProj_normSq_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.SharpInterleavedComb.CombStep.runProj_norm_drain_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SharpInterleavedComb.CombStep.offReal_mul_L_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SharpInterleavedComb.CombStep.offProj_mul_L_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SharpInterleavedComb.CombStep.qUnrevReal_le_maxUnrevQueries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.SharpInterleavedComb.CombStep.qUnrevProj_le_maxUnrevQueries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.SharpInterleavedComb.CombStep.sharp_interleaved_comb_effect_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.SharpInterleavedComb.CombStep.sharp_interleaved_comb_adv_effect_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.SharpInterleavedComb.isState_witnessStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SharpInterleavedComb.isEffect_witnessEffect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SharpInterleavedComb.witnessComb_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SharpInterleavedComb.witnessComb_maxUnrevQueries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SharpInterleavedComb.negYOp_conj_queryOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.SharpInterleavedComb.witness_exact_sharpness_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.SharpInterleavedComb.witness_certifies_global_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.SharpInterleavedComb.witness_certifies_asymptotic_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.AdaptiveOrthogonalPR.norm_sub_two_mul_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.AdaptiveOrthogonalPR.normSq_sub_two_smul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.AdaptiveOrthogonalPR.outcomeProb_sub_two_smul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.AdaptiveOrthogonalPR.weight_sub_two_smul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.AdaptiveOrthogonalPR.sum_normSq_orthogonal_proj_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.AdaptiveOrthogonalPR.computational_challenge_partition_isOrthogonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.AdaptiveOrthogonalPR.sum_outcomeProb_disjoint_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.AdaptiveOrthogonalPR.sum_weight_disjoint_sets_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.AdaptiveOrthogonalPR.weight_of_no_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.AdaptiveOrthogonalPR.marginallyUniform_unif' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.AdaptiveOrthogonalPR.forward_weight_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.AdaptiveOrthogonalPR.backward_weight_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.AdaptiveOrthogonalPR.thereAndBack_weight_eq_fwd_add_bwd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.AdaptiveOrthogonalPR.adaptive_orthogonal_single_challenge_000103' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.AdaptiveOrthogonalPR.proj_gap_le_weight_000103' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.AdaptiveOrthogonalPR.adaptive_orthogonal_general_proj_single_challenge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.AdaptiveOrthogonalPR.adaptive_orthogonal_multi_challenge_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.AdaptiveOrthogonalPR.single_point_reprogram_bijection_ex_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.AdaptiveOrthogonalPR.single_point_reprogram_ex_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.normSq_zeroMean_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.normSq_rowSum_add_diagSum_zeroMean_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.normSq_cell_transition_monotone_six_p_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.norm₂_transition_monotone_six_p_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.sqrt_memoryProb_compressed_monotone_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.sqrt_memoryProb_compressed_succ_monotone_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.sqrt_memoryProb_le_choose_six_p' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.sum_sqrt_range_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.prob_collision_sharp_six_p_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.quadAt_three_points_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.card_meets_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.pr_meets_le_two_div_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.edit_c3_xor_distinct_poly_and_agree' depends on axioms: [propext, Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.edit_c3_char2_eq' depends on axioms: [propext, Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.hockey_stick_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.sqrt_memoryProb_bad_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.faest_h3_poly_binding_hilbert_sqrt_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.faest_h3_poly_binding_hilbert_prob_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.TwoOracleAlgorithm.prob_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.TwoOracleAlgorithm.prob_or_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.TwoOracleAlgorithm.compileFixedH3_queries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.TwoOracleAlgorithm.compileFixedH3_prob' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.TwoOracleAlgorithm.compileFixedH0_queries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.TwoOracleAlgorithm.compileFixedH0_prob' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.faestEditC3Win_imp_faestMsgBindWin' depends on axioms: [propext, Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.faest_prime_qmb_two_oracle_hilbert_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.faest_prime_edit_c3_qmb_two_oracle_hilbert_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.compileEitherLeft_queries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.compileEitherLeft_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.faest_prime_qmb_superposition_either_hilbert_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.choose_le_pow_div_fact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.heavy_tail_real_lt_invTwoPow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.h0_sharp_collision_lt_invTwoPow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.sqrt_two_div_twoPow_lt_invTwoPow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.combined_real_qmb_lt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.faest_prime_qmb_hilbert_128_lt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.faest_prime_qmb_hilbert_192_lt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.faest_prime_qmb_hilbert_256_lt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.faest_prime_edit_c3_qmb_hilbert_128_lt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.faest_prime_edit_c3_qmb_hilbert_192_lt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.faest_prime_edit_c3_qmb_hilbert_256_lt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.faest_prime_qmb_superposition_either_hilbert_128_lt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.faest_prime_qmb_superposition_either_hilbert_192_lt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Bridges.FaestQuantumBindingHilbert.faest_prime_qmb_superposition_either_hilbert_256_lt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,13 @@
+sha256_block_data_order_avx2+0x9e1: cmp BYTE PTR [rbp+0x3],0x0 (in a loop; jump at sha256_block_data_order_avx2+0x9e5)
+sha256_block_data_order_avx2+0x1012: mov rdi,QWORD PTR [rsp+0x200] (in a loop; address at sha256_block_data_order_avx2+0x1025)
+sha256_block_data_order_avx2+0x105b: cmp rsi,QWORD PTR [rbp+0x50] (in a loop; jump at sha256_block_data_order_avx2+0x105f)
+sha256_block_data_order_avx2+0x1399: mov rdi,QWORD PTR [rsp+0x200] (in a loop; address at sha256_block_data_order_avx2+0x13ac)
+sha256_block_data_order_avx2+0x13d1: cmp rsi,QWORD PTR [rsp+0x50] (in a loop; address at sha256_block_data_order_avx2+0x9c, jump at sha256_block_data_order_avx2+0x13f5)
+sha256_block_data_order_avx2+0x13ff: mov rsi,QWORD PTR [rbp+0x58] (once; address at sha256_block_data_order_avx2+0x1406, return at sha256_block_data_order_avx2+0x0)
+sha256_block_data_order_avx2+0x1406: mov r15,QWORD PTR [rsi-0x30] (once; return at sha256_block_data_order_avx2+0x0)
+sha256_block_data_order_avx2+0x140a: mov r14,QWORD PTR [rsi-0x28] (once; return at sha256_block_data_order_avx2+0x0)
+sha256_block_data_order_avx2+0x140e: mov r13,QWORD PTR [rsi-0x20] (once; return at sha256_block_data_order_avx2+0x0)
+sha256_block_data_order_avx2+0x1412: mov r12,QWORD PTR [rsi-0x18] (once; return at sha256_block_data_order_avx2+0x0)
+sha256_block_data_order_avx2+0x1416: mov rbp,QWORD PTR [rsi-0x10] (once; return at sha256_block_data_order_avx2+0x0)
+sha256_block_data_order_avx2+0x141a: mov rbx,QWORD PTR [rsi-0x8] (once; return at sha256_block_data_order_avx2+0x0)
+lint_ext.py: 1 entries, 1219 instructions, 12 listed

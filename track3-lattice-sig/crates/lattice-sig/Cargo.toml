@@ -1,0 +1,28 @@
+[package]
+name = "lattice-sig"
+version.workspace = true
+description = "Compact 886-byte pure-integer constant-time post-quantum Lattice VRF and unique-output signature (v1 000013 + v2 SHAKE256/64B pk_hash)"
+license.workspace = true
+readme = "../../README.md"
+keywords = ["cryptography", "post-quantum", "lattice", "vrf", "signature"]
+categories = ["cryptography", "algorithms"]
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+vrf-primitives = { version = "0.2.0", path = "../vrf-primitives" }
+
+[features]
+# Enables Valgrind / ctgrind client-request hooks at the exact SPEC.md §7 public boundaries
+# and exposes internal primitive harnesses for release-binary constant-time verification.
+ct-valgrind = []
+
+[[example]]
+name = "ct_valgrind"
+required-features = ["ct-valgrind"]
+
+[lints.clippy]
+manual_memcpy = "allow"
+needless_range_loop = "allow"
+vec_init_then_push = "allow"

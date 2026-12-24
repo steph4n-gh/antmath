@@ -1,0 +1,6 @@
+name = "qrom-bridge"
+version = "0.1.0"
+defaultTargets = ["QromBridge"]
+
+[[lean_lib]]
+name = "QromBridge"

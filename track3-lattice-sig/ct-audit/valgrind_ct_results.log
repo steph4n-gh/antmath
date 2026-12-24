@@ -1,0 +1,394 @@
+Building release x86_64-unknown-linux-gnu ct_valgrind (LTO=true, opt-level=3, debuginfo=1)...
+========================================================================
+PART 1: MANDATORY POSITIVE CONTROLS (ALL 3 MUST FAIL WITH EXIT CODE 42)
+========================================================================
+--- Positive control: positive-control-branch ---
+==1== Memcheck, a memory error detector
+==1== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==1== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==1== Command: /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind positive-control-branch
+==1== 
+==1== Conditional jump or move depends on uninitialised value(s)
+==1==    at 0x165852: lattice_sig::valgrind_ct::audit::positive_control_secret_branch (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1==    by 0x11373E: ct_valgrind::main (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1==    by 0x113362: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()> (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1==    by 0x11412F: main (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1==  Uninitialised value was created by a client request
+==1==    at 0x119076: lattice_sig::valgrind_ct::client_request (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1==    by 0x118FCE: lattice_sig::valgrind_ct::taint_slice::<u8> (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1==    by 0x16584B: lattice_sig::valgrind_ct::audit::positive_control_secret_branch (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1==    by 0x11373E: ct_valgrind::main (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1==    by 0x113362: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()> (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1==    by 0x11412F: main (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1== 
+positive-control-branch completed (val=0x11112222)
+==1== 
+==1== HEAP SUMMARY:
+==1==     in use at exit: 548 bytes in 2 blocks
+==1==   total heap usage: 14 allocs, 12 frees, 3,797 bytes allocated
+==1== 
+==1== LEAK SUMMARY:
+==1==    definitely lost: 0 bytes in 0 blocks
+==1==    indirectly lost: 0 bytes in 0 blocks
+==1==      possibly lost: 0 bytes in 0 blocks
+==1==    still reachable: 548 bytes in 2 blocks
+==1==         suppressed: 0 bytes in 0 blocks
+==1== Rerun with --leak-check=full to see details of leaked memory
+==1== 
+==1== For lists of detected and suppressed errors, rerun with: -s
+==1== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+RESULT(positive-control-branch): exit_code=42 (expected 42)
+--- Positive control: positive-control-index ---
+==1== Memcheck, a memory error detector
+==1== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==1== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==1== Command: /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind positive-control-index
+==1== 
+==1== Use of uninitialised value of size 8
+==1==    at 0x16579F: lattice_sig::valgrind_ct::audit::positive_control_secret_index (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1==    by 0x1136CD: ct_valgrind::main (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1==    by 0x113362: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()> (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1==    by 0x11412F: main (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1==  Uninitialised value was created by a client request
+==1==    at 0x119076: lattice_sig::valgrind_ct::client_request (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1==    by 0x118FCE: lattice_sig::valgrind_ct::taint_slice::<u8> (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1==    by 0x16579A: lattice_sig::valgrind_ct::audit::positive_control_secret_index (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1==    by 0x1136CD: ct_valgrind::main (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1==    by 0x113362: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()> (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1==    by 0x11412F: main (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1== 
+positive-control-index completed (val=0x56)
+==1== 
+==1== HEAP SUMMARY:
+==1==     in use at exit: 548 bytes in 2 blocks
+==1==   total heap usage: 14 allocs, 12 frees, 3,796 bytes allocated
+==1== 
+==1== LEAK SUMMARY:
+==1==    definitely lost: 0 bytes in 0 blocks
+==1==    indirectly lost: 0 bytes in 0 blocks
+==1==      possibly lost: 0 bytes in 0 blocks
+==1==    still reachable: 548 bytes in 2 blocks
+==1==         suppressed: 0 bytes in 0 blocks
+==1== Rerun with --leak-check=full to see details of leaked memory
+==1== 
+==1== For lists of detected and suppressed errors, rerun with: -s
+==1== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+RESULT(positive-control-index): exit_code=42 (expected 42)
+--- Positive control: positive-control-raw-ternary ---
+==1== Memcheck, a memory error detector
+==1== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==1== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==1== Command: /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind positive-control-raw-ternary
+==1== 
+==1== Conditional jump or move depends on uninitialised value(s)
+==1==    at 0x16550E: lattice_sig::valgrind_ct::audit::positive_control_raw_ternary (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1==    by 0x113678: ct_valgrind::main (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1==    by 0x113362: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()> (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1==    by 0x11412F: main (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1==  Uninitialised value was created by a client request
+==1==    at 0x119076: lattice_sig::valgrind_ct::client_request (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1==    by 0x118FCE: lattice_sig::valgrind_ct::taint_slice::<u8> (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1==    by 0x165384: lattice_sig::valgrind_ct::audit::positive_control_raw_ternary (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1==    by 0x113678: ct_valgrind::main (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1==    by 0x113362: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()> (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1==    by 0x11412F: main (in /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind)
+==1== 
+positive-control-raw-ternary completed (val=0)
+==1== 
+==1== HEAP SUMMARY:
+==1==     in use at exit: 548 bytes in 2 blocks
+==1==   total heap usage: 14 allocs, 12 frees, 3,818 bytes allocated
+==1== 
+==1== LEAK SUMMARY:
+==1==    definitely lost: 0 bytes in 0 blocks
+==1==    indirectly lost: 0 bytes in 0 blocks
+==1==      possibly lost: 0 bytes in 0 blocks
+==1==    still reachable: 548 bytes in 2 blocks
+==1==         suppressed: 0 bytes in 0 blocks
+==1== Rerun with --leak-check=full to see details of leaked memory
+==1== 
+==1== For lists of detected and suppressed errors, rerun with: -s
+==1== ERROR SUMMARY: 256 errors from 1 contexts (suppressed: 0 from 0)
+RESULT(positive-control-raw-ternary): exit_code=42 (expected 42)
+
+========================================================================
+PART 2: CONSTANT-TIME TAINT SUITES (ALL 12 MUST PASS WITH EXIT CODE 0)
+========================================================================
+--- CT suite: vrf-primitives ---
+==1== Memcheck, a memory error detector
+==1== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==1== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==1== Command: /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind vrf-primitives
+==1== 
+PASS: vrf-primitives
+==1== 
+==1== HEAP SUMMARY:
+==1==     in use at exit: 548 bytes in 2 blocks
+==1==   total heap usage: 19 allocs, 17 frees, 4,926 bytes allocated
+==1== 
+==1== LEAK SUMMARY:
+==1==    definitely lost: 0 bytes in 0 blocks
+==1==    indirectly lost: 0 bytes in 0 blocks
+==1==      possibly lost: 0 bytes in 0 blocks
+==1==    still reachable: 548 bytes in 2 blocks
+==1==         suppressed: 0 bytes in 0 blocks
+==1== Rerun with --leak-check=full to see details of leaked memory
+==1== 
+==1== For lists of detected and suppressed errors, rerun with: -s
+==1== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+RESULT(vrf-primitives): exit_code=0 (expected 0)
+--- CT suite: ct ---
+==1== Memcheck, a memory error detector
+==1== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==1== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==1== Command: /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind ct
+==1== 
+PASS: ct
+==1== 
+==1== HEAP SUMMARY:
+==1==     in use at exit: 548 bytes in 2 blocks
+==1==   total heap usage: 13 allocs, 11 frees, 3,760 bytes allocated
+==1== 
+==1== LEAK SUMMARY:
+==1==    definitely lost: 0 bytes in 0 blocks
+==1==    indirectly lost: 0 bytes in 0 blocks
+==1==      possibly lost: 0 bytes in 0 blocks
+==1==    still reachable: 548 bytes in 2 blocks
+==1==         suppressed: 0 bytes in 0 blocks
+==1== Rerun with --leak-check=full to see details of leaked memory
+==1== 
+==1== For lists of detected and suppressed errors, rerun with: -s
+==1== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+RESULT(ct): exit_code=0 (expected 0)
+--- CT suite: fixed-weight ---
+==1== Memcheck, a memory error detector
+==1== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==1== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==1== Command: /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind fixed-weight
+==1== 
+PASS: fixed-weight
+==1== 
+==1== HEAP SUMMARY:
+==1==     in use at exit: 548 bytes in 2 blocks
+==1==   total heap usage: 17 allocs, 15 frees, 10,970 bytes allocated
+==1== 
+==1== LEAK SUMMARY:
+==1==    definitely lost: 0 bytes in 0 blocks
+==1==    indirectly lost: 0 bytes in 0 blocks
+==1==      possibly lost: 0 bytes in 0 blocks
+==1==    still reachable: 548 bytes in 2 blocks
+==1==         suppressed: 0 bytes in 0 blocks
+==1== Rerun with --leak-check=full to see details of leaked memory
+==1== 
+==1== For lists of detected and suppressed errors, rerun with: -s
+==1== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+RESULT(fixed-weight): exit_code=0 (expected 0)
+--- CT suite: gauss ---
+==1== Memcheck, a memory error detector
+==1== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==1== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==1== Command: /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind gauss
+==1== 
+PASS: gauss
+==1== 
+==1== HEAP SUMMARY:
+==1==     in use at exit: 548 bytes in 2 blocks
+==1==   total heap usage: 21 allocs, 19 frees, 9,947 bytes allocated
+==1== 
+==1== LEAK SUMMARY:
+==1==    definitely lost: 0 bytes in 0 blocks
+==1==    indirectly lost: 0 bytes in 0 blocks
+==1==      possibly lost: 0 bytes in 0 blocks
+==1==    still reachable: 548 bytes in 2 blocks
+==1==         suppressed: 0 bytes in 0 blocks
+==1== Rerun with --leak-check=full to see details of leaked memory
+==1== 
+==1== For lists of detected and suppressed errors, rerun with: -s
+==1== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+RESULT(gauss): exit_code=0 (expected 0)
+--- CT suite: ring ---
+==1== Memcheck, a memory error detector
+==1== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==1== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==1== Command: /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind ring
+==1== 
+PASS: ring
+==1== 
+==1== HEAP SUMMARY:
+==1==     in use at exit: 3,760,916 bytes in 9 blocks
+==1==   total heap usage: 634 allocs, 625 frees, 17,028,602 bytes allocated
+==1== 
+==1== LEAK SUMMARY:
+==1==    definitely lost: 0 bytes in 0 blocks
+==1==    indirectly lost: 0 bytes in 0 blocks
+==1==      possibly lost: 0 bytes in 0 blocks
+==1==    still reachable: 3,760,916 bytes in 9 blocks
+==1==         suppressed: 0 bytes in 0 blocks
+==1== Rerun with --leak-check=full to see details of leaked memory
+==1== 
+==1== For lists of detected and suppressed errors, rerun with: -s
+==1== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+RESULT(ring): exit_code=0 (expected 0)
+--- CT suite: evaluate-v2 ---
+==1== Memcheck, a memory error detector
+==1== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==1== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==1== Command: /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind evaluate-v2
+==1== 
+PASS: evaluate-v2
+==1== 
+==1== HEAP SUMMARY:
+==1==     in use at exit: 3,760,916 bytes in 9 blocks
+==1==   total heap usage: 626 allocs, 617 frees, 17,620,874 bytes allocated
+==1== 
+==1== LEAK SUMMARY:
+==1==    definitely lost: 0 bytes in 0 blocks
+==1==    indirectly lost: 0 bytes in 0 blocks
+==1==      possibly lost: 0 bytes in 0 blocks
+==1==    still reachable: 3,760,916 bytes in 9 blocks
+==1==         suppressed: 0 bytes in 0 blocks
+==1== Rerun with --leak-check=full to see details of leaked memory
+==1== 
+==1== For lists of detected and suppressed errors, rerun with: -s
+==1== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+RESULT(evaluate-v2): exit_code=0 (expected 0)
+--- CT suite: evaluate-v1 ---
+==1== Memcheck, a memory error detector
+==1== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==1== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==1== Command: /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind evaluate-v1
+==1== 
+PASS: evaluate-v1
+==1== 
+==1== HEAP SUMMARY:
+==1==     in use at exit: 3,760,916 bytes in 9 blocks
+==1==   total heap usage: 626 allocs, 617 frees, 17,620,874 bytes allocated
+==1== 
+==1== LEAK SUMMARY:
+==1==    definitely lost: 0 bytes in 0 blocks
+==1==    indirectly lost: 0 bytes in 0 blocks
+==1==      possibly lost: 0 bytes in 0 blocks
+==1==    still reachable: 3,760,916 bytes in 9 blocks
+==1==         suppressed: 0 bytes in 0 blocks
+==1== Rerun with --leak-check=full to see details of leaked memory
+==1== 
+==1== For lists of detected and suppressed errors, rerun with: -s
+==1== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+RESULT(evaluate-v1): exit_code=0 (expected 0)
+--- CT suite: prove-inner ---
+==1== Memcheck, a memory error detector
+==1== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==1== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==1== Command: /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind prove-inner
+==1== 
+PASS: prove-inner
+==1== 
+==1== HEAP SUMMARY:
+==1==     in use at exit: 3,760,916 bytes in 9 blocks
+==1==   total heap usage: 1,475 allocs, 1,466 frees, 23,526,059 bytes allocated
+==1== 
+==1== LEAK SUMMARY:
+==1==    definitely lost: 0 bytes in 0 blocks
+==1==    indirectly lost: 0 bytes in 0 blocks
+==1==      possibly lost: 0 bytes in 0 blocks
+==1==    still reachable: 3,760,916 bytes in 9 blocks
+==1==         suppressed: 0 bytes in 0 blocks
+==1== Rerun with --leak-check=full to see details of leaked memory
+==1== 
+==1== For lists of detected and suppressed errors, rerun with: -s
+==1== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+RESULT(prove-inner): exit_code=0 (expected 0)
+--- CT suite: from-seed-v2 ---
+==1== Memcheck, a memory error detector
+==1== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==1== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==1== Command: /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind from-seed-v2
+==1== 
+PASS: from-seed-v2
+==1== 
+==1== HEAP SUMMARY:
+==1==     in use at exit: 3,760,916 bytes in 9 blocks
+==1==   total heap usage: 883 allocs, 874 frees, 21,360,250 bytes allocated
+==1== 
+==1== LEAK SUMMARY:
+==1==    definitely lost: 0 bytes in 0 blocks
+==1==    indirectly lost: 0 bytes in 0 blocks
+==1==      possibly lost: 0 bytes in 0 blocks
+==1==    still reachable: 3,760,916 bytes in 9 blocks
+==1==         suppressed: 0 bytes in 0 blocks
+==1== Rerun with --leak-check=full to see details of leaked memory
+==1== 
+==1== For lists of detected and suppressed errors, rerun with: -s
+==1== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+RESULT(from-seed-v2): exit_code=0 (expected 0)
+--- CT suite: from-seed-v1 ---
+==1== Memcheck, a memory error detector
+==1== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==1== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==1== Command: /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind from-seed-v1
+==1== 
+PASS: from-seed-v1
+==1== 
+==1== HEAP SUMMARY:
+==1==     in use at exit: 3,760,916 bytes in 9 blocks
+==1==   total heap usage: 883 allocs, 874 frees, 21,360,250 bytes allocated
+==1== 
+==1== LEAK SUMMARY:
+==1==    definitely lost: 0 bytes in 0 blocks
+==1==    indirectly lost: 0 bytes in 0 blocks
+==1==      possibly lost: 0 bytes in 0 blocks
+==1==    still reachable: 3,760,916 bytes in 9 blocks
+==1==         suppressed: 0 bytes in 0 blocks
+==1== Rerun with --leak-check=full to see details of leaked memory
+==1== 
+==1== For lists of detected and suppressed errors, rerun with: -s
+==1== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+RESULT(from-seed-v1): exit_code=0 (expected 0)
+--- CT suite: prove-v2 ---
+==1== Memcheck, a memory error detector
+==1== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==1== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==1== Command: /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind prove-v2
+==1== 
+PASS: prove-v2
+==1== 
+==1== HEAP SUMMARY:
+==1==     in use at exit: 3,760,916 bytes in 9 blocks
+==1==   total heap usage: 2,127 allocs, 2,118 frees, 33,156,704 bytes allocated
+==1== 
+==1== LEAK SUMMARY:
+==1==    definitely lost: 0 bytes in 0 blocks
+==1==    indirectly lost: 0 bytes in 0 blocks
+==1==      possibly lost: 0 bytes in 0 blocks
+==1==    still reachable: 3,760,916 bytes in 9 blocks
+==1==         suppressed: 0 bytes in 0 blocks
+==1== Rerun with --leak-check=full to see details of leaked memory
+==1== 
+==1== For lists of detected and suppressed errors, rerun with: -s
+==1== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+RESULT(prove-v2): exit_code=0 (expected 0)
+--- CT suite: prove-v1 ---
+==1== Memcheck, a memory error detector
+==1== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==1== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==1== Command: /work/target/x86_64-unknown-linux-gnu/release/examples/ct_valgrind prove-v1
+==1== 
+PASS: prove-v1
+==1== 
+==1== HEAP SUMMARY:
+==1==     in use at exit: 3,760,916 bytes in 9 blocks
+==1==   total heap usage: 2,127 allocs, 2,118 frees, 33,156,704 bytes allocated
+==1== 
+==1== LEAK SUMMARY:
+==1==    definitely lost: 0 bytes in 0 blocks
+==1==    indirectly lost: 0 bytes in 0 blocks
+==1==      possibly lost: 0 bytes in 0 blocks
+==1==    still reachable: 3,760,916 bytes in 9 blocks
+==1==         suppressed: 0 bytes in 0 blocks
+==1== Rerun with --leak-check=full to see details of leaked memory
+==1== 
+==1== For lists of detected and suppressed errors, rerun with: -s
+==1== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+RESULT(prove-v1): exit_code=0 (expected 0)
+
+ALL 3 POSITIVE CONTROLS CAUGHT (exit 42) AND ALL 12 CT SUITES PASSED (exit 0, 0 Valgrind errors)!

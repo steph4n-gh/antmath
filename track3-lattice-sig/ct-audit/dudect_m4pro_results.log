@@ -1,0 +1,48 @@
+=== dudect Welch's t-test Constant-Time Benchmark (lattice-sig v2, backend=integer+neon) ===
+Trials per experiment: 24000 (interleaved random order, matched cache footprint)
+
+--- POSITIVE CONTROL (intentional 200 vs 240 loop iterations) (4000 interleaved trials) ---
+  Crop              n0      n1  mean0(us)  mean1(us) delta(us)   sd0(us)   sd1(us)   Welch t
+  raw (100%)      2000    2000      6.927      8.304    -1.377     0.639     0.617   -69.336
+  p99 crop        1993    1970      6.899      8.266    -1.366     0.363     0.415  -110.332
+  p95 crop        1992    1823      6.898      8.205    -1.307     0.360     0.366  -111.123
+  p90 crop        1992    1702      6.898      8.160    -1.262     0.360     0.336  -110.092
+  p75 crop        1986    1085      6.894      7.943    -1.049     0.350     0.173  -110.963
+  p50 crop        1913     110      6.862      7.647    -0.785     0.316     0.022  -104.312
+  max |t| across p95/p90/p75/p50 crops: 111.123 (dudect threshold: 4.500)
+
+--- Experiment 1: SecretKey::evaluate (fixed key vs random keys, 32 B msg) (24000 interleaved trials) ---
+  Crop              n0      n1  mean0(us)  mean1(us) delta(us)   sd0(us)   sd1(us)   Welch t
+  raw (100%)     12000   12000    256.299    256.276    +0.022     6.340     5.686    +0.288
+  p99 crop       11882   11878    255.882    255.884    -0.002     3.712     3.725    -0.038
+  p95 crop       11389   11412    255.316    255.346    -0.030     2.491     2.571    -0.890
+  p90 crop       10798   10804    254.917    254.939    -0.022     1.843     1.947    -0.867
+  p75 crop        9048    8978    254.293    254.272    +0.021     1.200     1.308    +1.134
+  p50 crop        6053    6006    253.666    253.650    +0.016     0.859     1.081    +0.905
+  max |t| across p95/p90/p75/p50 crops: 1.134 (dudect threshold: 4.500)
+
+--- Experiment 2: SecretKey::evaluate (fixed 0x00*32 msg vs random 32 B msgs) (24000 interleaved trials) ---
+  Crop              n0      n1  mean0(us)  mean1(us) delta(us)   sd0(us)   sd1(us)   Welch t
+  raw (100%)     12000   12000    256.521    256.679    -0.158     4.549    12.530    -1.299
+  p99 crop       11887   11875    256.261    256.261    +0.001     3.549     3.596    +0.018
+  p95 crop       11431   11372    255.771    255.719    +0.052     2.571     2.511    +1.546
+  p90 crop       10815   10789    255.366    255.336    +0.030     1.961     1.921    +1.149
+  p75 crop        9012    9033    254.734    254.726    +0.008     1.422     1.391    +0.379
+  p50 crop        5999    6042    254.076    254.072    +0.004     1.273     1.217    +0.166
+  max |t| across p95/p90/p75/p50 crops: 1.546 (dudect threshold: 4.500)
+
+--- Experiment 3: SecretKey::evaluate (all-zero seed key vs random keys, 0xFF*32 msg) (24000 interleaved trials) ---
+  Crop              n0      n1  mean0(us)  mean1(us) delta(us)   sd0(us)   sd1(us)   Welch t
+  raw (100%)     12000   12000    256.737    256.826    -0.089    19.355    23.538    -0.321
+  p99 crop       11873   11887    255.687    255.634    +0.053     3.414     3.274    +1.218
+  p95 crop       11357   11443    255.165    255.189    -0.024     2.362     2.357    -0.764
+  p90 crop       10747   10860    254.825    254.867    -0.042     1.911     1.929    -1.601
+  p75 crop        8972    9035    254.264    254.296    -0.032     1.542     1.560    -1.387
+  p50 crop        6053    6011    253.647    253.664    -0.017     1.486     1.524    -0.622
+  max |t| across p95/p90/p75/p50 crops: 1.601 (dudect threshold: 4.500)
+
+=== SUMMARY ===
+  Positive control max |t| (p95..p50)     : 111.123 (expected >> 4.5 -> PASS)
+  Exp 1 (fixed vs random key) max |t|     : 1.134 (threshold 4.5)
+  Exp 2 (fixed vs random msg) max |t|     : 1.546 (threshold 4.5)
+  Exp 3 (all-zero vs random key) max |t|  : 1.601 (threshold 4.5)

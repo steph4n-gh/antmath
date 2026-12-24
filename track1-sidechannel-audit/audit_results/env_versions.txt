@@ -1,0 +1,26 @@
+=== ARCH & VERSIONS ===
+x86_64
+ldd (Ubuntu GLIBC 2.39-0ubuntu8.13) 2.39
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+GNU objdump (GNU Binutils for Ubuntu) 2.42
+Python 3.12.3
+libgcrypt20 1.10.3-2ubuntu0.2
+libgcrypt20-dev 1.10.3-2ubuntu0.2
+libmbedcrypto7t64 2.28.8-1
+libmbedtls-dev 2.28.8-1
+libsodium-dev 1.0.18-1ubuntu0.24.04.1
+libsodium23 1.0.18-1ubuntu0.24.04.1
+libssl-dev 3.0.13-0ubuntu3.18
+libssl3t64 3.0.13-0ubuntu3.18
+=== LIBRARIES ===
+lrwxrwxrwx 1 root root      14 Dec  1 22:55 /usr/lib/x86_64-linux-gnu/libcrypto.so -> libcrypto.so.3
+-rw-r--r-- 1 root root 5309400 Dec  1 22:55 /usr/lib/x86_64-linux-gnu/libcrypto.so.3
+lrwxrwxrwx 1 root root      19 Aug 24 18:06 /usr/lib/x86_64-linux-gnu/libgcrypt.so -> libgcrypt.so.20.4.3
+lrwxrwxrwx 1 root root      19 Aug 24 18:06 /usr/lib/x86_64-linux-gnu/libgcrypt.so.20 -> libgcrypt.so.20.4.3
+-rw-r--r-- 1 root root 1345072 Aug 24 18:06 /usr/lib/x86_64-linux-gnu/libgcrypt.so.20.4.3
+lrwxrwxrwx 1 root root      18 Mar 31  2024 /usr/lib/x86_64-linux-gnu/libmbedcrypto.so -> libmbedcrypto.so.7
+-rw-r--r-- 1 root root  489648 Mar 31  2024 /usr/lib/x86_64-linux-gnu/libmbedcrypto.so.2.28.8
+lrwxrwxrwx 1 root root      23 Mar 31  2024 /usr/lib/x86_64-linux-gnu/libmbedcrypto.so.7 -> libmbedcrypto.so.2.28.8
+lrwxrwxrwx 1 root root      19 Jan  6  2026 /usr/lib/x86_64-linux-gnu/libsodium.so -> libsodium.so.23.3.0
+lrwxrwxrwx 1 root root      19 Jan  6  2026 /usr/lib/x86_64-linux-gnu/libsodium.so.23 -> libsodium.so.23.3.0
+-rw-r--r-- 1 root root  355040 Jan  6  2026 /usr/lib/x86_64-linux-gnu/libsodium.so.23.3.0

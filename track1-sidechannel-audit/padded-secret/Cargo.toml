@@ -1,0 +1,12 @@
+[package]
+name = "padded-secret"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "Zero-dependency heap secret containers with non-canonical head/tail guard zones mitigating glibc free() speculative coalescing leaks"
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+keywords = ["cryptography", "security", "side-channel", "zeroize", "allocator"]
+categories = ["cryptography", "memory-management"]
+
+[dependencies]

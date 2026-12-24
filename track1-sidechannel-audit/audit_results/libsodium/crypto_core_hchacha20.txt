@@ -1,0 +1,9 @@
+crypto_core_hchacha20+0x1dd: sub DWORD PTR [rbp-0x40],0x1 (in a loop; jump at crypto_core_hchacha20+0x1e1)
+crypto_core_hchacha20+0x1e7: mov rsi,QWORD PTR [rbp-0x48] (once; address at crypto_core_hchacha20+0x1eb)
+crypto_core_hchacha20+0x207: pop rbx (once; return at crypto_core_hchacha20+0x0)
+crypto_core_hchacha20+0x208: pop r12 (once; return at crypto_core_hchacha20+0x0)
+crypto_core_hchacha20+0x20a: pop r13 (once; return at crypto_core_hchacha20+0x0)
+crypto_core_hchacha20+0x20c: pop r14 (once; return at crypto_core_hchacha20+0x0)
+crypto_core_hchacha20+0x20e: pop r15 (once; return at crypto_core_hchacha20+0x0)
+crypto_core_hchacha20+0x210: pop rbp (once; return at crypto_core_hchacha20+0x0)
+lint_ext.py: 1 entries, 170 instructions, 8 listed

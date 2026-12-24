@@ -1,0 +1,5 @@
+aesni_ctr32_encrypt_blocks+0x11: mov edx,DWORD PTR [rcx+0xf0] (once; jump at aesni_ctr32_encrypt_blocks+0x33)
+aesni_ctr32_encrypt_blocks+0x10c: mov eax,DWORD PTR [rcx+0xf0] (once; address at _aesni_encrypt8+0x7a, jump at aesni_ctr32_encrypt_blocks+0x898)
+aesni_ctr32_encrypt_blocks+0x12c: mov r10d,DWORD PTR [rip+0x440111] (once; jump at aesni_ctr32_encrypt_blocks+0x167)
+aesni_ctr32_encrypt_blocks+0x946: mov rbp,QWORD PTR [r11-0x8] (once; return at aesni_ctr32_encrypt_blocks+0x0)
+lint_ext.py: 1 entries, 563 instructions, 4 listed

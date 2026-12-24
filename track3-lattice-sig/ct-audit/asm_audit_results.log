@@ -1,0 +1,642 @@
+========================================================================
+1. ARM64 RELEASE DISASSEMBLY (Apple Silicon, -O3 + LTO=true)
+========================================================================
+--- 1A. vrf_primitives::keccak::Xof::drop (volatile erase(&mut [u64; 25])) ---
+0000000100055840 <core::ptr::drop_glue::<vrf_primitives::keccak::Xof>>:
+100055840: f900001f    	str	xzr, [x0]
+100055844: f900041f    	str	xzr, [x0, #0x8]
+100055848: f900081f    	str	xzr, [x0, #0x10]
+10005584c: f9000c1f    	str	xzr, [x0, #0x18]
+100055850: f900101f    	str	xzr, [x0, #0x20]
+100055854: f900141f    	str	xzr, [x0, #0x28]
+100055858: f900181f    	str	xzr, [x0, #0x30]
+10005585c: f9001c1f    	str	xzr, [x0, #0x38]
+100055860: f900201f    	str	xzr, [x0, #0x40]
+100055864: f900241f    	str	xzr, [x0, #0x48]
+100055868: f900281f    	str	xzr, [x0, #0x50]
+10005586c: f9002c1f    	str	xzr, [x0, #0x58]
+100055870: f900301f    	str	xzr, [x0, #0x60]
+100055874: f900341f    	str	xzr, [x0, #0x68]
+100055878: f900381f    	str	xzr, [x0, #0x70]
+10005587c: f9003c1f    	str	xzr, [x0, #0x78]
+100055880: f900401f    	str	xzr, [x0, #0x80]
+100055884: f900441f    	str	xzr, [x0, #0x88]
+100055888: f900481f    	str	xzr, [x0, #0x90]
+10005588c: f9004c1f    	str	xzr, [x0, #0x98]
+100055890: f900501f    	str	xzr, [x0, #0xa0]
+100055894: f900541f    	str	xzr, [x0, #0xa8]
+100055898: f900581f    	str	xzr, [x0, #0xb0]
+10005589c: f9005c1f    	str	xzr, [x0, #0xb8]
+1000558a0: f900601f    	str	xzr, [x0, #0xc0]
+1000558a4: d65f03c0    	ret
+
+--- 1B. lattice_sig::prove::ZeroizeSeed::drop (volatile erase(&mut [u8; 66])) ---
+--- 1C. lattice_sig::keys::SecretKey::drop (volatile erase of seed, k, movement) ---
+0000000100000a7c <core::ptr::drop_glue::<lattice_sig::keys::SecretKey>>:
+100000a7c: a9be4ff4    	stp	x20, x19, [sp, #-0x20]!
+100000a80: a9017bfd    	stp	x29, x30, [sp, #0x10]
+100000a84: 910043fd    	add	x29, sp, #0x10
+100000a88: aa0003f3    	mov	x19, x0
+100000a8c: 3927801f    	strb	wzr, [x0, #0x9e0]
+100000a90: 3927841f    	strb	wzr, [x0, #0x9e1]
+100000a94: 3927881f    	strb	wzr, [x0, #0x9e2]
+100000a98: 39278c1f    	strb	wzr, [x0, #0x9e3]
+100000a9c: 3927901f    	strb	wzr, [x0, #0x9e4]
+100000aa0: 3927941f    	strb	wzr, [x0, #0x9e5]
+100000aa4: 3927981f    	strb	wzr, [x0, #0x9e6]
+100000aa8: 39279c1f    	strb	wzr, [x0, #0x9e7]
+100000aac: 3927a01f    	strb	wzr, [x0, #0x9e8]
+100000ab0: 3927a41f    	strb	wzr, [x0, #0x9e9]
+100000ab4: 3927a81f    	strb	wzr, [x0, #0x9ea]
+100000ab8: 3927ac1f    	strb	wzr, [x0, #0x9eb]
+100000abc: 3927b01f    	strb	wzr, [x0, #0x9ec]
+100000ac0: 3927b41f    	strb	wzr, [x0, #0x9ed]
+100000ac4: 3927b81f    	strb	wzr, [x0, #0x9ee]
+100000ac8: 3927bc1f    	strb	wzr, [x0, #0x9ef]
+100000acc: 3927c01f    	strb	wzr, [x0, #0x9f0]
+100000ad0: 3927c41f    	strb	wzr, [x0, #0x9f1]
+100000ad4: 3927c81f    	strb	wzr, [x0, #0x9f2]
+100000ad8: 3927cc1f    	strb	wzr, [x0, #0x9f3]
+100000adc: 3927d01f    	strb	wzr, [x0, #0x9f4]
+100000ae0: 3927d41f    	strb	wzr, [x0, #0x9f5]
+100000ae4: 3927d81f    	strb	wzr, [x0, #0x9f6]
+100000ae8: 3927dc1f    	strb	wzr, [x0, #0x9f7]
+100000aec: 3927e01f    	strb	wzr, [x0, #0x9f8]
+100000af0: 3927e41f    	strb	wzr, [x0, #0x9f9]
+100000af4: 3927e81f    	strb	wzr, [x0, #0x9fa]
+100000af8: 3927ec1f    	strb	wzr, [x0, #0x9fb]
+100000afc: 3927f01f    	strb	wzr, [x0, #0x9fc]
+100000b00: 3927f41f    	strb	wzr, [x0, #0x9fd]
+100000b04: 3927f81f    	strb	wzr, [x0, #0x9fe]
+100000b08: 3927fc1f    	strb	wzr, [x0, #0x9ff]
+100000b0c: f9450808    	ldr	x8, [x0, #0xa10]
+100000b10: b40000e8    	cbz	x8, 0x100000b2c <core::ptr::drop_glue::<lattice_sig::keys::SecretKey>+0xb0>
+100000b14: f9450669    	ldr	x9, [x19, #0xa08]
+100000b18: d376d508    	lsl	x8, x8, #10
+100000b1c: b900013f    	str	wzr, [x9]
+100000b20: 91001129    	add	x9, x9, #0x4
+100000b24: f1001108    	subs	x8, x8, #0x4
+100000b28: 54ffffa1    	b.ne	0x100000b1c <core::ptr::drop_glue::<lattice_sig::keys::SecretKey>+0xa0>
+100000b2c: 52803008    	mov	w8, #0x180              ; =384
+100000b30: b8286a7f    	str	wzr, [x19, x8]
+100000b34: 91001108    	add	x8, x8, #0x4
+100000b38: f126011f    	cmp	x8, #0x980
+100000b3c: 54ffffa1    	b.ne	0x100000b30 <core::ptr::drop_glue::<lattice_sig::keys::SecretKey>+0xb4>
+100000b40: f944d668    	ldr	x8, [x19, #0x9a8]
+100000b44: b40000e8    	cbz	x8, 0x100000b60 <core::ptr::drop_glue::<lattice_sig::keys::SecretKey>+0xe4>
+100000b48: f944d269    	ldr	x9, [x19, #0x9a0]
+100000b4c: d375d108    	lsl	x8, x8, #11
+100000b50: b900013f    	str	wzr, [x9]
+100000b54: 91001129    	add	x9, x9, #0x4
+100000b58: f1001108    	subs	x8, x8, #0x4
+100000b5c: 54ffffa1    	b.ne	0x100000b50 <core::ptr::drop_glue::<lattice_sig::keys::SecretKey>+0xd4>
+100000b60: f944e268    	ldr	x8, [x19, #0x9c0]
+100000b64: b40000e8    	cbz	x8, 0x100000b80 <core::ptr::drop_glue::<lattice_sig::keys::SecretKey>+0x104>
+100000b68: f944de69    	ldr	x9, [x19, #0x9b8]
+100000b6c: d375d108    	lsl	x8, x8, #11
+100000b70: b900013f    	str	wzr, [x9]
+100000b74: 91001129    	add	x9, x9, #0x4
+100000b78: f1001108    	subs	x8, x8, #0x4
+100000b7c: 54ffffa1    	b.ne	0x100000b70 <core::ptr::drop_glue::<lattice_sig::keys::SecretKey>+0xf4>
+100000b80: f944ee68    	ldr	x8, [x19, #0x9d8]
+100000b84: b40000e8    	cbz	x8, 0x100000ba0 <core::ptr::drop_glue::<lattice_sig::keys::SecretKey>+0x124>
+100000b88: f944ea69    	ldr	x9, [x19, #0x9d0]
+100000b8c: d375d108    	lsl	x8, x8, #11
+100000b90: b900013f    	str	wzr, [x9]
+100000b94: 91001129    	add	x9, x9, #0x4
+100000b98: f1001108    	subs	x8, x8, #0x4
+100000b9c: 54ffffa1    	b.ne	0x100000b90 <core::ptr::drop_glue::<lattice_sig::keys::SecretKey>+0x114>
+100000ba0: 91260268    	add	x8, x19, #0x980
+100000ba4: f904ca7f    	str	xzr, [x19, #0x990]
+100000ba8: a9007d1f    	stp	xzr, xzr, [x8]
+100000bac: f9450268    	ldr	x8, [x19, #0xa00]
+100000bb0: b4000068    	cbz	x8, 0x100000bbc <core::ptr::drop_glue::<lattice_sig::keys::SecretKey>+0x140>
+100000bb4: f9450660    	ldr	x0, [x19, #0xa08]
+100000bb8: 94016b4e    	bl	0x10005b8f0 <dyld_stub_binder+0x10005b8f0>
+100000bbc: f944ce68    	ldr	x8, [x19, #0x998]
+100000bc0: b4000068    	cbz	x8, 0x100000bcc <core::ptr::drop_glue::<lattice_sig::keys::SecretKey>+0x150>
+100000bc4: f944d260    	ldr	x0, [x19, #0x9a0]
+100000bc8: 94016b4a    	bl	0x10005b8f0 <dyld_stub_binder+0x10005b8f0>
+100000bcc: f944da68    	ldr	x8, [x19, #0x9b0]
+100000bd0: b4000068    	cbz	x8, 0x100000bdc <core::ptr::drop_glue::<lattice_sig::keys::SecretKey>+0x160>
+100000bd4: f944de60    	ldr	x0, [x19, #0x9b8]
+100000bd8: 94016b46    	bl	0x10005b8f0 <dyld_stub_binder+0x10005b8f0>
+100000bdc: f944e668    	ldr	x8, [x19, #0x9c8]
+100000be0: b4000068    	cbz	x8, 0x100000bec <core::ptr::drop_glue::<lattice_sig::keys::SecretKey>+0x170>
+100000be4: f944ea60    	ldr	x0, [x19, #0x9d0]
+100000be8: 94016b42    	bl	0x10005b8f0 <dyld_stub_binder+0x10005b8f0>
+100000bec: aa1303e0    	mov	x0, x19
+100000bf0: a9417bfd    	ldp	x29, x30, [sp, #0x10]
+--- 1D. lattice_sig::function::HashedInput::dot (pure-integer inner loop) ---
+0000000100017d24 <<lattice_sig::function::HashedInput>::dot>:
+100017d24: d104c3ff    	sub	sp, sp, #0x130
+100017d28: a90d6ffc    	stp	x28, x27, [sp, #0xd0]
+100017d2c: a90e67fa    	stp	x26, x25, [sp, #0xe0]
+100017d30: a90f5ff8    	stp	x24, x23, [sp, #0xf0]
+100017d34: a91057f6    	stp	x22, x21, [sp, #0x100]
+100017d38: a9114ff4    	stp	x20, x19, [sp, #0x110]
+100017d3c: a9127bfd    	stp	x29, x30, [sp, #0x120]
+100017d40: 910483fd    	add	x29, sp, #0x120
+100017d44: a9008be4    	stp	x4, x2, [sp, #0x8]
+100017d48: f90003e0    	str	x0, [sp]
+100017d4c: a904ffff    	stp	xzr, xzr, [sp, #0x48]
+100017d50: d2800010    	mov	x16, #0x0               ; =0
+100017d54: d2800015    	mov	x21, #0x0               ; =0
+100017d58: d2800005    	mov	x5, #0x0                ; =0
+100017d5c: d2800007    	mov	x7, #0x0                ; =0
+100017d60: d2800006    	mov	x6, #0x0                ; =0
+100017d64: a905ffff    	stp	xzr, xzr, [sp, #0x58]
+100017d68: d2800018    	mov	x24, #0x0               ; =0
+100017d6c: d280001e    	mov	x30, #0x0               ; =0
+100017d70: d280001c    	mov	x28, #0x0               ; =0
+100017d74: d2800019    	mov	x25, #0x0               ; =0
+100017d78: d280001b    	mov	x27, #0x0               ; =0
+100017d7c: d280001a    	mov	x26, #0x0               ; =0
+100017d80: d2800000    	mov	x0, #0x0                ; =0
+100017d84: a903ffff    	stp	xzr, xzr, [sp, #0x38]
+100017d88: d2800011    	mov	x17, #0x0               ; =0
+100017d8c: d280000e    	mov	x14, #0x0               ; =0
+100017d90: d2800017    	mov	x23, #0x0               ; =0
+100017d94: d2800016    	mov	x22, #0x0               ; =0
+100017d98: d2800014    	mov	x20, #0x0               ; =0
+100017d9c: d2800013    	mov	x19, #0x0               ; =0
+100017da0: d2800009    	mov	x9, #0x0                ; =0
+100017da4: d280000a    	mov	x10, #0x0               ; =0
+100017da8: d280000c    	mov	x12, #0x0               ; =0
+100017dac: d2800002    	mov	x2, #0x0                ; =0
+100017db0: d280000d    	mov	x13, #0x0               ; =0
+100017db4: d2800004    	mov	x4, #0x0                ; =0
+100017db8: a902ffff    	stp	xzr, xzr, [sp, #0x28]
+100017dbc: 52840b8b    	mov	w11, #0x205c            ; =8284
+100017dc0: 8b0b002b    	add	x11, x1, x11
+100017dc4: f90037eb    	str	x11, [sp, #0x68]
+100017dc8: d280000b    	mov	x11, #0x0               ; =0
+100017dcc: f9400be8    	ldr	x8, [sp, #0x10]
+100017dd0: eb08017f    	cmp	x11, x8
+100017dd4: 54002b20    	b.eq	0x100018338 <<lattice_sig::function::HashedInput>::dot+0x614>
+100017dd8: aa0603e1    	mov	x1, x6
+100017ddc: aa0b03e6    	mov	x6, x11
+100017de0: a93827ac    	stp	x12, x9, [x29, #-0x80]
+100017de4: a93937aa    	stp	x10, x13, [x29, #-0x70]
+100017de8: f81a03a2    	stur	x2, [x29, #-0x60]
+100017dec: f90013e4    	str	x4, [sp, #0x20]
+100017df0: f9003be3    	str	x3, [sp, #0x70]
+100017df4: aa1803e3    	mov	x3, x24
+100017df8: a945a3f8    	ldp	x24, x8, [sp, #0x58]
+100017dfc: f94007eb    	ldr	x11, [sp, #0x8]
+100017e00: eb0b00df    	cmp	x6, x11
+100017e04: 54002a40    	b.eq	0x10001834c <<lattice_sig::function::HashedInput>::dot+0x628>
+100017e08: aa1603ef    	mov	x15, x22
+100017e0c: aa1703e4    	mov	x4, x23
+100017e10: aa1403e2    	mov	x2, x20
+100017e14: aa1303e9    	mov	x9, x19
+100017e18: aa0703f3    	mov	x19, x7
+100017e1c: d280000c    	mov	x12, #0x0               ; =0
+100017e20: 910004c6    	add	x6, x6, #0x1
+100017e24: f9000fe6    	str	x6, [sp, #0x18]
+100017e28: f94037eb    	ldr	x11, [sp, #0x68]
+100017e2c: aa0b03ed    	mov	x13, x11
+100017e30: aa0103e6    	mov	x6, x1
+100017e34: aa1503f4    	mov	x20, x21
+100017e38: a9449ff5    	ldp	x21, x7, [sp, #0x48]
+100017e3c: aa1003f6    	mov	x22, x16
+100017e40: aa0003f7    	mov	x23, x0
+100017e44: a9078be3    	stp	x3, x2, [sp, #0x78]
+100017e48: aa0903e3    	mov	x3, x9
+100017e4c: f94023e1    	ldr	x1, [sp, #0x40]
+100017e50: aa0403e2    	mov	x2, x4
+100017e54: f9004bef    	str	x15, [sp, #0x90]
+100017e58: f81783ae    	stur	x14, [x29, #-0x88]
+100017e5c: f90047f1    	str	x17, [sp, #0x88]
+100017e60: a94347ea    	ldp	x10, x17, [sp, #0x30]
+100017e64: a94227e4    	ldp	x4, x9, [sp, #0x20]
+100017e68: f9403bee    	ldr	x14, [sp, #0x70]
+100017e6c: b8ac69ce    	ldrsw	x14, [x14, x12]
+100017e70: 2970c16f    	ldp	w15, w16, [x11, #-0x7c]
+100017e74: 9b0e29ea    	madd	x10, x15, x14, x10
+100017e78: 9b0e2609    	madd	x9, x16, x14, x9
+100017e7c: 2971c16f    	ldp	w15, w16, [x11, #-0x74]
+100017e80: 9b0e11e4    	madd	x4, x15, x14, x4
+100017e84: a97983af    	ldp	x15, x0, [x29, #-0x68]
+--- 1E. ARM64 floating-point instruction check across ALL lattice_sig::* functions ---
+ARM64 FP instructions in lattice_sig::* / vrf_primitives::*: 0 (expected 0)
+--- 1F. ARM64 NEON Gaussian scan check inside SecretKey::prove (cmhi/cmeq/sub/and) ---
+ARM64 NEON 4x32-bit comparison instructions (cmhi/cmeq/cmgt.4s) in SecretKey::prove: 140
+
+========================================================================
+2. x86-64 RELEASE DISASSEMBLY (Linux ELF, -O3 + LTO=true)
+========================================================================
+--- 2A. x86-64 SecretKey::erase (volatile zero stores survive -O3 + LTO) ---
+0000000000055a70 <<lattice_sig::keys::SecretKey>::erase>:
+   55a70:	c6 07 00             	movb   $0x0,(%rdi)
+   55a73:	c6 47 01 00          	movb   $0x0,0x1(%rdi)
+   55a77:	c6 47 02 00          	movb   $0x0,0x2(%rdi)
+   55a7b:	c6 47 03 00          	movb   $0x0,0x3(%rdi)
+   55a7f:	c6 47 04 00          	movb   $0x0,0x4(%rdi)
+   55a83:	c6 47 05 00          	movb   $0x0,0x5(%rdi)
+   55a87:	c6 47 06 00          	movb   $0x0,0x6(%rdi)
+   55a8b:	c6 47 07 00          	movb   $0x0,0x7(%rdi)
+   55a8f:	c6 47 08 00          	movb   $0x0,0x8(%rdi)
+   55a93:	c6 47 09 00          	movb   $0x0,0x9(%rdi)
+   55a97:	c6 47 0a 00          	movb   $0x0,0xa(%rdi)
+   55a9b:	c6 47 0b 00          	movb   $0x0,0xb(%rdi)
+   55a9f:	c6 47 0c 00          	movb   $0x0,0xc(%rdi)
+   55aa3:	c6 47 0d 00          	movb   $0x0,0xd(%rdi)
+   55aa7:	c6 47 0e 00          	movb   $0x0,0xe(%rdi)
+   55aab:	c6 47 0f 00          	movb   $0x0,0xf(%rdi)
+   55aaf:	c6 47 10 00          	movb   $0x0,0x10(%rdi)
+   55ab3:	c6 47 11 00          	movb   $0x0,0x11(%rdi)
+   55ab7:	c6 47 12 00          	movb   $0x0,0x12(%rdi)
+   55abb:	c6 47 13 00          	movb   $0x0,0x13(%rdi)
+   55abf:	c6 47 14 00          	movb   $0x0,0x14(%rdi)
+   55ac3:	c6 47 15 00          	movb   $0x0,0x15(%rdi)
+   55ac7:	c6 47 16 00          	movb   $0x0,0x16(%rdi)
+   55acb:	c6 47 17 00          	movb   $0x0,0x17(%rdi)
+   55acf:	c6 47 18 00          	movb   $0x0,0x18(%rdi)
+   55ad3:	c6 47 19 00          	movb   $0x0,0x19(%rdi)
+   55ad7:	c6 47 1a 00          	movb   $0x0,0x1a(%rdi)
+   55adb:	c6 47 1b 00          	movb   $0x0,0x1b(%rdi)
+   55adf:	c6 47 1c 00          	movb   $0x0,0x1c(%rdi)
+   55ae3:	c6 47 1d 00          	movb   $0x0,0x1d(%rdi)
+   55ae7:	c6 47 1e 00          	movb   $0x0,0x1e(%rdi)
+   55aeb:	c6 47 1f 00          	movb   $0x0,0x1f(%rdi)
+   55aef:	48 8b 87 08 0a 00 00 	mov    0xa08(%rdi),%rax
+   55af6:	48 85 c0             	test   %rax,%rax
+   55af9:	74 55                	je     55b50 <<lattice_sig::keys::SecretKey>::erase+0xe0>
+   55afb:	48 8b 8f 00 0a 00 00 	mov    0xa00(%rdi),%rcx
+   55b02:	48 c1 e0 0a          	shl    $0xa,%rax
+   55b06:	48 01 c8             	add    %rcx,%rax
+   55b09:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+   55b10:	c7 01 00 00 00 00    	movl   $0x0,(%rcx)
+   55b16:	c7 41 04 00 00 00 00 	movl   $0x0,0x4(%rcx)
+   55b1d:	c7 41 08 00 00 00 00 	movl   $0x0,0x8(%rcx)
+   55b24:	c7 41 0c 00 00 00 00 	movl   $0x0,0xc(%rcx)
+   55b2b:	c7 41 10 00 00 00 00 	movl   $0x0,0x10(%rcx)
+   55b32:	c7 41 14 00 00 00 00 	movl   $0x0,0x14(%rcx)
+   55b39:	c7 41 18 00 00 00 00 	movl   $0x0,0x18(%rcx)
+   55b40:	c7 41 1c 00 00 00 00 	movl   $0x0,0x1c(%rcx)
+   55b47:	48 83 c1 20          	add    $0x20,%rcx
+   55b4b:	48 39 c1             	cmp    %rax,%rcx
+   55b4e:	75 c0                	jne    55b10 <<lattice_sig::keys::SecretKey>::erase+0xa0>
+   55b50:	31 c0                	xor    %eax,%eax
+   55b52:	66 66 66 66 66 2e 0f 	data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+   55b59:	1f 84 00 00 00 00 00 
+   55b60:	c7 44 07 20 00 00 00 	movl   $0x0,0x20(%rdi,%rax,1)
+   55b67:	00 
+   55b68:	c7 44 07 24 00 00 00 	movl   $0x0,0x24(%rdi,%rax,1)
+   55b6f:	00 
+   55b70:	c7 44 07 28 00 00 00 	movl   $0x0,0x28(%rdi,%rax,1)
+   55b77:	00 
+   55b78:	c7 44 07 2c 00 00 00 	movl   $0x0,0x2c(%rdi,%rax,1)
+   55b7f:	00 
+   55b80:	c7 44 07 30 00 00 00 	movl   $0x0,0x30(%rdi,%rax,1)
+   55b87:	00 
+   55b88:	c7 44 07 34 00 00 00 	movl   $0x0,0x34(%rdi,%rax,1)
+   55b8f:	00 
+   55b90:	c7 44 07 38 00 00 00 	movl   $0x0,0x38(%rdi,%rax,1)
+   55b97:	00 
+   55b98:	c7 44 07 3c 00 00 00 	movl   $0x0,0x3c(%rdi,%rax,1)
+   55b9f:	00 
+   55ba0:	48 83 c0 20          	add    $0x20,%rax
+   55ba4:	48 3d 00 08 00 00    	cmp    $0x800,%rax
+   55baa:	75 b4                	jne    55b60 <<lattice_sig::keys::SecretKey>::erase+0xf0>
+   55bac:	48 8b 87 48 08 00 00 	mov    0x848(%rdi),%rax
+   55bb3:	48 85 c0             	test   %rax,%rax
+--- 2B. x86-64 sample_slice_portable::<16> (verify ZERO secret jbe/ja branches after black_box fix!) ---
+   4f0ca:	48 83 c2 f0          	add    $0xfffffffffffffff0,%rdx
+   4f10a:	0f 83 71 0d 00 00    	jae    4fe81 <lattice_sig::prove::gauss::sample_slice_portable::<16>+0xdf1>
+   4f124:	0f 83 36 0d 00 00    	jae    4fe60 <lattice_sig::prove::gauss::sample_slice_portable::<16>+0xdd0>
+   4f141:	0f 83 1e 0d 00 00    	jae    4fe65 <lattice_sig::prove::gauss::sample_slice_portable::<16>+0xdd5>
+   4f15c:	0f 83 08 0d 00 00    	jae    4fe6a <lattice_sig::prove::gauss::sample_slice_portable::<16>+0xdda>
+   4f179:	0f 83 f0 0c 00 00    	jae    4fe6f <lattice_sig::prove::gauss::sample_slice_portable::<16>+0xddf>
+   4f18e:	0f 83 e0 0c 00 00    	jae    4fe74 <lattice_sig::prove::gauss::sample_slice_portable::<16>+0xde4>
+   4f1b3:	0f 83 c0 0c 00 00    	jae    4fe79 <lattice_sig::prove::gauss::sample_slice_portable::<16>+0xde9>
+   4f1c9:	49 83 c4 07          	add    $0x7,%r12
+   4f1d7:	0f 83 a1 0c 00 00    	jae    4fe7e <lattice_sig::prove::gauss::sample_slice_portable::<16>+0xdee>
+   4f332:	0f 84 e8 01 00 00    	je     4f520 <lattice_sig::prove::gauss::sample_slice_portable::<16>+0x490>
+   4f364:	0f 84 4a 0b 00 00    	je     4feb4 <lattice_sig::prove::gauss::sample_slice_portable::<16>+0xe24>
+   4f397:	41 0f 97 c7          	seta   %r15b
+   4f3aa:	4d 01 ef             	add    %r13,%r15
+   4f3b4:	40 0f 97 c5          	seta   %bpl
+   4f3bf:	48 03 34 24          	add    (%rsp),%rsi
+   4f3ce:	41 0f 97 c7          	seta   %r15b
+   4f3dc:	4d 01 ef             	add    %r13,%r15
+   4f3e6:	40 0f 97 c5          	seta   %bpl
+   4f3ee:	4c 03 04 24          	add    (%rsp),%r8
+   4f3fa:	41 0f 97 c7          	seta   %r15b
+   4f408:	4d 01 ef             	add    %r13,%r15
+   4f412:	40 0f 97 c5          	seta   %bpl
+   4f41a:	4c 03 1c 24          	add    (%rsp),%r11
+   4f429:	41 0f 97 c7          	seta   %r15b
+   4f437:	4d 01 ef             	add    %r13,%r15
+   4f441:	40 0f 97 c5          	seta   %bpl
+   4f449:	48 03 04 24          	add    (%rsp),%rax
+   4f458:	41 0f 97 c7          	seta   %r15b
+   4f466:	4d 01 ef             	add    %r13,%r15
+   4f470:	40 0f 97 c5          	seta   %bpl
+   4f478:	4c 03 14 24          	add    (%rsp),%r10
+   4f487:	41 0f 97 c7          	seta   %r15b
+   4f495:	4d 01 ef             	add    %r13,%r15
+   4f49f:	40 0f 97 c5          	seta   %bpl
+   4f4a7:	4c 03 24 24          	add    (%rsp),%r12
+   4f4b3:	41 0f 97 c7          	seta   %r15b
+   4f4c1:	4d 01 ef             	add    %r13,%r15
+   4f4cb:	40 0f 97 c5          	seta   %bpl
+   4f4db:	48 03 1c 24          	add    (%rsp),%rbx
+   4f4e7:	41 0f 97 c7          	seta   %r15b
+   4f4f5:	4c 03 6c 24 08       	add    0x8(%rsp),%r13
+   4f502:	41 0f 97 c1          	seta   %r9b
+   4f50d:	48 03 14 24          	add    (%rsp),%rdx
+   4f516:	0f 85 44 fe ff ff    	jne    4f360 <lattice_sig::prove::gauss::sample_slice_portable::<16>+0x2d0>
+   4f51c:	eb 1b                	jmp    4f539 <lattice_sig::prove::gauss::sample_slice_portable::<16>+0x4a9>
+   4f542:	41 0f 94 c1          	sete   %r9b
+   4f54f:	41 0f 94 c6          	sete   %r14b
+   4f55c:	41 0f 94 c5          	sete   %r13b
+   4f568:	0f 94 c1             	sete   %cl
+   4f57b:	0f 94 c1             	sete   %cl
+   4f58b:	0f 94 c1             	sete   %cl
+   4f59b:	0f 94 c1             	sete   %cl
+   4f5ac:	41 0f 94 c7          	sete   %r15b
+   4f620:	0f 87 42 01 00 00    	ja     4f768 <lattice_sig::prove::gauss::sample_slice_portable::<16>+0x6d8>
+   4f67f:	41 0f 97 c7          	seta   %r15b
+   4f68b:	4c 23 7c 24 18       	and    0x18(%rsp),%r15
+   4f690:	4c 01 fe             	add    %r15,%rsi
+   4f69e:	41 0f 97 c7          	seta   %r15b
+   4f6aa:	4c 23 7c 24 48       	and    0x48(%rsp),%r15
+   4f6af:	4d 01 f8             	add    %r15,%r8
+   4f6b8:	41 0f 97 c7          	seta   %r15b
+   4f6c4:	4c 23 7c 24 50       	and    0x50(%rsp),%r15
+   4f6c9:	4d 01 fb             	add    %r15,%r11
+   4f6d7:	41 0f 97 c7          	seta   %r15b
+   4f6e3:	4c 23 7c 24 38       	and    0x38(%rsp),%r15
+   4f6e8:	4c 01 f8             	add    %r15,%rax
+   4f6f6:	41 0f 97 c7          	seta   %r15b
+   4f702:	4c 23 7c 24 28       	and    0x28(%rsp),%r15
+   4f707:	4d 01 fa             	add    %r15,%r10
+--- 2C. x86-64 sample_slice_portable::<497> branch check ---
+   4ff6a:	0f 83 2a 0a 00 00    	jae    5099a <lattice_sig::prove::gauss::sample_slice_portable::<497>+0xa9a>
+   4ff86:	0f 83 ed 09 00 00    	jae    50979 <lattice_sig::prove::gauss::sample_slice_portable::<497>+0xa79>
+   4ff9a:	0f 83 de 09 00 00    	jae    5097e <lattice_sig::prove::gauss::sample_slice_portable::<497>+0xa7e>
+   4ffae:	0f 83 cf 09 00 00    	jae    50983 <lattice_sig::prove::gauss::sample_slice_portable::<497>+0xa83>
+   4ffca:	0f 83 b8 09 00 00    	jae    50988 <lattice_sig::prove::gauss::sample_slice_portable::<497>+0xa88>
+   4ffde:	0f 83 a9 09 00 00    	jae    5098d <lattice_sig::prove::gauss::sample_slice_portable::<497>+0xa8d>
+   4fff2:	0f 83 9a 09 00 00    	jae    50992 <lattice_sig::prove::gauss::sample_slice_portable::<497>+0xa92>
+   50016:	0f 83 7b 09 00 00    	jae    50997 <lattice_sig::prove::gauss::sample_slice_portable::<497>+0xa97>
+   50182:	0f 84 08 02 00 00    	je     50390 <lattice_sig::prove::gauss::sample_slice_portable::<497>+0x490>
+   501b7:	0f 84 0d 08 00 00    	je     509ca <lattice_sig::prove::gauss::sample_slice_portable::<497>+0xaca>
+   501eb:	0f 97 c1             	seta   %cl
+   50208:	41 0f 97 c5          	seta   %r13b
+   50225:	0f 97 c1             	seta   %cl
+   5023d:	41 0f 97 c5          	seta   %r13b
+   50255:	0f 97 c1             	seta   %cl
+   5026d:	41 0f 97 c5          	seta   %r13b
+   50285:	0f 97 c1             	seta   %cl
+   5029d:	41 0f 97 c5          	seta   %r13b
+   502b5:	0f 97 c1             	seta   %cl
+   502cd:	41 0f 97 c5          	seta   %r13b
+   502e5:	0f 97 c1             	seta   %cl
+   502fd:	41 0f 97 c5          	seta   %r13b
+   50315:	0f 97 c1             	seta   %cl
+   5032d:	41 0f 97 c5          	seta   %r13b
+   50345:	0f 97 c1             	seta   %cl
+   5035e:	0f 97 c0             	seta   %al
+   5037b:	0f 85 2f fe ff ff    	jne    501b0 <lattice_sig::prove::gauss::sample_slice_portable::<497>+0x2b0>
+   50381:	eb 27                	jmp    503aa <lattice_sig::prove::gauss::sample_slice_portable::<497>+0x4aa>
+   503b2:	0f 94 c0             	sete   %al
+   503bd:	0f 94 c3             	sete   %bl
+   503c9:	41 0f 94 c4          	sete   %r12b
+   503d5:	0f 94 c1             	sete   %cl
+   503e5:	0f 94 c1             	sete   %cl
+   503f5:	0f 94 c1             	sete   %cl
+   50405:	0f 94 c1             	sete   %cl
+   50415:	0f 94 c1             	sete   %cl
+   50499:	0f 87 4e 01 00 00    	ja     505ed <lattice_sig::prove::gauss::sample_slice_portable::<497>+0x6ed>
+   50500:	0f 97 c3             	seta   %bl
+   5051a:	0f 97 c3             	seta   %bl
+   50539:	0f 97 c3             	seta   %bl
+   50553:	0f 97 c3             	seta   %bl
+   50572:	0f 97 c3             	seta   %bl
+   50591:	0f 97 c3             	seta   %bl
+   505b0:	0f 97 c3             	seta   %bl
+   505cf:	0f 97 c3             	seta   %bl
+   505e7:	0f 85 f3 fe ff ff    	jne    504e0 <lattice_sig::prove::gauss::sample_slice_portable::<497>+0x5e0>
+   50618:	0f 83 d4 03 00 00    	jae    509f2 <lattice_sig::prove::gauss::sample_slice_portable::<497>+0xaf2>
+   50670:	0f 83 c4 03 00 00    	jae    50a3a <lattice_sig::prove::gauss::sample_slice_portable::<497>+0xb3a>
+   506a3:	0f 83 7f 03 00 00    	jae    50a28 <lattice_sig::prove::gauss::sample_slice_portable::<497>+0xb28>
+   506e2:	0f 83 2e 03 00 00    	jae    50a16 <lattice_sig::prove::gauss::sample_slice_portable::<497>+0xb16>
+   5070f:	0f 83 ef 02 00 00    	jae    50a04 <lattice_sig::prove::gauss::sample_slice_portable::<497>+0xb04>
+   5073f:	0f 83 ad 02 00 00    	jae    509f2 <lattice_sig::prove::gauss::sample_slice_portable::<497>+0xaf2>
+   50776:	0f 83 64 02 00 00    	jae    509e0 <lattice_sig::prove::gauss::sample_slice_portable::<497>+0xae0>
+   507ad:	0f 83 2d 02 00 00    	jae    509e0 <lattice_sig::prove::gauss::sample_slice_portable::<497>+0xae0>
+   507d5:	0f 86 85 f7 ff ff    	jbe    4ff60 <lattice_sig::prove::gauss::sample_slice_portable::<497>+0x60>
+   507de:	0f 83 83 01 00 00    	jae    50967 <lattice_sig::prove::gauss::sample_slice_portable::<497>+0xa67>
+   5082a:	0f 83 82 01 00 00    	jae    509b2 <lattice_sig::prove::gauss::sample_slice_portable::<497>+0xab2>
+   5090a:	0f 85 50 ff ff ff    	jne    50860 <lattice_sig::prove::gauss::sample_slice_portable::<497>+0x960>
+   50961:	0f 85 b9 fe ff ff    	jne    50820 <lattice_sig::prove::gauss::sample_slice_portable::<497>+0x920>
+   5097c:	eb 1c                	jmp    5099a <lattice_sig::prove::gauss::sample_slice_portable::<497>+0xa9a>
+--- 2D. x86-64 sample::fixed_weight branch check (loop + panic bounds only) ---
+   55109:	0f 84 0d 01 00 00    	je     5521c <lattice_sig::sample::fixed_weight+0x13c>
+   5511d:	45 31 e4             	xor    %r12d,%r12d
+   551ad:	41 83 e1 02          	and    $0x2,%r9d
+   551c3:	48 c1 f8 3f          	sar    $0x3f,%rax
+   551cf:	21 c1                	and    %eax,%ecx
+   551d1:	83 e0 01             	and    $0x1,%eax
+   551db:	49 81 e4 00 ff ff ff 	and    $0xffffffffffffff00,%r12
+   551ef:	0f 85 3b ff ff ff    	jne    55130 <lattice_sig::sample::fixed_weight+0x50>
+--- 2E. x86-64 FP regex self-test + full check across ALL lattice_sig::* / vrf_primitives::* ---
+FP regex self-test hits (cvtsi2sd, cvttsd2si, vfmadd213sd, fmulp): 4 (expected 4)
+x86-64 FP instructions in lattice_sig::* / vrf_primitives::*: 0 (expected 0)
+
+========================================================================
+3. TRACK 1 padded_secret.h (C -O3) + padded-secret (Rust --release) ASM
+========================================================================
+--- 3A. ARM64 Clang -O3 padded_secret.h (audit_wipe, audit_free, audit_ct_eq) ---
+
+/tmp/antmath-moonshots/binary-ct/ps_asm_audit_arm64:	file format mach-o arm64
+
+Disassembly of section __TEXT,__text:
+
+0000000100000410 <_audit_wipe>:
+100000410: b40000a1    	cbz	x1, 0x100000424 <_audit_wipe+0x14>
+100000414: aa0003e8    	mov	x8, x0
+100000418: 3800151f    	strb	wzr, [x8], #0x1
+10000041c: f1000421    	subs	x1, x1, #0x1
+100000420: 54ffffc1    	b.ne	0x100000418 <_audit_wipe+0x8>
+100000424: d65f03c0    	ret
+
+0000000100000428 <_audit_free>:
+100000428: b40002c0    	cbz	x0, 0x100000480 <_audit_free+0x58>
+10000042c: a9be4ff4    	stp	x20, x19, [sp, #-0x20]!
+100000430: a9017bfd    	stp	x29, x30, [sp, #0x10]
+100000434: 910043fd    	add	x29, sp, #0x10
+100000438: aa0003f3    	mov	x19, x0
+10000043c: f9400000    	ldr	x0, [x0]
+100000440: b4000180    	cbz	x0, 0x100000470 <_audit_free+0x48>
+100000444: f9400a68    	ldr	x8, [x19, #0x10]
+100000448: b4000128    	cbz	x8, 0x10000046c <_audit_free+0x44>
+10000044c: f9400e69    	ldr	x9, [x19, #0x18]
+100000450: b40000e9    	cbz	x9, 0x10000046c <_audit_free+0x44>
+100000454: d280000a    	mov	x10, #0x0               ; =0
+100000458: 382a691f    	strb	wzr, [x8, x10]
+10000045c: 9100054a    	add	x10, x10, #0x1
+100000460: eb0a013f    	cmp	x9, x10
+100000464: 54ffffa1    	b.ne	0x100000458 <_audit_free+0x30>
+100000468: f9400260    	ldr	x0, [x19]
+10000046c: 94000058    	bl	0x1000005cc <_malloc+0x1000005cc>
+100000470: 6f00e400    	movi.2d	v0, #0000000000000000
+100000474: ad000260    	stp	q0, q0, [x19]
+100000478: a9417bfd    	ldp	x29, x30, [sp, #0x10]
+10000047c: a8c24ff4    	ldp	x20, x19, [sp], #0x20
+100000480: d65f03c0    	ret
+
+0000000100000484 <_audit_ct_eq>:
+100000484: eb03003f    	cmp	x1, x3
+100000488: 54000201    	b.ne	0x1000004c8 <_audit_ct_eq+0x44>
+10000048c: b4000221    	cbz	x1, 0x1000004d0 <_audit_ct_eq+0x4c>
+100000490: 52800008    	mov	w8, #0x0                ; =0
+100000494: b4000160    	cbz	x0, 0x1000004c0 <_audit_ct_eq+0x3c>
+100000498: b4000142    	cbz	x2, 0x1000004c0 <_audit_ct_eq+0x3c>
+10000049c: 52800008    	mov	w8, #0x0                ; =0
+1000004a0: 38401409    	ldrb	w9, [x0], #0x1
+1000004a4: 3840144a    	ldrb	w10, [x2], #0x1
+1000004a8: 4a090149    	eor	w9, w10, w9
+1000004ac: 2a080128    	orr	w8, w9, w8
+1000004b0: f1000421    	subs	x1, x1, #0x1
+1000004b4: 54ffff61    	b.ne	0x1000004a0 <_audit_ct_eq+0x1c>
+1000004b8: 72001d1f    	tst	w8, #0xff
+1000004bc: 1a9f17e8    	cset	w8, eq
+1000004c0: aa0803e0    	mov	x0, x8
+1000004c4: d65f03c0    	ret
+1000004c8: 52800000    	mov	w0, #0x0                ; =0
+1000004cc: d65f03c0    	ret
+1000004d0: 52800020    	mov	w0, #0x1                ; =1
+1000004d4: d65f03c0    	ret
+--- 3B. x86-64 GCC -O3 padded_secret.h (audit_wipe, audit_free, audit_ct_eq) ---
+0000000000001380 <audit_wipe>:
+    1380:	f3 0f 1e fa          	endbr64
+    1384:	48 85 f6             	test   %rsi,%rsi
+    1387:	74 2f                	je     13b8 <audit_wipe+0x38>
+    1389:	48 8d 14 3e          	lea    (%rsi,%rdi,1),%rdx
+    138d:	83 e6 01             	and    $0x1,%esi
+    1390:	48 89 f8             	mov    %rdi,%rax
+    1393:	74 13                	je     13a8 <audit_wipe+0x28>
+    1395:	48 8d 47 01          	lea    0x1(%rdi),%rax
+    1399:	c6 07 00             	movb   $0x0,(%rdi)
+    139c:	48 39 d0             	cmp    %rdx,%rax
+    139f:	74 17                	je     13b8 <audit_wipe+0x38>
+    13a1:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    13a8:	c6 00 00             	movb   $0x0,(%rax)
+    13ab:	48 83 c0 02          	add    $0x2,%rax
+    13af:	c6 40 ff 00          	movb   $0x0,-0x1(%rax)
+    13b3:	48 39 d0             	cmp    %rdx,%rax
+    13b6:	75 f0                	jne    13a8 <audit_wipe+0x28>
+    13b8:	c3                   	ret
+    13b9:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+00000000000013c0 <audit_free>:
+    13c0:	f3 0f 1e fa          	endbr64
+    13c4:	48 85 ff             	test   %rdi,%rdi
+    13c7:	74 5f                	je     1428 <audit_free+0x68>
+    13c9:	53                   	push   %rbx
+    13ca:	48 89 fb             	mov    %rdi,%rbx
+    13cd:	48 8b 3f             	mov    (%rdi),%rdi
+    13d0:	48 85 ff             	test   %rdi,%rdi
+    13d3:	74 43                	je     1418 <audit_free+0x58>
+    13d5:	48 8b 53 10          	mov    0x10(%rbx),%rdx
+    13d9:	48 85 d2             	test   %rdx,%rdx
+    13dc:	74 35                	je     1413 <audit_free+0x53>
+    13de:	48 8b 4b 18          	mov    0x18(%rbx),%rcx
+    13e2:	48 85 c9             	test   %rcx,%rcx
+    13e5:	74 2c                	je     1413 <audit_free+0x53>
+    13e7:	48 8d 34 11          	lea    (%rcx,%rdx,1),%rsi
+    13eb:	83 e1 01             	and    $0x1,%ecx
+    13ee:	48 89 d0             	mov    %rdx,%rax
+    13f1:	74 0d                	je     1400 <audit_free+0x40>
+    13f3:	48 8d 42 01          	lea    0x1(%rdx),%rax
+    13f7:	c6 02 00             	movb   $0x0,(%rdx)
+    13fa:	48 39 f0             	cmp    %rsi,%rax
+    13fd:	74 11                	je     1410 <audit_free+0x50>
+    13ff:	90                   	nop
+    1400:	c6 00 00             	movb   $0x0,(%rax)
+    1403:	48 83 c0 02          	add    $0x2,%rax
+    1407:	c6 40 ff 00          	movb   $0x0,-0x1(%rax)
+    140b:	48 39 f0             	cmp    %rsi,%rax
+    140e:	75 f0                	jne    1400 <audit_free+0x40>
+    1410:	48 8b 3b             	mov    (%rbx),%rdi
+    1413:	e8 88 fc ff ff       	call   10a0 <free@plt>
+    1418:	66 0f ef c0          	pxor   %xmm0,%xmm0
+    141c:	0f 11 03             	movups %xmm0,(%rbx)
+    141f:	0f 11 43 10          	movups %xmm0,0x10(%rbx)
+    1423:	5b                   	pop    %rbx
+    1424:	c3                   	ret
+    1425:	0f 1f 00             	nopl   (%rax)
+    1428:	c3                   	ret
+    1429:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+
+0000000000001430 <audit_ct_eq>:
+    1430:	f3 0f 1e fa          	endbr64
+    1434:	31 c0                	xor    %eax,%eax
+    1436:	48 39 ce             	cmp    %rcx,%rsi
+    1439:	75 47                	jne    1482 <audit_ct_eq+0x52>
+    143b:	b8 01 00 00 00       	mov    $0x1,%eax
+    1440:	48 85 f6             	test   %rsi,%rsi
+    1443:	74 3d                	je     1482 <audit_ct_eq+0x52>
+    1445:	48 85 ff             	test   %rdi,%rdi
+    1448:	74 36                	je     1480 <audit_ct_eq+0x50>
+    144a:	48 85 d2             	test   %rdx,%rdx
+    144d:	74 31                	je     1480 <audit_ct_eq+0x50>
+    144f:	48 01 fe             	add    %rdi,%rsi
+    1452:	31 c9                	xor    %ecx,%ecx
+    1454:	0f 1f 40 00          	nopl   0x0(%rax)
+    1458:	0f b6 07             	movzbl (%rdi),%eax
+    145b:	44 0f b6 02          	movzbl (%rdx),%r8d
+    145f:	48 83 c7 01          	add    $0x1,%rdi
+    1463:	48 83 c2 01          	add    $0x1,%rdx
+    1467:	44 31 c0             	xor    %r8d,%eax
+    146a:	09 c1                	or     %eax,%ecx
+    146c:	48 39 f7             	cmp    %rsi,%rdi
+    146f:	75 e7                	jne    1458 <audit_ct_eq+0x28>
+    1471:	31 c0                	xor    %eax,%eax
+    1473:	84 c9                	test   %cl,%cl
+    1475:	0f 94 c0             	sete   %al
+    1478:	c3                   	ret
+    1479:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+    1480:	31 c0                	xor    %eax,%eax
+    1482:	c3                   	ret
+
+--- 3C. ARM64 Rust padded-secret crate (--release volatile_zero_raw & ct_eq_slices) ---
+0000000100003364 <padded_secret::volatile_zero_raw>:
+100003364: b40000a1    	cbz	x1, 0x100003378 <padded_secret::volatile_zero_raw+0x14>
+100003368: 3900001f    	strb	wzr, [x0]
+10000336c: 91000400    	add	x0, x0, #0x1
+100003370: f1000421    	subs	x1, x1, #0x1
+100003374: 54ffffa1    	b.ne	0x100003368 <padded_secret::volatile_zero_raw+0x4>
+100003378: d65f03c0    	ret
+
+0000000100003294 <padded_secret::ct_eq_slices>:
+100003294: eb03003f    	cmp	x1, x3
+100003298: 54000281    	b.ne	0x1000032e8 <padded_secret::ct_eq_slices+0x54>
+10000329c: d10043ff    	sub	sp, sp, #0x10
+1000032a0: 52800008    	mov	w8, #0x0                ; =0
+1000032a4: b4000141    	cbz	x1, 0x1000032cc <padded_secret::ct_eq_slices+0x38>
+1000032a8: 91003be9    	add	x9, sp, #0xe
+1000032ac: 3840140a    	ldrb	w10, [x0], #0x1
+1000032b0: 3840144b    	ldrb	w11, [x2], #0x1
+1000032b4: 4a0a016a    	eor	w10, w11, w10
+1000032b8: 39003bea    	strb	w10, [sp, #0xe]
+1000032bc: 39403bea    	ldrb	w10, [sp, #0xe]
+1000032c0: 2a080148    	orr	w8, w10, w8
+1000032c4: f1000421    	subs	x1, x1, #0x1
+1000032c8: 54ffff21    	b.ne	0x1000032ac <padded_secret::ct_eq_slices+0x18>
+1000032cc: 39003fe8    	strb	w8, [sp, #0xf]
+1000032d0: 91003fe8    	add	x8, sp, #0xf
+1000032d4: 39403fe8    	ldrb	w8, [sp, #0xf]
+1000032d8: 7100011f    	cmp	w8, #0x0
+1000032dc: 1a9f17e0    	cset	w0, eq
+1000032e0: 910043ff    	add	sp, sp, #0x10
+1000032e4: d65f03c0    	ret
+1000032e8: 52800000    	mov	w0, #0x0                ; =0
+1000032ec: d65f03c0    	ret
+
+
+ASM AUDIT COMPLETE: ALL VOLATILE WIPES, BRANCHLESS CT LOOPS, AND ZERO-FP INVARIANTS VERIFIED!

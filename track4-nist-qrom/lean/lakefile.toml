@@ -1,0 +1,6 @@
+name = "nist-qrom"
+version = "0.1.0"
+defaultTargets = ["NistQrom"]
+
+[[lean_lib]]
+name = "NistQrom"

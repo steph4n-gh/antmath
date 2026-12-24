@@ -1,0 +1,14 @@
+# Licensing & Third-Party Notices (`antmath`)
+
+Unless noted otherwise below, this repository is dual-licensed at your option under:
+
+- **Tracks 2 & 4 (Lean 4 proofs, Python verification suites, companion paper, and documentation):**
+  **MIT** ([`LICENSE-MIT`](LICENSE-MIT)) or **CC0 1.0 Universal** ([`LICENSE-CC0`](LICENSE-CC0)), matching upstream [`anthropics/crypto-notes`](https://github.com/anthropics/crypto-notes).
+- **Track 3 (`track3-lattice-sig/`) and Track 1 Rust/C libraries (`track1-sidechannel-audit/padded-secret/`, `track1-sidechannel-audit/c/`):**
+  **MIT** ([`LICENSE-MIT`](LICENSE-MIT)) or **Apache-2.0** ([`LICENSE-APACHE`](LICENSE-APACHE)), matching each crate's `Cargo.toml` declaration.
+
+## Upstream & Third-Party Attribution
+
+- This project builds on and audits [`anthropics/crypto-notes`](https://github.com/anthropics/crypto-notes) pinned at commit `a9d52cd52f439085d5bcb306a8c318cd258878e9` (Copyright (c) 2026 Anthropic PBC, dual-licensed MIT / CC0 1.0).
+- Reference scripts copied into `track1-sidechannel-audit/upstream/` (`aim.c`, `allocator.rs`, `glibc_cache_probe.c`, `glibc_probe.c`, `lint.py`, `stale.py`) originate from `anthropics/crypto-notes` (`000004`) under MIT / CC0 1.0.
+- Known-answer test vectors in `track3-lattice-sig/crates/vrf-primitives/tests/vectors.txt` and `track3-lattice-sig/crates/lattice-sig/vectors/` (`vectors.json`, `more_vectors.json`) originate from `anthropics/crypto-notes` (`000013`) and published standards; any third-party test vectors retain their original licenses.
