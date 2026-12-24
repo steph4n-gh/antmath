@@ -1,0 +1,46 @@
+name: Tier 1 Full Upstream Replay (198 theorems)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "track2-qrom-bridge/upstream-lean-bridge/**"
+      - ".github/workflows/tier1-full-replay.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tier1-full-replay:
+    name: Full 198-Theorem Tier 1 Replay (incl. EitherKEM + ShannonKEM)
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Checkout pinned upstream anthropics/crypto-notes & fetch Mathlib cache
+        run: |
+          git clone https://github.com/anthropics/crypto-notes.git "$RUNNER_TEMP/crypto-notes"
+          git -C "$RUNNER_TEMP/crypto-notes" checkout a9d52cd52f439085d5bcb306a8c318cd258878e9
+          (cd "$RUNNER_TEMP/crypto-notes/notes/000017-index-of-encryption-and-complexity-notes" && lake exe cache get)
+
+      - name: Pre-build memory-heavy upstream ShannonKEM Level 5 certificates with -j 2
+        run: |
+          cd "$RUNNER_TEMP/crypto-notes/notes/000017-index-of-encryption-and-complexity-notes"
+          lake build -j 2 ShannonKEM.MainTheorems.Level5
+
+      - name: Replay all 198 Tier 1 C-Hilbert theorems & verify upstream cleanliness
+        run: |
+          track2-qrom-bridge/upstream-lean-bridge/verify.sh "$RUNNER_TEMP/crypto-notes/notes/000017-index-of-encryption-and-complexity-notes"
+          test -z "$(git -C "$RUNNER_TEMP/crypto-notes" diff --stat)"
+          test -z "$(git -C "$RUNNER_TEMP/crypto-notes" diff --cached --stat)"

@@ -6,12 +6,6 @@ on:
     tags: ["v*"]
   pull_request:
   workflow_dispatch:
-    inputs:
-      run_tier1_lean:
-        description: "Also replay all 198 Tier 1 upstream Lean v4.34.1 theorems (requires Mathlib cache)"
-        required: false
-        default: true
-        type: boolean
 
 permissions:
   contents: read
@@ -52,6 +46,91 @@ jobs:
           lake build
           lake env lean NistQrom/Audit.lean > /tmp/track4_audit.txt
           diff -u ../results/lean_audit.txt /tmp/track4_audit.txt
+
+  tier1-upstream-lean-fast:
+    name: Tier 1 Upstream Lean 4.34.1 Fast Replay (110 theorems)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Checkout pinned upstream anthropics/crypto-notes & fetch Mathlib cache
+        run: |
+          git clone https://github.com/anthropics/crypto-notes.git "$RUNNER_TEMP/crypto-notes"
+          git -C "$RUNNER_TEMP/crypto-notes" checkout a9d52cd52f439085d5bcb306a8c318cd258878e9
+          (cd "$RUNNER_TEMP/crypto-notes/notes/000017-index-of-encryption-and-complexity-notes" && lake exe cache get)
+
+      - name: Replay 4 zero-ShannonKEM Tier 1 C-Hilbert bridges (110 theorems) & verify upstream cleanliness
+        run: |
+          set -euo pipefail
+          BRIDGE_DIR="$PWD/track2-qrom-bridge/upstream-lean-bridge"
+          UPSTREAM_DIR="$RUNNER_TEMP/crypto-notes/notes/000017-index-of-encryption-and-complexity-notes"
+          MODS=(QuantumSpongeCat1 SharpInterleavedComb AdaptiveOrthogonalPR FaestQuantumBindingHilbert)
+
+          mkdir -p "$UPSTREAM_DIR/lean/bridges/Bridges"
+          for m in "${MODS[@]}"; do
+            cp "$BRIDGE_DIR/Bridges/$m.lean" "$UPSTREAM_DIR/lean/bridges/Bridges/$m.lean"
+          done
+
+          cd "$UPSTREAM_DIR"
+          lake build \
+            Bridges.QuantumSpongeCat1 \
+            Bridges.SharpInterleavedComb \
+            Bridges.AdaptiveOrthogonalPR \
+            Bridges.FaestQuantumBindingHilbert
+
+          for m in "${MODS[@]}"; do
+            OUT="$(lake env lean --tstack=65536 "lean/bridges/Bridges/$m.lean" 2>&1)"
+            if [[ -n "$OUT" ]]; then
+              echo "FAIL: Non-empty compiler output for Bridges/$m.lean:" >&2
+              printf '%s\n' "$OUT" >&2
+              exit 1
+            fi
+            echo "  Bridges/$m.lean: 0 errors, 0 warnings"
+          done
+
+          python3 - "$BRIDGE_DIR/Bridges/Audit.lean" "$BRIDGE_DIR/audit_output.txt" /tmp/FastAudit.lean /tmp/expected_fast_audit.txt <<'PY'
+          import sys
+          audit_src, audit_out, fast_lean, expected_out = sys.argv[1:5]
+          mods = ("QuantumSpongeCat1", "SharpInterleavedComb", "AdaptiveOrthogonalPR", "FaestQuantumBindingHilbert")
+          prefixes = tuple(f"Bridges.{m}." for m in mods)
+          with open(fast_lean, "w", encoding="utf-8") as f:
+              for m in mods:
+                  f.write(f"import Bridges.{m}\n")
+              for line in open(audit_src, encoding="utf-8"):
+                  if line.startswith("#print axioms ") and any(p in line for p in prefixes):
+                      f.write(line)
+          # Extract matching entries from canonical audit_output.txt (preserving wrapped lines)
+          entries = []
+          for line in open(audit_out, encoding="utf-8"):
+              if not line.strip():
+                  continue
+              if line.startswith("'"):
+                  entries.append([line])
+              elif entries:
+                  entries[-1].append(line)
+          kept = [e for e in entries if any(e[0].startswith(f"'{p}") for p in prefixes)]
+          assert len(kept) == 110, f"Expected 110 audited theorems, found {len(kept)}"
+          with open(expected_out, "w", encoding="utf-8") as f:
+              for e in kept:
+                  f.writelines(e)
+          PY
+
+          lake env lean --tstack=65536 /tmp/FastAudit.lean > /tmp/actual_fast_audit.txt 2>&1
+          if grep -qE "sorryAx|ofReduceBool|trustCompiler|warning:|error:" /tmp/actual_fast_audit.txt; then
+            echo "FAIL: Forbidden axiom, warning, or error in fast Tier 1 audit!" >&2
+            cat /tmp/actual_fast_audit.txt >&2
+            exit 1
+          fi
+          diff -u /tmp/expected_fast_audit.txt /tmp/actual_fast_audit.txt
+          test -z "$(git -C "$RUNNER_TEMP/crypto-notes" diff --stat)"
+          test -z "$(git -C "$RUNNER_TEMP/crypto-notes" diff --cached --stat)"
+          echo "PASS: 110/110 fast Tier 1 C-Hilbert theorems replayed with 0 warnings and exact audit parity."
 
   rust-and-wasm:
     name: Rust (Tracks 1 & 3) + WASM Portable & SIMD128
@@ -169,28 +248,3 @@ jobs:
         env:
           CRYPTO_NOTES_DIR: ${{ runner.temp }}/crypto-notes
         run: python3 track4-nist-qrom/python/nist_r3_qrom_verify.py
-
-  tier1-upstream-lean:
-    name: Tier 1 Upstream Lean 4.34.1 Bridge (198 theorems)
-    runs-on: ubuntu-latest
-    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.run_tier1_lean)
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Install elan
-        run: |
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-
-      - name: Checkout pinned upstream anthropics/crypto-notes & fetch Mathlib cache
-        run: |
-          git clone https://github.com/anthropics/crypto-notes.git "$RUNNER_TEMP/crypto-notes"
-          git -C "$RUNNER_TEMP/crypto-notes" checkout a9d52cd52f439085d5bcb306a8c318cd258878e9
-          (cd "$RUNNER_TEMP/crypto-notes/notes/000017-index-of-encryption-and-complexity-notes" && lake exe cache get)
-
-      - name: Replay all 198 Tier 1 C-Hilbert theorems & verify upstream cleanliness
-        run: |
-          track2-qrom-bridge/upstream-lean-bridge/verify.sh "$RUNNER_TEMP/crypto-notes/notes/000017-index-of-encryption-and-complexity-notes"
-          test -z "$(git -C "$RUNNER_TEMP/crypto-notes" diff --stat)"
-          test -z "$(git -C "$RUNNER_TEMP/crypto-notes" diff --cached --stat)"
